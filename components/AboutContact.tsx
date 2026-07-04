@@ -20,33 +20,6 @@ const mapsUrl =
 const mapsOpenUrl =
   "https://www.google.com/maps/search/?api=1&query=Maltepe%2C%20Davutpa%C5%9Fa%20Cd.%20G%C3%BCven%20%C4%B0%C5%9F%20Merkezi%20No%3A83%20C%20Blok%20No%3A251%20Zeytinburnu%20%C4%B0stanbul";
 
-const baseContactItems = [
-  {
-    icon: Phone,
-    key: "contactPhone",
-    value: "0 (531) 723 48 01",
-    href: "tel:+905317234801",
-  },
-  {
-    icon: MessageCircle,
-    key: "contactWhatsapp",
-    value: "0 (531) 723 48 01",
-    href: "whatsapp",
-  },
-  {
-    icon: Mail,
-    key: "contactEmail",
-    value: "burak.kutluk2@gmail.com",
-    href: "mailto:burak.kutluk2@gmail.com",
-  },
-  {
-    icon: Star,
-    key: "contactInstagram",
-    value: "@kutlukpromosyon",
-    href: "https://www.instagram.com/kutlukpromosyon",
-  },
-];
-
 const statValues = ["12+", "3-4 Milyon", "1.000+", "81 İl"];
 
 export default function AboutContact({
@@ -59,11 +32,37 @@ export default function AboutContact({
   const t = dict[lang];
   const dark = theme === "dark";
 
-  const statLabels = [
-    t.stats[0],
-    t.stats[1],
-    t.stats[2],
-    t.stats[4],
+  const statLabels = [t.stats[0], t.stats[1], t.stats[2], t.stats[4]];
+
+  const contactItems = [
+    {
+      icon: Phone,
+      title: t.contactPhone,
+      value: "0 (531) 723 48 01",
+      href: "tel:+905317234801",
+      external: false,
+    },
+    {
+      icon: MessageCircle,
+      title: t.contactWhatsapp,
+      value: "0 (531) 723 48 01",
+      href: wa(lang),
+      external: false,
+    },
+    {
+      icon: Mail,
+      title: t.contactEmail,
+      value: "burak.kutluk2@gmail.com",
+      href: "mailto:burak.kutluk2@gmail.com",
+      external: false,
+    },
+    {
+      icon: Star,
+      title: t.contactInstagram,
+      value: "@kutlukpromosyon",
+      href: "https://www.instagram.com/kutlukpromosyon",
+      external: true,
+    },
   ];
 
   return (
@@ -112,7 +111,7 @@ export default function AboutContact({
               </p>
 
               <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                {statLabels.map((label: string, index: number) => (
+                {statLabels.map((label, index) => (
                   <motion.div
                     key={label}
                     initial={{ opacity: 0, y: 14 }}
@@ -181,28 +180,21 @@ export default function AboutContact({
                 <h2 className="text-3xl font-black tracking-[-0.04em] md:text-4xl">
                   {t.contactTitle}
                 </h2>
+
                 <p className="mt-3 font-semibold leading-7 text-zinc-300">
                   {t.contactDescription}
                 </p>
 
                 <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                  {baseContactItems.map((item, index) => {
+                  {contactItems.map((item, index) => {
                     const Icon = item.icon;
-                    const href = item.href === "whatsapp" ? wa(lang) : item.href;
-                    const title = t[item.key];
 
                     return (
                       <motion.a
-                        key={item.key}
-                        href={href}
-                        target={
-                          item.key === "contactInstagram" ? "_blank" : undefined
-                        }
-                        rel={
-                          item.key === "contactInstagram"
-                            ? "noreferrer"
-                            : undefined
-                        }
+                        key={item.title}
+                        href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noreferrer" : undefined}
                         initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -211,9 +203,11 @@ export default function AboutContact({
                         className="group rounded-3xl border border-white/10 bg-white/[0.06] p-4 transition hover:border-lime-300/50 hover:bg-white/[0.09]"
                       >
                         <Icon className="text-lime-400" size={22} />
+
                         <p className="mt-3 text-sm font-black text-zinc-400">
-                          {title}
+                          {item.title}
                         </p>
+
                         <p className="mt-1 font-black">{item.value}</p>
                       </motion.a>
                     );
