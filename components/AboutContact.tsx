@@ -189,7 +189,7 @@ export default function AboutContact({
                   {baseContactItems.map((item, index) => {
                     const Icon = item.icon;
                     const href = item.href === "whatsapp" ? wa(lang) : item.href;
-                    const title = t[item.key];
+                    const title = (t as Record<string, string>)[item.key] ?? item.key;
 
                     return (
                       <motion.a
