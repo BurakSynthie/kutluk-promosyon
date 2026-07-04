@@ -98,7 +98,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr">
-      <body>{children}</body>
+      <body>
+  {children}
+
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-158R5V3N52"
+  />
+
+  <script
+    dangerouslySetInnerHTML={{
+      __html: `
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-158R5V3N52');
+      `,
+    }}
+  />
+</body>
     </html>
   );
 }
