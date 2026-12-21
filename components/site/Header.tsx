@@ -7,8 +7,18 @@ import { gsap, ScrollTrigger, scrollToId, stopScroll } from "./motion";
 import { Arrow } from "./icons";
 import Flag from "./Flag";
 import Logo from "./Logo";
+import { guides, indexPath, pagePath, sectors } from "@/components/content";
 
 export const sectionIds = ["home", "urunler", "fiyatlar", "esanslar", "uretim", "sorular", "iletisim"];
+
+const EXTRA: Record<Lang, { sector: string; guide: string; all: string }> = {
+  tr: { sector: "Sektörler", guide: "Blog", all: "Tümünü gör" },
+  en: { sector: "Industries", guide: "Blog", all: "See all" },
+  de: { sector: "Branchen", guide: "Blog", all: "Alle ansehen" },
+  fr: { sector: "Secteurs", guide: "Blog", all: "Tout voir" },
+  ar: { sector: "القطاعات", guide: "المدونة", all: "عرض الكل" },
+};
+const KINDS = ["sector", "guide"] as const;
 
 export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Record<Lang, string>> }) {
   // on inner pages section links point back to the home page
@@ -107,11 +117,39 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
             <Logo />
           </a>
 
-          <nav className="hidden items-center gap-8 text-[14px] text-white/75 lg:flex" aria-label={u.menu}>
+          <nav className="hidden items-center gap-6 whitespace-nowrap text-[14px] text-white/75 xl:flex 2xl:gap-8" aria-label={u.menu}>
             {t.nav.slice(1).map((n: string, i: number) => (
               <a key={n} href={sec(sectionIds[i + 1])} onClick={go(sectionIds[i + 1])} className="ulink py-1 hover:text-white">
                 {n}
               </a>
+            ))}
+            {KINDS.map((kind) => (
+              <div key={kind} className="group relative">
+                <a href={indexPath(lang, kind)} className="flex h-11 items-center gap-1.5 text-white hover:text-violet-hi">
+                  {EXTRA[lang][kind]}
+                  <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-180">
+                    <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </a>
+                <div className="invisible absolute end-0 top-full w-[360px] translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <ul className="whitespace-normal rounded-2xl border border-ink-line bg-ink p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]">
+                    {(kind === "sector" ? sectors : guides).map((p) => (
+                      <li key={p.id}>
+                        <a href={pagePath(lang, p)} className="flex items-center gap-3 rounded-xl p-2 text-white/85 hover:bg-white/10 hover:text-white">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={p.img} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-lg object-cover" />
+                          <span className="leading-snug">{kind === "sector" ? p.t[lang].kicker : p.t[lang].title}</span>
+                        </a>
+                      </li>
+                    ))}
+                    <li>
+                      <a href={indexPath(lang, kind)} className="mt-1 block rounded-xl bg-white/5 px-3 py-2.5 text-center font-semibold text-white hover:bg-violet">
+                        {EXTRA[lang].all}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             ))}
           </nav>
 
@@ -164,9 +202,9 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
               onClick={() => (setOpen((v) => !v), setLangOpen(false))}
               aria-expanded={open}
               aria-controls="site-menu"
-              className="flex h-11 items-center gap-3 ps-3 lg:hidden"
+              className="flex h-11 items-center gap-3 ps-3 xl:hidden"
             >
-              <span className="label max-[379px]:sr-only">{open ? u.close : u.menu}</span>
+              <span className="label max-[439px]:sr-only">{open ? u.close : u.menu}</span>
               <span className="relative block h-3 w-6" aria-hidden="true">
                 <span className={`absolute inset-x-0 top-0 h-px bg-white transition-transform duration-500 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
                 <span className={`absolute inset-x-0 bottom-0 h-px bg-white transition-transform duration-500 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
@@ -182,14 +220,14 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
         className="invisible fixed inset-0 z-40 flex flex-col bg-ink pt-[96px] text-white"
         style={{ clipPath: "inset(0 0 100% 0)" }}
       >
-        <nav className="wrap flex flex-1 flex-col justify-center gap-1" aria-label={u.menu}>
+        <nav data-lenis-prevent className="wrap flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain py-4 before:mt-auto before:content-[''] after:mb-auto after:content-['']" aria-label={u.menu}>
           {t.nav.map((n: string, i: number) => (
-            <div key={n} className="overflow-hidden">
+            <div key={n} className="shrink-0 overflow-hidden pt-1">
               <a
                 data-mi
                 href={sec(sectionIds[i])}
                 onClick={go(sectionIds[i])}
-                className="display flex items-baseline gap-4 text-[clamp(44px,11vw,96px)] hover:text-violet-hi"
+                className="display flex items-baseline gap-4 text-[clamp(26px,min(10vw,5.2svh),72px)] hover:text-violet-hi"
                 tabIndex={open ? 0 : -1}
               >
                 <span className="label text-[11px] text-white/40">0{i + 1}</span>
@@ -197,9 +235,22 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
               </a>
             </div>
           ))}
+          {KINDS.map((kind, k) => (
+            <div key={kind} className="shrink-0 overflow-hidden pt-1">
+              <a
+                data-mi
+                href={indexPath(lang, kind)}
+                className="display flex items-baseline gap-4 text-[clamp(26px,min(10vw,5.2svh),72px)] text-violet-hi hover:text-white"
+                tabIndex={open ? 0 : -1}
+              >
+                <span className="label text-[11px] text-white/40">0{t.nav.length + k + 1}</span>
+                {EXTRA[lang][kind]}
+              </a>
+            </div>
+          ))}
         </nav>
         <div className="wrap flex flex-wrap items-center justify-between gap-4 border-t border-ink-line py-6">
-          <div className="flex flex-wrap gap-1">
+          <div className="flex w-full justify-between gap-1 sm:w-auto">
             {languages.map((l) => (
               <a
                 key={l.code}
@@ -208,7 +259,7 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
                 onClick={keepHash(l.code)}
                 tabIndex={open ? 0 : -1}
                 aria-current={lang === l.code ? "true" : undefined}
-                className={`label flex h-11 items-center gap-2 px-3 ${lang === l.code ? "text-violet-hi" : "text-white/60"}`}
+                className={`label flex h-11 items-center gap-1.5 sm:gap-2 sm:px-3 ${lang === l.code ? "text-violet-hi" : "text-white/60"}`}
               >
                 <Flag lang={l.code as Lang} />
                 {l.code}

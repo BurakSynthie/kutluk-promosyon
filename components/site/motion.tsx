@@ -122,14 +122,22 @@ export function useSiteMotion(dep: unknown) {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {
-        gsap.from(el.children, {
-          y: 36,
-          opacity: 0,
-          duration: 0.9,
-          ease: "expo.out",
-          stagger: 0.07,
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
-        });
+        // explicit end values: elements with their own CSS transitions report half-way values, which used to leave them invisible
+        const kids = Array.from(el.children) as HTMLElement[];
+        gsap.set(kids, { transition: "none" });
+        gsap.fromTo(
+          kids,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease: "expo.out",
+            stagger: 0.07,
+            clearProps: "transform,opacity,transition",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          }
+        );
       });
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {

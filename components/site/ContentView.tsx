@@ -49,7 +49,7 @@ const U: Record<
     studioText: "Logonuzu farklı şekil ve renklerde anında görün.",
     faq: "Sık sorulan sorular",
     moreSectors: "Diğer sektörler",
-    moreGuides: "Rehberler",
+    moreGuides: "Blog",
     all: "Tümünü gör",
     ask: (t) => `Merhaba, "${t}" sayfasını inceledim, bilgi almak istiyorum.`,
     askBtn: "WhatsApp'tan sor",
@@ -58,7 +58,7 @@ const U: Record<
     tekText: "Ekonomik, geniş dağıtım için ideal.",
     selText: "Kalın yapı, daha uzun kalıcılık, premium his.",
     sectorsShort: "Sektörler",
-    guidesShort: "Rehber",
+    guidesShort: "Blog",
   },
   en: {
     home: "Home",
@@ -72,7 +72,7 @@ const U: Record<
     studioText: "See your logo in different shapes and colours instantly.",
     faq: "Frequently asked questions",
     moreSectors: "Other industries",
-    moreGuides: "Guides",
+    moreGuides: "Blog",
     all: "See all",
     ask: (t) => `Hello, I read your page "${t}" and would like more information.`,
     askBtn: "Ask on WhatsApp",
@@ -81,7 +81,7 @@ const U: Record<
     tekText: "Economical, ideal for wide distribution.",
     selText: "Thicker body, longer scent, premium feel.",
     sectorsShort: "Industries",
-    guidesShort: "Guides",
+    guidesShort: "Blog",
   },
   de: {
     home: "Startseite",
@@ -95,7 +95,7 @@ const U: Record<
     studioText: "Sehen Sie Ihr Logo sofort in verschiedenen Formen und Farben.",
     faq: "Häufige Fragen",
     moreSectors: "Weitere Branchen",
-    moreGuides: "Ratgeber",
+    moreGuides: "Blog",
     all: "Alle ansehen",
     ask: (t) => `Hallo, ich habe Ihre Seite „${t}“ gelesen und hätte gern mehr Informationen.`,
     askBtn: "Per WhatsApp fragen",
@@ -104,7 +104,7 @@ const U: Record<
     tekText: "Wirtschaftlich, ideal für breite Verteilung.",
     selText: "Dickere Struktur, längerer Duft, hochwertig.",
     sectorsShort: "Branchen",
-    guidesShort: "Ratgeber",
+    guidesShort: "Blog",
   },
   fr: {
     home: "Accueil",
@@ -118,7 +118,7 @@ const U: Record<
     studioText: "Voyez votre logo en plusieurs formes et couleurs.",
     faq: "Questions fréquentes",
     moreSectors: "Autres secteurs",
-    moreGuides: "Guides",
+    moreGuides: "Blog",
     all: "Tout voir",
     ask: (t) => `Bonjour, j'ai lu votre page « ${t} » et souhaite plus d'informations.`,
     askBtn: "Demander sur WhatsApp",
@@ -127,7 +127,7 @@ const U: Record<
     tekText: "Économique, idéal pour une large distribution.",
     selText: "Plus épais, tenue plus longue, rendu premium.",
     sectorsShort: "Secteurs",
-    guidesShort: "Guides",
+    guidesShort: "Blog",
   },
   ar: {
     home: "الرئيسية",
@@ -141,7 +141,7 @@ const U: Record<
     studioText: "شاهد شعارك بأشكال وألوان مختلفة فوراً.",
     faq: "الأسئلة الشائعة",
     moreSectors: "قطاعات أخرى",
-    moreGuides: "الأدلة",
+    moreGuides: "المدونة",
     all: "عرض الكل",
     ask: (t) => `مرحباً، قرأت صفحتكم «${t}» وأرغب في مزيد من المعلومات.`,
     askBtn: "اسأل عبر واتساب",
@@ -150,7 +150,7 @@ const U: Record<
     tekText: "اقتصادي ومثالي للتوزيع الواسع.",
     selText: "أسمك وثبات أطول وإحساس فاخر.",
     sectorsShort: "القطاعات",
-    guidesShort: "الأدلة",
+    guidesShort: "المدونة",
   },
 };
 
@@ -192,7 +192,7 @@ function Card({ lang, p }: { lang: Lang; p: ContentPage }) {
     <a href={pagePath(lang, p)} className="group flex flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-all hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(30,10,120,.35)]">
       <span className="relative block aspect-[16/10] overflow-hidden bg-mist">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={p.img} alt="" loading="lazy" className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${p.img.includes("-hero") ? "object-contain p-4" : "object-cover"}`} />
       </span>
       <span className="flex flex-1 flex-col p-5">
         <span className="label text-[10.5px] text-violet">{x.kicker}</span>
@@ -212,8 +212,8 @@ export function ContentArticle({ lang, page, paths }: { lang: Lang; page: Conten
   const x = page.t[lang];
   const isGuide = page.kind === "guide";
   const ask = `https://wa.me/${PHONE}?text=${encodeURIComponent(u.ask(x.title))}`;
-  const related = (isGuide ? guides : sectors).filter((p) => p.id !== page.id).slice(0, 3);
-  const other = isGuide ? sectors.slice(0, 3) : guides.slice(0, 3);
+  const related = (isGuide ? guides : sectors).filter((p) => p.id !== page.id);
+  const other = isGuide ? sectors : guides;
 
   return (
     <main className="relative overflow-x-clip">
@@ -250,7 +250,7 @@ export function ContentArticle({ lang, page, paths }: { lang: Lang; page: Conten
           <div data-rise className="relative hidden lg:block">
             <div className="overflow-hidden rounded-[28px] shadow-[0_50px_100px_-40px_rgba(0,0,0,.7)] ring-1 ring-white/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={page.img} alt={x.title} className="aspect-[4/5] w-full object-cover" />
+              <img src={page.img} alt={x.title} className={`aspect-[4/5] w-full ${page.img.includes("-hero") ? "bg-mist object-contain p-8" : "object-cover"}`} />
             </div>
           </div>
         </div>
@@ -372,7 +372,7 @@ export function ContentArticle({ lang, page, paths }: { lang: Lang; page: Conten
               {u.all} <Ar />
             </a>
           </div>
-          <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+          <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {other.map((p) => (
               <li key={p.id}>
                 <a href={pagePath(lang, p)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-line px-4 py-3.5 text-[15px] text-ink hover:border-violet">
@@ -419,7 +419,7 @@ export function ContentIndex({ lang, kind, paths }: { lang: Lang; kind: "sector"
       </section>
       <section className="bg-mist">
         <div className="wrap py-16 md:py-24">
-          <div data-stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-cards className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((p) => (
               <Card key={p.id} lang={lang} p={p} />
             ))}
