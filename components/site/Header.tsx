@@ -67,8 +67,15 @@ export default function Header({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setOpen(false), setLangOpen(false));
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.("[data-lang-menu]")) setLangOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
   }, []);
 
   // switching language opens that language's own page and keeps the section you were on
@@ -106,13 +113,13 @@ export default function Header({ lang }: { lang: Lang }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="relative hidden sm:block">
+            <div className="relative" data-lang-menu>
               <button
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
                 aria-expanded={langOpen}
                 aria-label={u.language}
-                className="label flex h-11 items-center gap-2 px-3 text-white/80 hover:text-white"
+                className="label flex h-11 items-center gap-1.5 rounded-full border border-white/15 px-3 text-white/85 hover:text-white sm:gap-2 sm:border-transparent"
               >
                 <Flag lang={lang} />
                 {lang.toUpperCase()}
@@ -151,12 +158,12 @@ export default function Header({ lang }: { lang: Lang }) {
 
             <button
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => (setOpen((v) => !v), setLangOpen(false))}
               aria-expanded={open}
               aria-controls="site-menu"
               className="flex h-11 items-center gap-3 ps-3 lg:hidden"
             >
-              <span className="label">{open ? u.close : u.menu}</span>
+              <span className="label max-[379px]:sr-only">{open ? u.close : u.menu}</span>
               <span className="relative block h-3 w-6" aria-hidden="true">
                 <span className={`absolute inset-x-0 top-0 h-px bg-white transition-transform duration-500 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
                 <span className={`absolute inset-x-0 bottom-0 h-px bg-white transition-transform duration-500 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
