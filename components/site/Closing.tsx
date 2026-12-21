@@ -76,8 +76,15 @@ export function About({ lang }: { lang: Lang }) {
           <p data-rise className="label mb-6 text-violet">{t.aboutBadge}</p>
           <h2 data-split className="display text-[clamp(40px,5vw,76px)]">{t.aboutTitle}</h2>
           <p data-rise className="mt-8 max-w-[520px] text-[17px] leading-relaxed text-mute">{t.aboutText}</p>
-          <div data-wipe className="relative mt-12 aspect-[4/3] overflow-hidden bg-ink">
-            <img data-parallax="0.2" src="/img/paketli.webp" alt="Paketli Kutluk Promosyon araç kokusu" loading="lazy" className="absolute inset-0 h-[115%] w-full object-cover" />
+          <div data-wipe className="relative mt-12 aspect-[4/5] overflow-hidden bg-ink sm:aspect-[4/3]">
+            <video data-autoplay src="/videos/kartli-paket.mp4" poster="/img/poster-kartli-paket.webp" muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" aria-label={u.reel[4][0]} />
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-gradient-to-t from-black/80 to-transparent p-5 pt-16 text-white">
+              <span className="label inline-flex items-center gap-2 text-[11px]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff4d4d] motion-reduce:animate-none" aria-hidden="true" />
+                {u.liveFrom} · Zeytinburnu
+              </span>
+              <span className="label text-[11px] text-white/70">{u.reel[4][0]}</span>
+            </div>
           </div>
         </div>
         <div className="flex flex-col">
@@ -128,10 +135,11 @@ export function Footer({ lang }: { lang: Lang }) {
   return (
     <footer className="bg-violet text-white">
       <div className="wrap pt-24 md:pt-36">
-        <h2 data-split className="display max-w-[1100px] text-[clamp(48px,8vw,136px)]">{t.footerTitle}</h2>
-        <p data-rise className="mt-8 max-w-[520px] text-[17px] leading-relaxed text-white/80">{t.footerText}</p>
-        <div data-rise className="mt-10 flex flex-wrap gap-3">
-          <a href={wa(lang)} className="btn btn-white">
+        <div className="text-center">
+        <h2 data-split className="display mx-auto max-w-[1100px] text-[clamp(48px,8vw,136px)]">{t.footerTitle}</h2>
+        <p data-rise className="mx-auto mt-8 max-w-[520px] text-[17px] leading-relaxed text-white/80">{t.footerText}</p>
+        <div data-rise className="mt-10 flex flex-wrap justify-center gap-3">
+          <a data-magnetic href={wa(lang)} className="btn btn-white">
             <WhatsApp />
             {t.footerQuote}
           </a>
@@ -139,6 +147,7 @@ export function Footer({ lang }: { lang: Lang }) {
             {t.footerDirections}
             <Arrow className="arrow" />
           </a>
+        </div>
         </div>
 
         <div className="mt-24 grid gap-10 border-t border-white/25 pt-10 text-[15px] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -180,8 +189,11 @@ export function Footer({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="mt-20 overflow-hidden" aria-hidden="true">
-        <p data-split className="display whitespace-nowrap text-center text-[25.5vw] leading-[.78] text-ink" dir="ltr">
+      <div data-fillword className="relative mt-24 overflow-hidden" aria-hidden="true" dir="ltr">
+        <p className="display m-0 select-none whitespace-nowrap text-center text-[24vw] leading-[.8] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,.35)]">
+          Kutluk
+        </p>
+        <p data-fill className="display absolute inset-0 m-0 select-none whitespace-nowrap text-center text-[24vw] leading-[.8] text-white" style={{ clipPath: "inset(100% 0 0 0)" }}>
           Kutluk
         </p>
       </div>

@@ -4,8 +4,16 @@ import { useEffect, useRef } from "react";
 import { dict, type Lang } from "@/components/i18n";
 import { ui } from "./ui";
 import { gsap, ScrollTrigger } from "./motion";
+import Head from "./Head";
 
-const clips = ["print", "cut", "perfume", "package"];
+const clips: { src: string; wide?: boolean }[] = [
+  { src: "print" },
+  { src: "cut" },
+  { src: "ip-makine", wide: true },
+  { src: "perfume" },
+  { src: "paketleme" },
+  { src: "depo" },
+];
 
 /** Real workshop footage. Desktop: the section pins and the reel slides sideways as you scroll. */
 export function Reel({ lang }: { lang: Lang }) {
@@ -60,32 +68,30 @@ export function Reel({ lang }: { lang: Lang }) {
   return (
     <section ref={root} id="uretim" className="overflow-hidden bg-ink text-white lg:h-[100svh]">
       <div className="flex h-full flex-col py-24 lg:py-16">
-        <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p data-rise className="label mb-5 text-violet-hi">{u.play}</p>
-            <h2 data-split className="display text-[clamp(44px,5.5vw,84px)]">{t.productionTitle}</h2>
-          </div>
-          <p data-rise className="max-w-[420px] text-[16px] leading-relaxed text-mute-dark">{t.productionText}</p>
+        <div className="wrap mb-10 text-center">
+          <p data-rise className="label text-violet-hi">{u.play}</p>
+          <h2 data-split className="display mt-4 text-[clamp(44px,5.5vw,84px)]">{t.productionTitle}</h2>
+          <p data-rise className="mx-auto mt-4 max-w-[560px] text-[16px] leading-relaxed text-mute-dark">{t.productionText}</p>
         </div>
 
         <div className="min-h-0 flex-1 overflow-x-auto lg:overflow-visible [scrollbar-width:none]">
           <div ref={track} className="flex h-full gap-5 px-5 md:px-8 lg:ps-[max(32px,calc((100vw-1280px)/2))] will-change-transform">
             {clips.map((c, i) => (
-              <figure key={c} className="relative m-0 aspect-[464/832] h-[62svh] shrink-0 overflow-hidden bg-ink-2 lg:h-full lg:max-h-[620px]">
+              <figure key={c.src} className={`relative m-0 h-[62svh] shrink-0 overflow-hidden bg-ink-2 lg:h-full lg:max-h-[620px] ${c.wide ? "aspect-video" : "aspect-[9/16]"}`}>
                 <video
-                  src={`/videos/${c}.mp4`}
-                  poster={`/img/poster-${c}.webp`}
+                  src={`/videos/${c.src}.mp4`}
+                  poster={`/img/poster-${c.src}.webp`}
                   muted
                   loop
                   playsInline
                   preload="none"
                   className="h-full w-full object-cover"
-                  aria-label={u.videos[i][0]}
+                  aria-label={u.reel[i][0]}
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-16">
                   <span className="label text-violet-hi">0{i + 1}</span>
-                  <span className="display mt-1 block text-[34px]">{u.videos[i][0]}</span>
-                  <span className="mt-1 block text-sm text-white/70">{u.videos[i][1]}</span>
+                  <span className="display mt-1 block text-[34px]">{u.reel[i][0]}</span>
+                  <span className="mt-1 block text-sm text-white/70">{u.reel[i][1]}</span>
                 </figcaption>
               </figure>
             ))}
@@ -126,16 +132,14 @@ export function Steps({ lang }: { lang: Lang }) {
   return (
     <section className="bg-white">
       <div className="wrap py-28 md:py-40">
-        <div className="mb-16 grid gap-8 md:grid-cols-2 md:items-end">
-          <h2 data-split className="display text-[clamp(44px,6vw,92px)]">{t.controlledProduction}</h2>
-          <p data-rise className="max-w-[440px] text-[17px] leading-relaxed text-mute md:justify-self-end">{t.controlledProductionText}</p>
-        </div>
+        <Head eyebrow={t.productionLabel} title={t.controlledProduction} text={t.controlledProductionText} className="mb-20" />
         <div className="relative">
           <div className="absolute inset-x-0 top-0 h-px bg-line" />
           <div ref={line} className="absolute inset-x-0 top-0 h-[2px] origin-left bg-violet" />
-          <ol data-stagger className="grid grid-cols-2 gap-y-10 pt-8 md:grid-cols-3 lg:grid-cols-6">
+          <ol data-stagger className="grid grid-cols-2 gap-y-10 pt-8 text-center md:grid-cols-3 lg:grid-cols-6">
             {t.steps.map((s: string, i: number) => (
-              <li key={s} className="pe-6">
+              <li key={s} className="relative px-3">
+                <span className="absolute -top-[38px] start-1/2 hidden h-3 w-3 -translate-x-1/2 rotate-45 border-2 border-violet bg-white lg:block" aria-hidden="true" />
                 <span className="label text-violet">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-3 text-[19px] font-medium">{s}</p>
                 {notes[i] && <p className="mt-1 text-sm text-mute">{notes[i]}</p>}
@@ -143,12 +147,12 @@ export function Steps({ lang }: { lang: Lang }) {
             ))}
           </ol>
         </div>
-        <div className="mt-20 grid gap-px bg-line md:grid-cols-2">
-          <div data-rise className="bg-white py-6 md:pe-10">
+        <div className="mt-20 grid border-y border-line md:grid-cols-2">
+          <div data-rise className="border-line px-6 py-8 text-center max-md:border-b md:border-e">
             <p className="font-medium">{t.manufacturerGuarantee}</p>
             <p className="mt-2 text-mute">{t.manufacturerGuaranteeText}</p>
           </div>
-          <div data-rise="0.1" className="bg-white py-6 md:ps-10">
+          <div data-rise="0.1" className="bg-white px-6 py-8 text-center">
             <p className="font-medium">{t.heroDesignSupport}</p>
             <p className="mt-2 text-mute">{t.heroDesignSupportText}</p>
           </div>

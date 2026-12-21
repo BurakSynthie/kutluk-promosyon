@@ -1,13 +1,15 @@
 "use client";
 
-export default function SeoJsonLd() {
+import type { Lang } from "@/components/i18n";
+
+export default function SeoJsonLd({ lang = "tr" }: { lang?: Lang }) {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://www.kutlukpromosyon.com/#organization",
+    "@id": "https://kutlukpromosyon.com/#organization",
     name: "Kutluk Promosyon",
-    url: "https://www.kutlukpromosyon.com",
-    logo: "https://www.kutlukpromosyon.com/apple-touch-icon.png",
+    url: "https://kutlukpromosyon.com",
+    logo: "https://kutlukpromosyon.com/apple-touch-icon.png",
     sameAs: ["https://www.instagram.com/kutlukpromosyon"],
     contactPoint: [
       {
@@ -22,10 +24,10 @@ export default function SeoJsonLd() {
   const localBusiness = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://www.kutlukpromosyon.com/#localbusiness",
+    "@id": "https://kutlukpromosyon.com/#localbusiness",
     name: "Kutluk Promosyon",
-    image: "https://www.kutlukpromosyon.com/og-image.jpg",
-    url: "https://www.kutlukpromosyon.com",
+    image: "https://kutlukpromosyon.com/og-image.jpg",
+    url: "https://kutlukpromosyon.com",
     telephone: "+90 531 723 48 01",
     email: "burak.kutluk2@gmail.com",
     address: {
@@ -48,11 +50,11 @@ export default function SeoJsonLd() {
   const product = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": "https://www.kutlukpromosyon.com/#product",
+    "@id": "https://kutlukpromosyon.com/#product",
     name: "Logo Baskılı Araç Kokusu",
     image: [
-      "https://www.kutlukpromosyon.com/img/hero-floating.webp",
-      "https://www.kutlukpromosyon.com/img/paketli.webp",
+      "https://kutlukpromosyon.com/img/hero-floating.webp",
+      "https://kutlukpromosyon.com/img/paketli.webp",
     ],
     description:
       "Logo baskılı araç kokusu üretimi. Tek kat ve selüloz araç kokusu seçenekleri, özel kesim ve farklı esans alternatifleri.",
@@ -61,7 +63,7 @@ export default function SeoJsonLd() {
       name: "Kutluk Promosyon",
     },
     manufacturer: {
-      "@id": "https://www.kutlukpromosyon.com/#organization",
+      "@id": "https://kutlukpromosyon.com/#organization",
     },
     category: "Promotional Products",
     offers: {
@@ -71,14 +73,14 @@ export default function SeoJsonLd() {
       highPrice: "3800",
       offerCount: "6",
       availability: "https://schema.org/InStock",
-      url: "https://www.kutlukpromosyon.com/#urunler",
+      url: `https://kutlukpromosyon.com/${lang}#urunler`,
     },
   };
 
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://www.kutlukpromosyon.com/#faq",
+    "@id": "https://kutlukpromosyon.com/#faq",
     mainEntity: [
       {
         "@type": "Question",
@@ -126,25 +128,25 @@ export default function SeoJsonLd() {
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "@id": "https://www.kutlukpromosyon.com/#breadcrumb",
+    "@id": "https://kutlukpromosyon.com/#breadcrumb",
     itemListElement: [
       {
         "@type": "ListItem",
         position: 1,
         name: "Ana Sayfa",
-        item: "https://www.kutlukpromosyon.com",
+        item: "https://kutlukpromosyon.com",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Ürünler",
-        item: "https://www.kutlukpromosyon.com/#urunler",
+        item: `https://kutlukpromosyon.com/${lang}#urunler`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: "İletişim",
-        item: "https://www.kutlukpromosyon.com/#iletisim",
+        item: "https://kutlukpromosyon.com/#iletisim",
       },
     ],
   };
@@ -152,16 +154,26 @@ export default function SeoJsonLd() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://www.kutlukpromosyon.com/#website",
+    "@id": "https://kutlukpromosyon.com/#website",
     name: "Kutluk Promosyon",
-    url: "https://www.kutlukpromosyon.com",
+    url: "https://kutlukpromosyon.com",
     publisher: {
-      "@id": "https://www.kutlukpromosyon.com/#organization",
+      "@id": "https://kutlukpromosyon.com/#organization",
     },
-    inLanguage: "tr-TR",
+    inLanguage: ["tr", "en", "de", "fr", "ar"],
   };
 
-  const data = [organization, localBusiness, product, faq, breadcrumb, website];
+  const page = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `https://kutlukpromosyon.com/${lang}#webpage`,
+    url: `https://kutlukpromosyon.com/${lang}`,
+    inLanguage: lang,
+    isPartOf: { "@id": "https://kutlukpromosyon.com/#website" },
+    about: { "@id": "https://kutlukpromosyon.com/#organization" },
+  };
+
+  const data = [organization, localBusiness, product, faq, breadcrumb, website, page];
 
   return (
     <>

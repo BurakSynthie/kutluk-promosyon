@@ -179,22 +179,28 @@ body {
   background-size: 100% 1px;
 }
 
-/* Marquee */
-@keyframes marquee {
+/* Scent lines rising off the hero tag */
+@keyframes scent {
+  from {
+    stroke-dashoffset: 1;
+  }
   to {
-    transform: translateX(-50%);
+    stroke-dashoffset: -1;
   }
 }
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
+.scent-line {
+  animation: scent 4s linear infinite;
 }
-.marquee:hover {
-  animation-play-state: paused;
+@keyframes heroprog {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
 }
-[dir="rtl"] .marquee {
-  animation-direction: reverse;
+.hero-progress {
+  animation: heroprog 4.2s linear forwards;
 }
 
 /* Accordion */
@@ -219,7 +225,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
+  .scent-line {
     animation: none;
   }
   *,

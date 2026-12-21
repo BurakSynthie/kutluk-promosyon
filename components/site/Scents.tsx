@@ -5,6 +5,7 @@ import { dict, wa, type Lang } from "@/components/i18n";
 import { scents } from "./ui";
 import { gsap } from "./motion";
 import { Arrow } from "./icons";
+import Head from "./Head";
 
 export default function Scents({ lang }: { lang: Lang }) {
   const t = dict[lang];
@@ -22,15 +23,9 @@ export default function Scents({ lang }: { lang: Lang }) {
   }, [g]);
 
   return (
-    <section id="esanslar" className="bg-ink text-white">
+    <section id="esanslar" data-curtain className="bg-ink text-white">
       <div className="wrap py-28 md:py-40">
-        <div className="mb-14 grid gap-8 md:grid-cols-2 md:items-end">
-          <div>
-            <p data-rise className="label mb-6 text-violet-hi">{t.scentsLabel}</p>
-            <h2 data-split className="display text-[clamp(44px,6vw,92px)]">{t.scentsTitle}</h2>
-          </div>
-          <p data-rise className="max-w-[440px] text-[17px] leading-relaxed text-mute-dark md:justify-self-end">{t.scentsText}</p>
-        </div>
+        <Head dark eyebrow={t.scentsLabel} title={t.scentsTitle} text={t.scentsText} className="mb-16" />
 
         <div role="tablist" aria-label={t.scentsTitle} className="grid border-y border-ink-line md:grid-cols-3">
           {t.scentGroups.map((name: string, i: number) => (
@@ -42,9 +37,9 @@ export default function Scents({ lang }: { lang: Lang }) {
               aria-controls="scent-panel"
               type="button"
               onClick={() => setG(i)}
-              className={`group relative flex items-end justify-between gap-4 border-ink-line px-0 py-7 text-start md:px-7 md:first:ps-0 [&:not(:last-child)]:border-b md:[&:not(:last-child)]:border-b-0 md:[&:not(:last-child)]:border-e`}
+              className={`group relative flex flex-col items-center gap-2 border-ink-line px-4 py-8 text-center [&:not(:last-child)]:border-b md:[&:not(:last-child)]:border-b-0 md:[&:not(:last-child)]:border-e`}
             >
-              <span>
+              <span className="block">
                 <span className={`display block text-[clamp(40px,4vw,64px)] transition-colors duration-500 ${g === i ? "text-white" : "text-white/30 group-hover:text-white/60"}`}>{name}</span>
                 <span className={`mt-2 block text-sm transition-colors duration-500 ${g === i ? "text-mute-dark" : "text-white/25"}`}>{t.scentSub[i]}</span>
               </span>
@@ -68,10 +63,12 @@ export default function Scents({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <a href={wa(lang, "waScents")} className="btn btn-white mt-12">
-            {t.scentInfoButton}
-            <Arrow className="arrow" />
-          </a>
+          <div className="mt-12 flex justify-center">
+            <a data-magnetic href={wa(lang, "waScents")} className="btn btn-white">
+              {t.scentInfoButton}
+              <Arrow className="arrow" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

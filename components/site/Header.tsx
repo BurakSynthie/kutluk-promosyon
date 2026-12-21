@@ -5,10 +5,11 @@ import { dict, languages, wa, type Lang } from "@/components/i18n";
 import { ui } from "./ui";
 import { gsap, ScrollTrigger, scrollToId, stopScroll } from "./motion";
 import { Arrow, Mark } from "./icons";
+import Flag from "./Flag";
 
 export const sectionIds = ["home", "urunler", "fiyatlar", "esanslar", "uretim", "sorular", "iletisim"];
 
-export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+export default function Header({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const u = ui[lang];
   const bar = useRef<HTMLElement>(null);
@@ -69,6 +70,13 @@ export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lan
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // switching language opens that language's own page and keeps the section you were on
+  const keepHash = (code: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const hash = window.location.hash;
+    window.location.href = `${e.currentTarget.getAttribute("href") ?? "/" + code}${hash}`;
+  };
+
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
@@ -109,6 +117,7 @@ export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lan
                 aria-label={u.language}
                 className="label flex h-11 items-center gap-2 px-3 text-white/80 hover:text-white"
               >
+                <Flag lang={lang} />
                 {lang.toUpperCase()}
                 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`transition-transform duration-500 ${langOpen ? "rotate-180" : ""}`}>
                   <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -121,17 +130,18 @@ export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lan
               >
                 {languages.map((l) => (
                   <li key={l.code}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLang(l.code as Lang);
-                        setLangOpen(false);
-                      }}
-                      className={`flex w-full items-center justify-between px-4 py-2.5 text-start text-sm hover:bg-white/5 ${lang === l.code ? "text-violet-hi" : "text-white/80"}`}
+                    <a
+                      href={`/${l.code}`}
+                      hrefLang={l.code}
+                      lang={l.code}
+                      onClick={keepHash(l.code)}
+                      aria-current={lang === l.code ? "true" : undefined}
+                      className={`flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm hover:bg-white/5 ${lang === l.code ? "text-violet-hi" : "text-white/80"}`}
                     >
-                      {l.label}
+                      <Flag lang={l.code as Lang} />
+                      <span className="flex-1">{l.label}</span>
                       <span className="label text-[10px] text-white/40">{l.code}</span>
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -184,15 +194,18 @@ export default function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lan
         <div className="wrap flex flex-wrap items-center justify-between gap-4 border-t border-ink-line py-6">
           <div className="flex flex-wrap gap-1">
             {languages.map((l) => (
-              <button
+              <a
                 key={l.code}
-                type="button"
+                href={`/${l.code}`}
+                hrefLang={l.code}
+                onClick={keepHash(l.code)}
                 tabIndex={open ? 0 : -1}
-                onClick={() => setLang(l.code as Lang)}
-                className={`label h-11 px-3 ${lang === l.code ? "text-violet-hi" : "text-white/60"}`}
+                aria-current={lang === l.code ? "true" : undefined}
+                className={`label flex h-11 items-center gap-2 px-3 ${lang === l.code ? "text-violet-hi" : "text-white/60"}`}
               >
+                <Flag lang={l.code as Lang} />
                 {l.code}
-              </button>
+              </a>
             ))}
           </div>
           <a href={wa(lang)} tabIndex={open ? 0 : -1} className="btn btn-violet">

@@ -18,6 +18,24 @@ type UI = {
   play: string;
   backTop: string;
   address: string;
+  worldEyebrow: string;
+  worldTitle: string;
+  worldText: string;
+  worldStats: [string, string][];
+  worldDrag: string;
+  chatEyebrow: string;
+  chatTitle: string;
+  chatText: string;
+  chatName: string;
+  chatStatus: string;
+  chatHint: string;
+  fab: string;
+  liveFrom: string;
+  showEyebrow: string;
+  showTitle: string;
+  showText: string;
+  realWork: string;
+  reel: [string, string][];
 };
 
 export const ui: Record<Lang, UI> = {
@@ -41,6 +59,24 @@ export const ui: Record<Lang, UI> = {
     play: "Atölyeden",
     backTop: "Yukarı",
     address: "Adres",
+    worldEyebrow: "Dünya geneli gönderim",
+    worldTitle: "İstanbul'dan dünyanın her yerine.",
+    worldText: "Türkiye'nin 81 iline ve dünya geneline gönderim yapıyoruz. Siparişiniz kendi atölyemizde üretilir, paketlenir ve kapınıza kadar gelir.",
+    worldStats: [["81 İl", "Türkiye geneli"], ["Dünya", "Uluslararası gönderim"], ["12 İş Günü", "Üretim süresi"]],
+    worldDrag: "Küreyi çevirmek için sürükleyin",
+    chatEyebrow: "WhatsApp",
+    chatTitle: "Logonuzu gönderin, fiyatı hemen öğrenin.",
+    chatText: "Teklif, esans seçimi, tasarım ve sipariş: hepsi tek bir WhatsApp mesajıyla başlar.",
+    chatName: "Kutluk Promosyon",
+    chatStatus: "WhatsApp üzerinden yazın",
+    chatHint: "Mesajınız hazır, tek dokunuşla gönderin",
+    fab: "WhatsApp'tan yazın",
+    liveFrom: "Atölyeden",
+    showEyebrow: "Ürettiklerimiz",
+    showTitle: "Her şekil. Her logo.",
+    showText: "Kare, altıgen, araba ya da kendi logonuzun silüeti: özel kesimle tasarımınızı birebir üretiyoruz. Aşağıdakiler gerçek müşteri siparişleri.",
+    realWork: "Gerçek sipariş",
+    reel: [["Baskı", "Logo ve tasarım baskı sürecine alınır."], ["Kesim", "Ürün formu özel kesimle hazırlanır."], ["İp takma", "Her ürüne askı ipi makinede takılır."], ["Esans", "Seçilen koku ürüne kontrollü şekilde uygulanır."], ["Paketleme", "Ürünler tek tek poşetlenir."], ["Sevkiyat", "Koliler hazır, yola çıkmayı bekliyor."]],
   },
   en: {
     storyTitle: "From product idea to packaged delivery in one process.",
@@ -62,6 +98,24 @@ export const ui: Record<Lang, UI> = {
     play: "From the workshop",
     backTop: "Top",
     address: "Address",
+    worldEyebrow: "Worldwide shipping",
+    worldTitle: "From Istanbul to anywhere in the world.",
+    worldText: "We ship to all 81 provinces of Turkey and worldwide. Your order is produced and packed in our own workshop and delivered to your door.",
+    worldStats: [["81", "Provinces in Turkey"], ["World", "International shipping"], ["12 Days", "Production time"]],
+    worldDrag: "Drag to turn the globe",
+    chatEyebrow: "WhatsApp",
+    chatTitle: "Send your logo, get your price right away.",
+    chatText: "Quotes, scent choice, design and orders all start with one WhatsApp message.",
+    chatName: "Kutluk Promosyon",
+    chatStatus: "Write to us on WhatsApp",
+    chatHint: "Your message is ready, send it with one tap",
+    fab: "Message us on WhatsApp",
+    liveFrom: "From the workshop",
+    showEyebrow: "Our work",
+    showTitle: "Any shape. Any logo.",
+    showText: "Square, hexagon, a car or the outline of your own logo: with custom cutting we produce your design exactly. These are real customer orders.",
+    realWork: "Real order",
+    reel: [["Printing", "Logo and design are taken into the printing process."], ["Cutting", "The product shape is prepared with custom cutting."], ["Cord", "A hanging cord is fitted to every piece by machine."], ["Scent", "The selected scent is applied in a controlled way."], ["Packaging", "Every piece is bagged one by one."], ["Shipping", "Boxes packed and ready to go."]],
   },
   de: {
     storyTitle: "Von der Produktidee bis zur verpackten Lieferung.",
@@ -83,6 +137,24 @@ export const ui: Record<Lang, UI> = {
     play: "Aus der Werkstatt",
     backTop: "Nach oben",
     address: "Adresse",
+    worldEyebrow: "Weltweiter Versand",
+    worldTitle: "Von Istanbul in die ganze Welt.",
+    worldText: "Wir liefern in alle 81 Provinzen der Türkei und weltweit. Ihre Bestellung wird in unserer eigenen Werkstatt produziert, verpackt und bis zu Ihnen geliefert.",
+    worldStats: [["81", "Provinzen in der Türkei"], ["Welt", "Internationaler Versand"], ["12 Tage", "Produktionszeit"]],
+    worldDrag: "Ziehen, um den Globus zu drehen",
+    chatEyebrow: "WhatsApp",
+    chatTitle: "Logo senden, Preis sofort erfahren.",
+    chatText: "Angebot, Duftauswahl, Design und Bestellung: alles beginnt mit einer WhatsApp-Nachricht.",
+    chatName: "Kutluk Promosyon",
+    chatStatus: "Schreiben Sie uns auf WhatsApp",
+    chatHint: "Ihre Nachricht ist fertig, mit einem Tipp senden",
+    fab: "Auf WhatsApp schreiben",
+    liveFrom: "Aus der Werkstatt",
+    showEyebrow: "Unsere Arbeiten",
+    showTitle: "Jede Form. Jedes Logo.",
+    showText: "Quadrat, Sechseck, ein Auto oder die Umrisse Ihres Logos: mit Sonderzuschnitt produzieren wir Ihr Design exakt. Das sind echte Kundenaufträge.",
+    realWork: "Echter Auftrag",
+    reel: [["Druck", "Logo und Design gehen in den Druckprozess."], ["Schnitt", "Die Produktform wird mit Sonderform vorbereitet."], ["Kordel", "Jedes Stück bekommt maschinell seine Aufhängekordel."], ["Duft", "Der ausgewählte Duft wird kontrolliert aufgetragen."], ["Verpackung", "Jedes Stück wird einzeln verpackt."], ["Versand", "Kartons gepackt und versandbereit."]],
   },
   fr: {
     storyTitle: "De l’idée produit à la livraison emballée.",
@@ -104,6 +176,24 @@ export const ui: Record<Lang, UI> = {
     play: "À l’atelier",
     backTop: "Haut",
     address: "Adresse",
+    worldEyebrow: "Livraison mondiale",
+    worldTitle: "D’Istanbul vers le monde entier.",
+    worldText: "Nous livrons dans les 81 provinces de Turquie et dans le monde entier. Votre commande est produite et emballée dans notre propre atelier, puis livrée chez vous.",
+    worldStats: [["81", "Provinces en Turquie"], ["Monde", "Livraison internationale"], ["12 jours", "Délai de production"]],
+    worldDrag: "Faites glisser pour tourner le globe",
+    chatEyebrow: "WhatsApp",
+    chatTitle: "Envoyez votre logo, recevez votre prix tout de suite.",
+    chatText: "Devis, choix du parfum, design et commande : tout commence par un message WhatsApp.",
+    chatName: "Kutluk Promosyon",
+    chatStatus: "Écrivez-nous sur WhatsApp",
+    chatHint: "Votre message est prêt, envoyez-le d’un geste",
+    fab: "Écrire sur WhatsApp",
+    liveFrom: "À l’atelier",
+    showEyebrow: "Nos réalisations",
+    showTitle: "Toutes les formes. Tous les logos.",
+    showText: "Carré, hexagone, voiture ou silhouette de votre logo : grâce à la découpe sur mesure, nous produisons votre design à l’identique. Ce sont de vraies commandes clients.",
+    realWork: "Commande réelle",
+    reel: [["Impression", "Le logo et le design passent en impression."], ["Découpe", "La forme du produit est préparée par découpe."], ["Cordon", "Chaque pièce reçoit son cordon à la machine."], ["Parfum", "Le parfum choisi est appliqué de manière contrôlée."], ["Emballage", "Chaque pièce est emballée une par une."], ["Expédition", "Cartons prêts à partir."]],
   },
   ar: {
     storyTitle: "من فكرة المنتج إلى التسليم المغلف في عملية واحدة.",
@@ -125,6 +215,24 @@ export const ui: Record<Lang, UI> = {
     play: "من الورشة",
     backTop: "للأعلى",
     address: "العنوان",
+    worldEyebrow: "شحن إلى جميع أنحاء العالم",
+    worldTitle: "من إسطنبول إلى كل مكان في العالم.",
+    worldText: "نشحن إلى جميع محافظات تركيا الـ81 وإلى جميع أنحاء العالم. يُنتَج طلبك ويُغلَّف في ورشتنا الخاصة ثم يصل إلى بابك.",
+    worldStats: [["81", "محافظة في تركيا"], ["العالم", "شحن دولي"], ["12 يوم عمل", "مدة الإنتاج"]],
+    worldDrag: "اسحب لتدوير الكرة",
+    chatEyebrow: "واتساب",
+    chatTitle: "أرسل شعارك واعرف السعر فوراً.",
+    chatText: "العرض واختيار الرائحة والتصميم والطلب: كل شيء يبدأ برسالة واتساب واحدة.",
+    chatName: "Kutluk Promosyon",
+    chatStatus: "راسلنا على واتساب",
+    chatHint: "رسالتك جاهزة، أرسلها بلمسة واحدة",
+    fab: "راسلنا على واتساب",
+    liveFrom: "من الورشة",
+    showEyebrow: "أعمالنا",
+    showTitle: "أي شكل. أي شعار.",
+    showText: "مربع أو سداسي أو سيارة أو حدود شعارك: بالقص الخاص ننتج تصميمك كما هو تماماً. هذه طلبات حقيقية لعملائنا.",
+    realWork: "طلب حقيقي",
+    reel: [["الطباعة", "يتم إدخال الشعار والتصميم إلى مرحلة الطباعة."], ["القص", "يتم تجهيز شكل المنتج بالقص الخاص."], ["الخيط", "يُركَّب خيط التعليق لكل قطعة آلياً."], ["الرائحة", "يتم تطبيق الرائحة المختارة بشكل متحكم."], ["التغليف", "تُغلَّف كل قطعة على حدة."], ["الشحن", "الصناديق جاهزة للانطلاق."]],
   },
 };
 

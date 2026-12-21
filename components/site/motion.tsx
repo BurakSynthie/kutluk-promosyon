@@ -57,10 +57,32 @@ export function SmoothScroll() {
  * Re-runs when `dep` (the language) changes so split lines match the new text.
  */
 export function useSiteMotion(dep: unknown) {
+  // videos marked data-autoplay play only while on screen (and never under reduced motion)
+  useEffect(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const vids = Array.from(document.querySelectorAll<HTMLVideoElement>("video[data-autoplay]"));
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting && !reduce) v.play().catch(() => {});
+          else v.pause();
+        }),
+      { rootMargin: "200px 0px" }
+    );
+    vids.forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, [dep]);
+
   useIso(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     let splits: SplitText[] = [];
+    let firstVisit = false;
+    try {
+      firstVisit = sessionStorage.getItem("kp-intro") !== "1";
+    } catch {}
+    const heroDelay = firstVisit ? 2.7 : 0.15;
 
     const ctx = gsap.context(() => {
       document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
@@ -75,7 +97,7 @@ export function useSiteMotion(dep: unknown) {
               duration: 1.2,
               ease: "expo.out",
               stagger: 0.08,
-              delay: el.dataset.split === "now" ? 0.15 : 0,
+              delay: el.dataset.split === "now" ? heroDelay : 0,
               scrollTrigger:
                 el.dataset.split === "now"
                   ? undefined
@@ -87,12 +109,13 @@ export function useSiteMotion(dep: unknown) {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
+        const inHero = !!el.closest("#home");
         gsap.from(el, {
           y: 48,
           opacity: 0,
           duration: 1.1,
           ease: "expo.out",
-          delay: Number(el.dataset.rise) || 0,
+          delay: (Number(el.dataset.rise) || 0) + (inHero ? heroDelay : 0),
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
         });
       });
@@ -132,6 +155,58 @@ export function useSiteMotion(dep: unknown) {
             scrollTrigger: { trigger: el, start: "top 85%", once: true },
           }
         );
+      });
+
+      // dark bands open like a curtain as they arrive: rounded, inset, then full-bleed
+      gsap.utils.toArray<HTMLElement>("[data-curtain]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(0% 3% 0% 3% round 32px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 25%", scrub: true } }
+        );
+      });
+
+      // footer wordmark fills with white from the bottom as it comes up
+      gsap.utils.toArray<HTMLElement>("[data-fillword]").forEach((el) => {
+        const fill = el.querySelector("[data-fill]");
+        if (!fill) return;
+        gsap.fromTo(fill, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "bottom bottom", scrub: true } });
+      });
+
+      // magnetic buttons lean toward the pointer
+      if (matchMedia("(hover: hover)").matches) {
+        gsap.utils.toArray<HTMLElement>("[data-magnetic]").forEach((el) => {
+          const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
+          const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
+          const move = (e: PointerEvent) => {
+            const r = el.getBoundingClientRect();
+            xTo((e.clientX - r.left - r.width / 2) * 0.3);
+            yTo((e.clientY - r.top - r.height / 2) * 0.4);
+          };
+          const leave = () => {
+            xTo(0);
+            yTo(0);
+          };
+          el.addEventListener("pointermove", move);
+          el.addEventListener("pointerleave", leave);
+        });
+      }
+
+      // marquee: speed and direction follow the scroll
+      gsap.utils.toArray<HTMLElement>("[data-marquee]").forEach((el) => {
+        const tw = gsap.to(el, { xPercent: -50, ease: "none", duration: 36, repeat: -1 });
+        let dir = 1;
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate(self) {
+            dir = self.direction;
+            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 300, 6);
+            gsap.to(tw, { timeScale: dir * boost, duration: 0.2, overwrite: true });
+            gsap.to(tw, { timeScale: dir, duration: 1.2, delay: 0.2 });
+          },
+        });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
