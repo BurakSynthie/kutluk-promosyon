@@ -13,6 +13,7 @@ import World from "@/components/site/World";
 import { ChatCta, WhatsAppFab } from "@/components/site/Chat";
 import Intro from "@/components/site/Intro";
 import Showcase from "@/components/site/Showcase";
+import Reviews from "@/components/site/Reviews";
 
 export default function Site({ lang }: { lang: Lang }) {
 
@@ -35,6 +36,7 @@ export default function Site({ lang }: { lang: Lang }) {
       <Reel lang={lang} />
       <Steps lang={lang} />
       <World lang={lang} />
+      <Reviews lang={lang} />
       <Faq lang={lang} />
       <ChatCta lang={lang} />
       <About lang={lang} />

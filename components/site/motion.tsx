@@ -166,13 +166,6 @@ export function useSiteMotion(dep: unknown) {
         );
       });
 
-      // footer wordmark fills with white from the bottom as it comes up
-      gsap.utils.toArray<HTMLElement>("[data-fillword]").forEach((el) => {
-        const fill = el.querySelector("[data-fill]");
-        if (!fill) return;
-        gsap.fromTo(fill, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "bottom bottom", scrub: true } });
-      });
-
       // magnetic buttons lean toward the pointer
       if (matchMedia("(hover: hover)").matches) {
         gsap.utils.toArray<HTMLElement>("[data-magnetic]").forEach((el) => {

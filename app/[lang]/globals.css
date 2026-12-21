@@ -191,6 +191,27 @@ body {
 .scent-line {
   animation: scent 4s linear infinite;
 }
+@keyframes wirespin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+.wire-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wirespin 24s linear infinite;
+}
+.wire-arc {
+  animation: scent 3.2s linear infinite;
+}
+@keyframes belt {
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+.reviews-belt {
+  animation: belt 60s linear infinite;
+}
 @keyframes heroprog {
   from {
     width: 0;
@@ -225,7 +246,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scent-line {
+  .scent-line,
+  .reviews-belt,
+  .wire-spin,
+  .wire-arc {
     animation: none;
   }
   *,

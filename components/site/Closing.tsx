@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { dict, wa, type Lang } from "@/components/i18n";
+import { dict, languages, wa, type Lang } from "@/components/i18n";
 import { instagram, mail, mapsEmbedUrl, mapsOpenUrl, phoneDisplay, ui } from "./ui";
 import { scrollToId } from "./motion";
 import { sectionIds } from "./Header";
-import { Arrow, Plus, WhatsApp } from "./icons";
+import { Arrow, Instagram, Mail, Mark, Phone, Pin, Plus, WhatsApp } from "./icons";
+import Flag from "./Flag";
 
 export function Faq({ lang }: { lang: Lang }) {
   const t = dict[lang];
@@ -132,34 +133,69 @@ export function Footer({ lang }: { lang: Lang }) {
     e.preventDefault();
     scrollToId(id);
   };
+  const socials = [
+    { label: "Instagram", href: `https://www.instagram.com/${instagram}`, Icon: Instagram, ext: true },
+    { label: "WhatsApp", href: wa(lang), Icon: WhatsApp, ext: true },
+    { label: t.contactPhone, href: "tel:+905317234801", Icon: Phone, ext: false },
+    { label: t.contactEmail, href: `mailto:${mail}`, Icon: Mail, ext: false },
+    { label: t.directionsButton, href: mapsOpenUrl, Icon: Pin, ext: true },
+  ];
+  const words = Array.from({ length: 4 });
+
   return (
-    <footer className="bg-violet text-white">
-      <div className="wrap pt-24 md:pt-36">
-        <div className="text-center">
+    <footer className="relative overflow-hidden bg-violet text-white">
+      {/* closing call to action */}
+      <div className="wrap pt-24 text-center md:pt-36">
         <h2 data-split className="display mx-auto max-w-[1100px] text-[clamp(48px,8vw,136px)]">{t.footerTitle}</h2>
         <p data-rise className="mx-auto mt-8 max-w-[520px] text-[17px] leading-relaxed text-white/80">{t.footerText}</p>
         <div data-rise className="mt-10 flex flex-wrap justify-center gap-3">
-          <a data-magnetic href={wa(lang)} className="btn btn-white">
+          <a data-magnetic href={wa(lang)} className="btn btn-white !min-h-[58px] !px-7">
             <WhatsApp />
             {t.footerQuote}
           </a>
-          <a href={mapsOpenUrl} target="_blank" rel="noreferrer" className="btn btn-ghost !shadow-[inset_0_0_0_1px_rgba(255,255,255,.4)] hover:!text-violet">
+          <a href={mapsOpenUrl} target="_blank" rel="noreferrer" className="btn btn-ghost !min-h-[58px] !px-7 !shadow-[inset_0_0_0_1px_rgba(255,255,255,.45)] hover:!text-violet">
             {t.footerDirections}
             <Arrow className="arrow" />
           </a>
         </div>
-        </div>
+      </div>
 
-        <div className="mt-24 grid gap-10 border-t border-white/25 pt-10 text-[15px] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      {/* link panel on ink */}
+      <div className="wrap mt-24">
+        <div data-rise className="grid gap-12 bg-ink p-8 text-[15px] sm:grid-cols-2 md:p-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
-            <p className="max-w-[340px] leading-relaxed text-white/80">{t.footerAbout}</p>
+            <a href="#home" onClick={go("home")} className="inline-flex items-center gap-3" aria-label="Kutluk Promosyon">
+              <Mark className="h-11 w-11" />
+              <span className="leading-none">
+                <span className="display block text-[26px] tracking-wide">Kutluk</span>
+                <span className="label block text-[10px] text-violet-hi">Promosyon</span>
+              </span>
+            </a>
+            <p className="mt-6 max-w-[340px] leading-relaxed text-mute-dark">{t.footerAbout}</p>
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Sosyal medya ve iletişim">
+              {socials.map(({ label, href, Icon, ext }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={ext ? "_blank" : undefined}
+                    rel={ext ? "noreferrer" : undefined}
+                    aria-label={label}
+                    title={label}
+                    className="group relative flex h-12 w-12 items-center justify-center overflow-hidden border border-ink-line text-white transition-colors duration-500 hover:border-violet"
+                  >
+                    <span className="absolute inset-0 translate-y-full bg-violet transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0" aria-hidden="true" />
+                    <Icon className="relative h-5 w-5 transition-transform duration-500 group-hover:scale-110" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <nav aria-label={t.footerMenu}>
-            <p className="label mb-4 text-[11px] text-white/60">{t.footerMenu}</p>
-            <ul className="space-y-2">
+            <p className="label mb-5 text-[11px] text-violet-hi">{t.footerMenu}</p>
+            <ul className="space-y-2.5">
               {t.nav.map((n: string, i: number) => (
                 <li key={n}>
-                  <a href={`#${sectionIds[i]}`} onClick={go(sectionIds[i])} className="ulink">
+                  <a href={`#${sectionIds[i]}`} onClick={go(sectionIds[i])} className="ulink text-white/80 hover:text-white">
                     {n}
                   </a>
                 </li>
@@ -167,11 +203,11 @@ export function Footer({ lang }: { lang: Lang }) {
             </ul>
           </nav>
           <div>
-            <p className="label mb-4 text-[11px] text-white/60">{t.footerProducts}</p>
-            <ul className="space-y-2">
+            <p className="label mb-5 text-[11px] text-violet-hi">{t.footerProducts}</p>
+            <ul className="space-y-2.5">
               {t.footerProductLinks.map((n: string, i: number) => (
                 <li key={n}>
-                  <a href={i < 2 ? "#urunler" : "#esanslar"} onClick={go(i < 2 ? "urunler" : "esanslar")} className="ulink">
+                  <a href={i < 2 ? "#urunler" : "#esanslar"} onClick={go(i < 2 ? "urunler" : "esanslar")} className="ulink text-white/80 hover:text-white">
                     {n}
                   </a>
                 </li>
@@ -179,28 +215,57 @@ export function Footer({ lang }: { lang: Lang }) {
             </ul>
           </div>
           <div>
-            <p className="label mb-4 text-[11px] text-white/60">{t.footerContact}</p>
-            <ul className="space-y-2">
-              <li><a href="tel:+905317234801" className="ulink">{phoneDisplay}</a></li>
-              <li><a href={`mailto:${mail}`} className="ulink">{mail}</a></li>
-              <li><a href={`https://www.instagram.com/${instagram}`} target="_blank" rel="noreferrer" className="ulink">@{instagram}</a></li>
+            <p className="label mb-5 text-[11px] text-violet-hi">{t.footerContact}</p>
+            <ul className="space-y-4">
+              <li>
+                <a href="tel:+905317234801" className="flex items-start gap-3 text-white/80 hover:text-white">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-violet-hi" />
+                  {phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${mail}`} className="flex items-start gap-3 break-all text-white/80 hover:text-white">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-violet-hi" />
+                  {mail}
+                </a>
+              </li>
+              <li>
+                <a href={mapsOpenUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3 text-white/80 hover:text-white">
+                  <Pin className="mt-0.5 h-4 w-4 shrink-0 text-violet-hi" />
+                  <span>{t.addressText}</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div data-fillword className="relative mt-24 overflow-hidden" aria-hidden="true" dir="ltr">
-        <p className="display m-0 select-none whitespace-nowrap text-center text-[24vw] leading-[.8] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,.35)]">
-          Kutluk
-        </p>
-        <p data-fill className="display absolute inset-0 m-0 select-none whitespace-nowrap text-center text-[24vw] leading-[.8] text-white" style={{ clipPath: "inset(100% 0 0 0)" }}>
-          Kutluk
-        </p>
+      {/* KUTLUK PROMOSYON, one after another, in black */}
+      <div className="mt-20 overflow-hidden py-4 md:mt-28" aria-hidden="true" dir="ltr">
+        <div data-marquee className="flex w-max">
+          {[...words, ...words].map((_, i) => (
+            <span key={i} className="display flex shrink-0 items-center gap-[4vw] pe-[4vw] text-[clamp(72px,13vw,220px)] leading-[.85] text-ink">
+              Kutluk Promosyon
+              <svg viewBox="0 0 40 40" className="h-[0.55em] w-[0.55em] shrink-0">
+                <path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="none" stroke="currentColor" strokeWidth="4" />
+                <path d="M14.5 11.5h4.6v6.6l6.1-6.6h5.6l-7.2 7.6 7.6 9.4h-5.8l-5-6.5-1.3 1.4v5.1h-4.6Z" fill="currentColor" />
+              </svg>
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="bg-ink">
-        <div className="wrap flex flex-wrap items-center justify-between gap-4 pb-24 pt-5 text-[13px] text-white/60 md:pb-5">
-          <p>© {new Date().getFullYear()} Kutluk Promosyon. {t.footerRights}</p>
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 pb-28 text-[13px] text-white/55 md:pb-6">
+          <p className="m-0">© {new Date().getFullYear()} Kutluk Promosyon. {t.footerRights}</p>
+          <nav aria-label={u.language} className="flex flex-wrap items-center gap-1">
+            {languages.map((l) => (
+              <a key={l.code} href={`/${l.code}`} hrefLang={l.code} aria-current={lang === l.code ? "true" : undefined} className={`label flex h-11 items-center gap-2 px-2.5 text-[11px] ${lang === l.code ? "text-white" : "hover:text-white"}`}>
+                <Flag lang={l.code as Lang} />
+                {l.code}
+              </a>
+            ))}
+          </nav>
           <button type="button" onClick={() => scrollToId("home")} className="label flex h-11 items-center gap-2 hover:text-white">
             {u.backTop}
             <Arrow className="-rotate-90" />

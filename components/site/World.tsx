@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import createGlobe from "cobe";
 import { dict, wa, type Lang } from "@/components/i18n";
 import { ui } from "./ui";
 import { WhatsApp } from "./icons";
@@ -25,120 +26,167 @@ const DEST: [number, number][] = [
   [59.3293, 18.0686],
 ];
 
+/** Fallback when WebGL is off: an SVG wireframe globe that turns, with the same arcs out of Istanbul. */
+function WireGlobe() {
+  const meridians = Array.from({ length: 12 }, (_, i) => i * 15);
+  return (
+    <svg viewBox="-110 -110 220 220" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <radialGradient id="wg" cx="40%" cy="35%" r="70%">
+          <stop offset="0" stopColor="#2a2140" />
+          <stop offset="1" stopColor="#0b0a0f" />
+        </radialGradient>
+      </defs>
+      <circle r="100" fill="url(#wg)" stroke="#7b3fe4" strokeOpacity=".6" />
+      {[-60, -30, 0, 30, 60].map((lat) => (
+        <ellipse key={lat} cx="0" cy={-Math.sin((lat * Math.PI) / 180) * 100} rx={Math.cos((lat * Math.PI) / 180) * 100} ry={Math.cos((lat * Math.PI) / 180) * 18} fill="none" stroke="#a67cff" strokeOpacity=".18" />
+      ))}
+      <g className="wire-spin">
+        {meridians.map((m) => (
+          <ellipse key={m} rx={Math.abs(Math.cos((m * Math.PI) / 180)) * 100} ry="100" fill="none" stroke="#a67cff" strokeOpacity=".22" />
+        ))}
+      </g>
+      <circle cx="18" cy="-38" r="4" fill="#fff" />
+      {[[-60, -55], [-75, -20], [70, -45], [60, 10], [-20, 40], [40, 60]].map(([x, y], i) => (
+        <g key={i}>
+          <path d={`M18 -38 Q ${(18 + x) / 2} ${(-38 + y) / 2 - 40} ${x} ${y}`} fill="none" stroke="#a67cff" strokeWidth="1.2" pathLength={1} strokeDasharray="0.3 0.7" className="wire-arc" style={{ animationDelay: `${i * 0.4}s` }} />
+          <circle cx={x} cy={y} r="2.4" fill="#a67cff" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** Rotating WebGL globe (cobe) with arcs drawn out of Istanbul one after another. */
 function Globe() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const [ok, setOk] = useState(true);
   useEffect(() => {
     const c = canvas.current;
     if (!c) return;
-    let stop = () => {};
-    let cancelled = false;
-    (async () => {
-      const probe = document.createElement("canvas");
-      if (!probe.getContext("webgl2") && !probe.getContext("webgl")) return;
-      const createGlobe = (await import("cobe")).default;
-      if (cancelled) return;
-      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // turn Istanbul toward the viewer
-      let phi = Math.PI - ((IST[1] * Math.PI) / 180 - Math.PI / 2) + 0.4;
-      const theta = 0.32;
-      let size = c.offsetWidth;
-      const dpr = Math.min(devicePixelRatio, 2);
-      const globe = createGlobe(c, {
-        devicePixelRatio: dpr,
-        width: size * dpr,
-        height: size * dpr,
-        phi,
-        theta,
-        dark: 1,
-        diffuse: 1.4,
-        mapSamples: 22000,
-        mapBrightness: 5.5,
-        mapBaseBrightness: 0.03,
-        baseColor: [0.16, 0.13, 0.22],
-        markerColor: [0.65, 0.49, 1],
-        glowColor: [0.32, 0.18, 0.62],
-        arcColor: [0.65, 0.49, 1],
-        arcWidth: 0.6,
-        arcHeight: 0.28,
-        markers: [{ location: IST, size: 0.09, color: [1, 1, 1] }, ...DEST.map((d) => ({ location: d, size: 0.035 }))],
-        arcs: DEST.map((d) => ({ from: IST, to: d, progress: 0 })),
-        opacity: 0.95,
-      });
-      c.style.opacity = "1";
+    const probe = document.createElement("canvas");
+    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) {
+      setOk(false);
+      return;
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    let phi = Math.PI - ((IST[1] * Math.PI) / 180 - Math.PI / 2) + 0.4;
+    let globe: ReturnType<typeof createGlobe> | null = null;
+    let raf = 0,
+      size = 0,
+      visible = true,
+      dragX: number | null = null,
+      vel = 0;
+    const start = performance.now();
 
-      let dragX: number | null = null,
-        vel = 0,
-        visible = true;
-      const down = (e: PointerEvent) => {
-        dragX = e.clientX;
-        c.style.cursor = "grabbing";
-      };
-      const move = (e: PointerEvent) => {
-        if (dragX === null) return;
-        const dx = e.clientX - dragX;
-        dragX = e.clientX;
-        vel = dx * 0.005;
-        phi += vel;
-      };
-      const up = () => {
-        dragX = null;
-        c.style.cursor = "grab";
-      };
-      c.addEventListener("pointerdown", down);
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
-      const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-      io.observe(c);
-      const ro = new ResizeObserver(() => {
-        size = c.offsetWidth;
-        globe.update({ width: size * dpr, height: size * dpr });
-      });
-      ro.observe(c);
-
-      const start = performance.now();
-      let raf = 0;
-      const frame = (now: number) => {
-        raf = requestAnimationFrame(frame);
-        if (!visible) return;
-        const t = (now - start) / 1000;
-        if (dragX === null) {
-          vel *= 0.94;
-          phi += vel + (reduce ? 0 : 0.0016);
-        }
-        // each arc grows out of Istanbul, then a bright segment keeps travelling along it
-        const arcs = DEST.map((d, i) => {
-          if (reduce) return { from: IST, to: d, progress: 1 };
-          const local = t - 0.6 - i * 0.28;
-          if (local < 1.4) return { from: IST, to: d, progress: Math.max(0, Math.min(1, local / 1.4)) };
-          const p = ((local - 1.4) / 3 + i * 0.13) % 1;
-          return { from: IST, to: d, progress: [Math.max(0, p - 0.35), p] as [number, number] };
+    const make = () => {
+      size = c.clientWidth;
+      if (!size || globe) return;
+      try {
+        globe = createGlobe(c, {
+          devicePixelRatio: dpr,
+          width: size * dpr,
+          height: size * dpr,
+          phi,
+          theta: 0.32,
+          dark: 1,
+          diffuse: 1.4,
+          mapSamples: 24000,
+          mapBrightness: 6,
+          mapBaseBrightness: 0.04,
+          baseColor: [0.17, 0.14, 0.24],
+          markerColor: [0.65, 0.49, 1],
+          glowColor: [0.36, 0.2, 0.7],
+          arcColor: [0.72, 0.58, 1],
+          arcWidth: 0.6,
+          arcHeight: 0.28,
+          markers: [{ location: IST, size: 0.08, color: [1, 1, 1] }, ...DEST.map((d) => ({ location: d, size: 0.035 }))],
+          arcs: DEST.map((d) => ({ from: IST, to: d, progress: reduce ? 1 : 0 })),
         });
-        globe.update({ phi, arcs });
-      };
+        c.style.opacity = "1";
+        raf = requestAnimationFrame(frame);
+      } catch {
+        setOk(false);
+      }
+    };
+
+    const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      stop = () => {
-        cancelAnimationFrame(raf);
-        io.disconnect();
-        ro.disconnect();
-        c.removeEventListener("pointerdown", down);
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
-        globe.destroy();
-      };
-    })();
+      if (!visible || !globe) return;
+      const t = (now - start) / 1000;
+      if (dragX === null) {
+        vel *= 0.94;
+        phi += vel + (reduce ? 0 : 0.0018);
+      }
+      const arcs = DEST.map((d, i) => {
+        if (reduce) return { from: IST, to: d, progress: 1 };
+        const local = t - 0.4 - i * 0.22;
+        if (local < 1.2) return { from: IST, to: d, progress: Math.max(0, Math.min(1, local / 1.2)) };
+        const p = ((local - 1.2) / 3 + i * 0.13) % 1;
+        return { from: IST, to: d, progress: [Math.max(0, p - 0.35), p] as [number, number] };
+      });
+      globe.update({ phi, arcs });
+    };
+
+    const ro = new ResizeObserver(() => {
+      if (!globe) return make();
+      const w = c.clientWidth;
+      if (w && w !== size) {
+        size = w;
+        globe.update({ width: size * dpr, height: size * dpr });
+      }
+    });
+    ro.observe(c);
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "200px 0px" });
+    io.observe(c);
+    const lost = (e: Event) => {
+      e.preventDefault();
+      setOk(false);
+    };
+    c.addEventListener("webglcontextlost", lost);
+
+    const down = (e: PointerEvent) => {
+      dragX = e.clientX;
+      c.style.cursor = "grabbing";
+    };
+    const move = (e: PointerEvent) => {
+      if (dragX === null) return;
+      vel = (e.clientX - dragX) * 0.005;
+      dragX = e.clientX;
+      phi += vel;
+    };
+    const up = () => {
+      dragX = null;
+      c.style.cursor = "grab";
+    };
+    c.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    make();
+
     return () => {
-      cancelled = true;
-      stop();
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      c.removeEventListener("webglcontextlost", lost);
+      c.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      globe?.destroy();
     };
   }, []);
+
   return (
-    <canvas
-      ref={canvas}
-      className="aspect-square w-full cursor-grab opacity-0 transition-opacity duration-[1500ms]"
-      style={{ contain: "layout paint size", touchAction: "pan-y" }}
-      aria-hidden="true"
-    />
+    <div className="relative aspect-square w-full">
+      {ok ? (
+        <canvas ref={canvas} className="absolute inset-0 h-full w-full cursor-grab opacity-0 transition-opacity duration-[1500ms]" style={{ touchAction: "pan-y" }} aria-hidden="true" />
+      ) : (
+        <div className="absolute inset-[6%]">
+          <WireGlobe />
+        </div>
+      )}
+    </div>
   );
 }
 
