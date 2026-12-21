@@ -112,7 +112,7 @@ export function ChatCta({ lang }: { lang: Lang }) {
       <svg data-parallax="0.4" className="pointer-events-none absolute -end-40 -top-20 h-[720px] w-[720px] text-white/[0.07]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.25" aria-hidden="true">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Z" />
       </svg>
-      <div className="wrap relative grid items-center gap-16 py-28 md:py-36 lg:grid-cols-2">
+      <div className="wrap relative grid items-center gap-16 py-20 md:py-32 lg:grid-cols-2">
         <div className="text-center lg:text-start">
           <p data-rise className="label inline-flex items-center gap-2 text-white/75">
             <WhatsApp className="h-4 w-4" />
@@ -143,6 +143,15 @@ export function WhatsAppFab({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const [show, setShow] = useState(false);
   const [bubble, setBubble] = useState(false);
+  // the price calculator has its own WhatsApp button pinned on phones, so step aside there
+  const [inCalc, setInCalc] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById("fiyatlar");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInCalc(e.isIntersecting && window.innerWidth < 1024), { rootMargin: "-20% 0px -20% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const on = () => setShow(window.scrollY > window.innerHeight * 0.6);
     on();
@@ -156,7 +165,7 @@ export function WhatsAppFab({ lang }: { lang: Lang }) {
     };
   }, []);
   return (
-    <div className={`fixed bottom-5 end-5 z-40 flex items-end gap-3 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}>
+    <div className={`fixed bottom-5 end-5 z-40 flex items-end gap-3 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${show && !inCalc ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}>
       <div
         className={`hidden max-w-[240px] origin-bottom-right rounded-2xl rounded-ee-sm bg-white p-4 text-[14px] leading-snug text-ink shadow-[0_20px_60px_rgba(5,1,31,.25)] transition-all duration-500 sm:block ${
           bubble && show ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"

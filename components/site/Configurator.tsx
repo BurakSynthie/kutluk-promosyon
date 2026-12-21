@@ -201,15 +201,15 @@ export default function Configurator({ lang }: { lang: Lang }) {
   const glow = ["rgba(60,9,255,.35)", "rgba(143,130,255,.45)", "rgba(214,190,255,.55)"][group];
 
   return (
-    <section id="fiyatlar" data-curtain className="relative overflow-hidden bg-ink text-white">
+    <section id="fiyatlar" data-curtain className="relative overflow-clip bg-ink text-white">
       <span id="urunler" className="absolute top-0" aria-hidden="true" />
-      <div className="wrap py-28 md:py-36">
-        <Head dark eyebrow={l.eyebrow} title={l.title} text={l.text} className="mb-16" />
+      <div className="wrap py-20 md:py-32">
+        <Head dark eyebrow={l.eyebrow} title={l.title} text={l.text} className="mb-10 md:mb-16" />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           {/* product stage + live summary, sticky on large screens */}
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="relative aspect-[4/5] overflow-hidden bg-ink-2 sm:aspect-[5/5]" style={{ perspective: 1400 }}>
+            <div className="relative aspect-[4/3] overflow-hidden bg-ink-2 lg:aspect-auto lg:h-[min(50vh,500px)]" style={{ perspective: 1400 }}>
               <div className="pointer-events-none absolute inset-0 transition-[background] duration-1000" style={{ background: `radial-gradient(closest-side, ${glow}, transparent)` }} aria-hidden="true" />
               <div
                 className="pointer-events-none absolute inset-0 opacity-40"
@@ -243,8 +243,8 @@ export default function Configurator({ lang }: { lang: Lang }) {
               <span className="label absolute end-4 top-4 bg-violet px-3 py-2 text-[10px]">{p.days}</span>
             </div>
 
-            {/* summary */}
-            <div className="border-x border-b border-ink-line bg-ink-2/60 p-6">
+            {/* summary (large screens; phones get the sticky bar below) */}
+            <div className="hidden border-x border-b border-ink-line bg-ink-2/60 p-6 lg:block">
               <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
                 <div>
                   <dt className="label text-[10px] text-white/40">{l.product}</dt>
@@ -388,6 +388,22 @@ export default function Configurator({ lang }: { lang: Lang }) {
               </div>
               <p className="mt-5 text-sm text-mute-dark">{t.priceNote}</p>
             </Step>
+
+            {/* phones: the choice and price stay pinned to the bottom while picking */}
+            <div className="sticky bottom-3 z-20 mt-6 lg:hidden">
+              <div className="flex items-center gap-3 border border-violet/60 bg-ink/95 p-3 shadow-[0_20px_50px_rgba(0,0,0,.5)]">
+                <img src={`${p.img}-hero.webp`} alt="" className="h-14 w-10 shrink-0 object-contain" />
+                <span className="min-w-0 flex-1 leading-tight">
+                  <span className="block truncate text-[13px] text-white/70">
+                    {p.name} · {t.scentGroups[group]} · {scents[group][scent]}
+                  </span>
+                  <span className="display mt-0.5 block text-[28px]">{fmt(total)}</span>
+                </span>
+                <a href={href} target="_blank" rel="noreferrer" aria-label={l.cta} className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#25d366] text-white">
+                  <WhatsApp className="h-6 w-6" />
+                </a>
+              </div>
+            </div>
 
             {/* side-by-side comparison */}
             <div className="border-t border-ink-line pt-7">

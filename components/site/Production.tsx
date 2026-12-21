@@ -67,7 +67,7 @@ export function Reel({ lang }: { lang: Lang }) {
 
   return (
     <section ref={root} id="uretim" className="overflow-hidden bg-ink text-white lg:h-[100svh]">
-      <div className="flex h-full flex-col py-24 lg:py-16">
+      <div className="flex h-full flex-col py-20 lg:py-16">
         <div className="wrap mb-10 text-center">
           <p data-rise className="label text-violet-hi">{u.play}</p>
           <h2 data-split className="display mt-4 text-[clamp(44px,5.5vw,84px)]">{t.productionTitle}</h2>
@@ -131,7 +131,7 @@ export function Steps({ lang }: { lang: Lang }) {
   const notes: (string | null)[] = [t.stepStart, null, null, null, null, t.stepDelivery];
   return (
     <section className="bg-white">
-      <div className="wrap py-28 md:py-40">
+      <div className="wrap py-20 md:py-32">
         <Head eyebrow={t.productionLabel} title={t.controlledProduction} text={t.controlledProductionText} className="mb-20" />
         <div className="relative">
           <div className="absolute inset-x-0 top-0 h-px bg-line" />
@@ -147,7 +147,7 @@ export function Steps({ lang }: { lang: Lang }) {
             ))}
           </ol>
         </div>
-        <div className="mt-20 grid border-y border-line md:grid-cols-2">
+        <div className="mt-14 grid border-y border-line md:grid-cols-2 md:mt-20">
           <div data-rise className="border-line px-6 py-8 text-center max-md:border-b md:border-e">
             <p className="font-medium">{t.manufacturerGuarantee}</p>
             <p className="mt-2 text-mute">{t.manufacturerGuaranteeText}</p>

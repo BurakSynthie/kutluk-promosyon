@@ -164,19 +164,17 @@ export function useSiteMotion(dep: unknown) {
         );
       });
 
-      // marquee: speed and direction follow the scroll
+      // marquee: always runs forward; scrolling only speeds it up for a moment
       gsap.utils.toArray<HTMLElement>("[data-marquee]").forEach((el) => {
         const tw = gsap.to(el, { xPercent: -50, ease: "none", duration: 36, repeat: -1 });
-        let dir = 1;
         ScrollTrigger.create({
           trigger: el,
           start: "top bottom",
           end: "bottom top",
+          onToggle: (self) => (self.isActive ? tw.play() : tw.pause()),
           onUpdate(self) {
-            dir = self.direction;
-            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 300, 6);
-            gsap.to(tw, { timeScale: dir * boost, duration: 0.2, overwrite: true });
-            gsap.to(tw, { timeScale: dir, duration: 1.2, delay: 0.2 });
+            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 3);
+            gsap.to(tw, { timeScale: boost, duration: 0.25, overwrite: true, onComplete: () => void gsap.to(tw, { timeScale: 1, duration: 1.2 }) });
           },
         });
       });

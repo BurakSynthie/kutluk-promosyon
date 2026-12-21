@@ -26,7 +26,7 @@ export function Story({ lang }: { lang: Lang }) {
   const t = dict[lang];
   return (
     <section className="bg-white">
-      <div className="wrap py-28 md:py-40">
+      <div className="wrap py-20 md:py-32">
         <Head eyebrow={t.productionLabel} title={u.storyTitle} text={u.storyText} />
         <ol data-stagger className="mt-10 flex flex-wrap justify-center gap-2">
           {t.heroSteps.map((s: string, i: number) => (

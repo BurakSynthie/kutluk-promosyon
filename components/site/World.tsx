@@ -296,7 +296,7 @@ export default function World({ lang }: { lang: Lang }) {
   const t = dict[lang];
   return (
     <section id="dunya" data-curtain className="relative overflow-hidden bg-ink text-white">
-      <div className="wrap relative z-10 pt-28 text-center md:pt-36">
+      <div className="wrap relative z-10 pt-20 text-center md:pt-32">
         <p data-rise className="label text-violet-hi">{u.worldEyebrow}</p>
         <h2 data-split className="display mx-auto mt-6 max-w-[980px] text-[clamp(48px,7.5vw,120px)]">{u.worldTitle}</h2>
         <p data-rise className="mx-auto mt-8 max-w-[560px] text-[17px] leading-relaxed text-mute-dark">{u.worldText}</p>

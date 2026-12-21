@@ -14,7 +14,7 @@ export function Faq({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="sorular" className="bg-white">
-      <div className="wrap grid gap-12 py-28 md:py-40 lg:grid-cols-[.8fr_1.2fr]">
+      <div className="wrap grid gap-12 py-20 md:py-32 lg:grid-cols-[.8fr_1.2fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p data-rise className="label mb-6 text-violet">{t.questionsEyebrow}</p>
           <h2 data-split className="display text-[clamp(44px,6vw,92px)]">{t.questionsTitle}</h2>
@@ -73,7 +73,7 @@ export function About({ lang }: { lang: Lang }) {
   ];
   return (
     <section id="iletisim" className="bg-mist">
-      <div className="wrap grid gap-16 py-28 md:py-40 lg:grid-cols-2">
+      <div className="wrap grid gap-16 py-20 md:py-32 lg:grid-cols-2">
         <div>
           <p data-rise className="label mb-6 text-violet">{t.aboutBadge}</p>
           <h2 data-split className="display text-[clamp(40px,5vw,76px)]">{t.aboutTitle}</h2>
@@ -162,9 +162,9 @@ export function Footer({ lang }: { lang: Lang }) {
       </div>
 
       {/* link panel on ink */}
-      <div className="wrap mt-24">
-        <div data-rise className="grid gap-12 bg-ink p-8 text-[15px] sm:grid-cols-2 md:p-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
-          <div>
+      <div className="wrap mt-16 md:mt-24">
+        <div data-rise className="grid grid-cols-2 gap-x-6 gap-y-10 bg-ink p-6 text-[15px] md:p-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
+          <div className="col-span-2 lg:col-span-1">
             <a href="#home" onClick={go("home")} className="inline-flex items-center gap-3" aria-label="Kutluk Promosyon">
               <Logo size="lg" />
             </a>
@@ -211,7 +211,7 @@ export function Footer({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <p className="label mb-5 text-[11px] text-violet-hi">{t.footerContact}</p>
             <ul className="space-y-4">
               <li>
@@ -238,7 +238,7 @@ export function Footer({ lang }: { lang: Lang }) {
       </div>
 
       {/* KUTLUK PROMOSYON, one after another, in black */}
-      <div className="mt-20 overflow-hidden bg-gradient-to-r from-[#0028ed] via-[#3c09ff] to-[#5a1dff] py-5 md:mt-28" aria-hidden="true" dir="ltr">
+      <div className="mt-14 overflow-hidden bg-gradient-to-r from-[#0028ed] via-[#3c09ff] to-[#5a1dff] py-5 md:mt-24" aria-hidden="true" dir="ltr">
         <div data-marquee className="flex w-max">
           {[...words, ...words].map((_, i) => (
             <span key={i} className="brand-word flex shrink-0 items-center gap-[4vw] pe-[4vw] text-[clamp(56px,10vw,170px)] text-ink">

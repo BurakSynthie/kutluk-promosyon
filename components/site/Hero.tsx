@@ -156,7 +156,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <div data-rise="0.3" className="relative mx-auto aspect-[9/14] w-full max-w-[420px] lg:max-w-[460px]">
+        <div data-rise="0.3" className="relative mx-auto aspect-[4/5] w-full max-w-[420px] sm:aspect-[9/14] lg:max-w-[460px]">
           {/* corner ticks frame the clip like a viewfinder */}
           <span className="pointer-events-none absolute -inset-3 z-10" aria-hidden="true">
             <span className="absolute start-0 top-0 h-6 w-6 border-s-2 border-t-2 border-violet-hi" />

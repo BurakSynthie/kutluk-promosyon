@@ -57,8 +57,8 @@ export default function Showcase({ lang }: { lang: Lang }) {
 
   return (
     <section id="isler" className="overflow-hidden bg-white">
-      <div className="wrap py-28 md:py-40">
-        <Head eyebrow={u.showEyebrow} title={u.showTitle} text={u.showText} className="mb-16 md:mb-24" />
+      <div className="wrap py-20 md:py-32">
+        <Head eyebrow={u.showEyebrow} title={u.showTitle} text={u.showText} className="mb-12 md:mb-20" />
         <div ref={grid} className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
           {cols.map((col, i) => (
             <div key={i} data-col className={`flex flex-col gap-3 md:gap-5 ${i === 2 ? "hidden md:flex" : ""}`}>

@@ -44,11 +44,10 @@ function Avatar({ name, country, big }: { name: string; country: keyof typeof Fl
   );
 }
 
-/** One review in the spotlight at a time; the others wait as tabs. Advances on its own, pauses on hover, filters by Turkey/abroad. */
+/** One review in the spotlight at a time; the others wait as tabs. Advances on its own, pauses on hover. */
 export default function Reviews({ lang }: { lang: Lang }) {
   const c = copy[lang];
-  const [filter, setFilter] = useState<"all" | "home" | "abroad">("all");
-  const [i, setI] = useState(0);
+    const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const quote = useRef<HTMLQuoteElement>(null);
   const region = useMemo(() => {
@@ -59,11 +58,9 @@ export default function Reviews({ lang }: { lang: Lang }) {
     }
   }, [lang]);
 
-  const list = useMemo(() => reviews.filter((r) => filter === "all" || (filter === "abroad" ? r.abroad : !r.abroad)), [filter]);
+  const list = reviews;
   const r = list[Math.min(i, list.length - 1)];
   const avg = reviews.reduce((s, x) => s + x.stars, 0) / Math.max(reviews.length, 1);
-
-  useEffect(() => setI(0), [filter]);
 
   // auto-advance every 7 s unless the visitor is reading (hover / focus) or prefers less motion
   useEffect(() => {
@@ -81,7 +78,6 @@ export default function Reviews({ lang }: { lang: Lang }) {
 
   if (!reviews.length || !r) return null;
   const go = (d: number) => setI((v) => (v + d + list.length) % list.length);
-  const counts = { all: reviews.length, home: reviews.filter((x) => !x.abroad).length, abroad: reviews.filter((x) => x.abroad).length };
 
   return (
     <section id="yorumlar" data-curtain className="relative overflow-hidden bg-ink py-28 text-white md:py-40">
@@ -93,31 +89,9 @@ export default function Reviews({ lang }: { lang: Lang }) {
       <div className="wrap relative">
         <Head dark eyebrow={c.eyebrow} title={c.title} text={c.text} />
 
-        <div data-rise className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-          <div className="flex items-center gap-4">
-            <span className="brand-word text-[56px]">{avg.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
-            <span>
-              <Stars n={Math.round(avg)} size={20} />
-              <span className="mt-1 block text-sm text-mute-dark">
-                {reviews.length} {c.count}
-              </span>
-            </span>
-          </div>
-          <div role="tablist" aria-label={c.eyebrow} className="flex rounded-full border border-ink-line p-1">
-            {(["all", "home", "abroad"] as const).map((f) => (
-              <button
-                key={f}
-                type="button"
-                role="tab"
-                aria-selected={filter === f}
-                onClick={() => setFilter(f)}
-                className={`flex h-10 items-center gap-2 rounded-full px-4 text-sm transition-colors duration-300 ${filter === f ? "bg-white text-ink" : "text-white/70 hover:text-white"}`}
-              >
-                {c[f]}
-                <span className={`text-xs ${filter === f ? "text-ink/50" : "text-white/35"}`}>{counts[f]}</span>
-              </button>
-            ))}
-          </div>
+        <div data-rise className="mt-10 flex items-center justify-center gap-4">
+          <span className="brand-word text-[56px]">{avg.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
+          <Stars n={Math.round(avg)} size={24} />
         </div>
 
         <div
@@ -173,7 +147,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
             </figcaption>
             {/* time left on this review */}
             <span className="absolute inset-x-0 bottom-0 h-[2px] bg-white/10" aria-hidden="true">
-              <span key={`${filter}-${i}-${paused}`} className={`block h-full bg-gradient-to-r from-[#0028ed] to-[#8f82ff] ${paused ? "w-0" : "review-progress"}`} />
+              <span key={`${i}-${paused}`} className={`block h-full bg-gradient-to-r from-[#0028ed] to-[#8f82ff] ${paused ? "w-0" : "review-progress"}`} />
             </span>
           </figure>
 
