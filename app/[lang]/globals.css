@@ -260,6 +260,17 @@ body {
 .reviews-belt {
   animation: belt 60s linear infinite;
 }
+@keyframes reviewprog {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.review-progress {
+  animation: reviewprog 7s linear forwards;
+}
 @keyframes heroprog {
   from {
     width: 0;
