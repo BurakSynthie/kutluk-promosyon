@@ -26,6 +26,8 @@ const T: Record<
     continueWa: string;
     disclaimer: string;
     reset: string;
+    badgeFast: string;
+    badgeLive: string;
   }
 > = {
   tr: {
@@ -47,6 +49,8 @@ const T: Record<
     continueWa: "WhatsApp'ta devam et",
     disclaimer: "Yapay zekâ asistanı; kesin teklif WhatsApp'tan verilir.",
     reset: "Sohbeti temizle",
+    badgeFast: "Anında yanıt",
+    badgeLive: "7/24 çevrimiçi",
   },
   en: {
     name: "Kutluk Assistant",
@@ -67,6 +71,8 @@ const T: Record<
     continueWa: "Continue on WhatsApp",
     disclaimer: "AI assistant; final quotes are given on WhatsApp.",
     reset: "Clear chat",
+    badgeFast: "Instant replies",
+    badgeLive: "Online 24/7",
   },
   de: {
     name: "Kutluk Assistent",
@@ -87,6 +93,8 @@ const T: Record<
     continueWa: "Auf WhatsApp weiter",
     disclaimer: "KI-Assistent; verbindliche Angebote gibt es per WhatsApp.",
     reset: "Chat leeren",
+    badgeFast: "Sofortige Antwort",
+    badgeLive: "24/7 online",
   },
   fr: {
     name: "Assistant Kutluk",
@@ -107,6 +115,8 @@ const T: Record<
     continueWa: "Continuer sur WhatsApp",
     disclaimer: "Assistant IA ; les devis définitifs sont donnés sur WhatsApp.",
     reset: "Effacer",
+    badgeFast: "Réponse immédiate",
+    badgeLive: "En ligne 24h/24",
   },
   ar: {
     name: "مساعد كوتلوك",
@@ -127,6 +137,8 @@ const T: Record<
     continueWa: "تابع عبر واتساب",
     disclaimer: "مساعد ذكاء اصطناعي؛ العروض النهائية عبر واتساب.",
     reset: "مسح المحادثة",
+    badgeFast: "رد فوري",
+    badgeLive: "متصل على مدار الساعة",
   },
 };
 
@@ -136,7 +148,7 @@ const KEYS: RegExp[] = [
   /minimum|en az|kaç adet|kac adet|500|mindest|quantité|الحد الأدنى|كمية/i,
   /süre|sure|kaç gün|kac gun|ne zaman|teslim|how long|time|dauer|wie lange|délai|combien de temps|مدة|كم يوم/i,
   /koku|esans|parfüm|parfum|scent|fragrance|duft|odeur|رائحة|روائح|عطر/i,
-  /kargo|gönderi|gonder|yurt ?dışı|yurtdisi|ship|deliver|abroad|versand|liefer|ausland|livr|étranger|شحن|توصيل/i,
+  /kargo|yurt ?dışı|teslimat ücret|yurtdisi|ship|deliver|abroad|versand|liefer|ausland|livr|étranger|شحن|توصيل/i,
 ];
 
 function localAnswer(q: string, chips: [string, string][]) {
@@ -153,7 +165,7 @@ function Rich({ text }: { text: string }) {
           {i > 0 && <br />}
           {line.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
             part.startsWith("**") && part.endsWith("**") ? (
-              <strong key={j} className="font-semibold text-white">
+              <strong key={j} className="font-semibold">
                 {part.slice(2, -2)}
               </strong>
             ) : (
@@ -289,12 +301,23 @@ export default function Assistant({ lang }: { lang: Lang }) {
   return (
     <div ref={box} className="relative mx-auto w-full max-w-[380px]">
       {/* soft glow behind the phone */}
-      <div className="pointer-events-none absolute -inset-10 rounded-[80px] bg-[radial-gradient(closest-side,rgba(143,130,255,.45),transparent)] blur-2xl" aria-hidden="true" />
-      <div className="relative rounded-[52px] bg-gradient-to-b from-[#2a2470] to-[#0d0838] p-[3px] shadow-[0_60px_120px_-30px_rgba(5,1,31,.8)]">
-        <div className="rounded-[49px] bg-[#0b0730] p-[9px]">
-          <div className="relative flex h-[640px] max-h-[78svh] min-h-[540px] flex-col overflow-hidden rounded-[41px] bg-[#07031f]">
+      <div className="pointer-events-none absolute -inset-12 rounded-[90px] bg-[radial-gradient(closest-side,rgba(255,255,255,.55),rgba(143,130,255,.35)_55%,transparent)] blur-2xl" aria-hidden="true" />
+      {/* floating badges (wide screens) */}
+      <span className="absolute -start-32 top-24 z-10 hidden animate-[floaty_6s_ease-in-out_infinite] items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink shadow-[0_18px_40px_-12px_rgba(5,1,31,.45)] xl:flex" aria-hidden="true">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#0028ed] to-[#3c09ff] text-white">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
+        </span>
+        {t.badgeFast}
+      </span>
+      <span className="absolute -end-28 bottom-44 z-10 hidden animate-[floaty_7s_ease-in-out_-3s_infinite] items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink shadow-[0_18px_40px_-12px_rgba(5,1,31,.45)] xl:flex" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e] shadow-[0_0_0_4px_rgba(34,197,94,.2)]" />
+        {t.badgeLive}
+      </span>
+      <div className="relative rounded-[54px] bg-gradient-to-br from-white via-[#e4e1fb] to-[#a9a2ec] p-[3px] shadow-[0_70px_120px_-30px_rgba(5,1,31,.75),inset_0_0_0_1px_rgba(255,255,255,.6)]">
+        <div className="rounded-[51px] bg-[#0a0720] p-[7px]">
+          <div className="relative flex h-[640px] max-h-[78svh] min-h-[540px] flex-col overflow-hidden rounded-[44px] bg-[#f4f3ff]">
             {/* status bar + island */}
-            <div className="relative flex h-11 shrink-0 items-center justify-between px-7 pt-1 text-[12px] font-semibold text-white/90" aria-hidden="true">
+            <div className="relative flex h-11 shrink-0 items-center justify-between px-7 pt-1 text-[12px] font-semibold text-ink" aria-hidden="true">
               <span>{clock}</span>
               <span className="absolute start-1/2 top-2.5 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2" />
               <span className="flex items-center gap-1">
@@ -304,14 +327,14 @@ export default function Assistant({ lang }: { lang: Lang }) {
             </div>
 
             {/* chat header */}
-            <div className="flex shrink-0 items-center gap-3 border-b border-white/[0.06] bg-[#0f0a35]/80 px-4 py-3">
+            <div className="flex shrink-0 items-center gap-3 border-b border-[#e6e3fb] bg-white px-4 py-3">
               <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0028ed] to-[#3c09ff]">
                 <Mark className="h-6 w-6" />
-                <span className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-[#0f0a35] bg-[#25d366]" />
+                <span className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#22c55e]" />
               </span>
               <span className="min-w-0 flex-1 leading-tight">
-                <span className="block truncate text-[15px] font-semibold text-white">{t.name}</span>
-                <span className="block truncate text-[12px] text-[#8fdca6]">{waiting ? "…" : t.status}</span>
+                <span className="block truncate text-[15px] font-semibold text-ink">{t.name}</span>
+                <span className="block truncate text-[12px] font-medium text-[#16a34a]">{waiting ? "…" : t.status}</span>
               </span>
               {msgs.length > 0 && (
                 <button
@@ -319,7 +342,7 @@ export default function Assistant({ lang }: { lang: Lang }) {
                   onClick={() => (abort.current?.abort(), setMsgs([]), setBusy(false), setWaiting(false))}
                   aria-label={t.reset}
                   title={t.reset}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-white/50 transition-colors hover:bg-white/5 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-ink/40 transition-colors hover:bg-[#f1effc] hover:text-ink"
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5" />
@@ -346,8 +369,8 @@ export default function Assistant({ lang }: { lang: Lang }) {
               aria-live="polite"
               className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain px-3.5 py-4 [scrollbar-width:none]"
               style={{
-                backgroundImage: "radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px)",
-                backgroundSize: "14px 14px",
+                backgroundImage: "radial-gradient(rgba(60,9,255,.07) 1px, transparent 1px), linear-gradient(180deg,#f4f3ff,#ebe8ff)",
+                backgroundSize: "14px 14px, 100% 100%",
               }}
             >
               <Bubble role="assistant" at="">
@@ -358,7 +381,7 @@ export default function Assistant({ lang }: { lang: Lang }) {
                 <Bubble key={i} role={m.role} at={m.at}>
                   <Rich text={m.content} />
                   {m.local && (
-                    <a href={waHref} target="_blank" rel="noopener" className="mt-2 flex items-center gap-1.5 font-semibold text-[#8fdca6]">
+                    <a href={waHref} target="_blank" rel="noopener" className="mt-2 flex items-center gap-1.5 font-semibold text-[#128c4a]">
                       <WhatsApp className="h-4 w-4" /> {phoneDisplay}
                     </a>
                   )}
@@ -366,23 +389,23 @@ export default function Assistant({ lang }: { lang: Lang }) {
               ))}
 
               {waiting && (
-                <div className="flex w-fit items-center gap-1 rounded-2xl rounded-es-sm bg-[#1b1650] px-4 py-3.5" aria-label="…">
+                <div className="flex w-fit items-center gap-1 rounded-2xl rounded-es-sm bg-white px-4 py-3.5 shadow-[0_2px_8px_rgba(60,9,255,.08)]" aria-label="…">
                   {[0, 1, 2].map((d) => (
-                    <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/60" style={{ animationDelay: `${d * 0.15}s` }} />
+                    <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#8f82ff]" style={{ animationDelay: `${d * 0.15}s` }} />
                   ))}
                 </div>
               )}
 
               {!busy && unused.length > 0 && msgs.length < 6 && (
                 <div className="mt-1">
-                  <p className="label mb-2 text-[10px] text-white/40">{t.suggest}</p>
+                  <p className="label mb-2 text-[10px] text-ink/45">{t.suggest}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {unused.map(([q, a]) => (
                       <button
                         key={q}
                         type="button"
                         onClick={() => ask(q, a)}
-                        className="rounded-full border border-[#8f82ff]/35 bg-[#8f82ff]/10 px-3 py-1.5 text-start text-[13px] text-[#d9d4ff] transition-colors hover:border-[#8f82ff] hover:bg-[#8f82ff]/25"
+                        className="rounded-full border border-[#cfc8ff] bg-white px-3 py-1.5 text-start text-[13px] font-medium text-[#3c09ff] shadow-[0_2px_6px_rgba(60,9,255,.06)] transition-all hover:-translate-y-px hover:border-[#3c09ff] hover:bg-[#3c09ff] hover:text-white"
                       >
                         {q}
                       </button>
@@ -396,7 +419,7 @@ export default function Assistant({ lang }: { lang: Lang }) {
                   href={waHref}
                   target="_blank"
                   rel="noopener"
-                  className="mx-auto mt-1 flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2 text-[13px] font-semibold text-[#05210f] shadow-[0_8px_24px_rgba(37,211,102,.35)] transition-transform hover:scale-[1.03]"
+                  className="mx-auto mt-1 flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(37,211,102,.35)] transition-transform hover:scale-[1.03]"
                 >
                   <WhatsApp className="h-4 w-4" />
                   {t.continueWa}
@@ -410,7 +433,7 @@ export default function Assistant({ lang }: { lang: Lang }) {
                 e.preventDefault();
                 ask(input);
               }}
-              className="shrink-0 border-t border-white/[0.06] bg-[#0f0a35] px-3 pb-3 pt-2.5"
+              className="shrink-0 border-t border-[#e6e3fb] bg-white px-3 pb-3 pt-2.5"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -421,20 +444,20 @@ export default function Assistant({ lang }: { lang: Lang }) {
                   aria-label={t.placeholder}
                   enterKeyHint="send"
                   autoComplete="off"
-                  className="min-h-[44px] min-w-0 flex-1 rounded-full bg-[#1d1850] px-4 text-[16px] text-white outline-none ring-[#8f82ff] placeholder:text-white/40 focus:ring-1"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-full bg-[#f1effc] px-4 text-[16px] text-ink outline-none ring-[#3c09ff] placeholder:text-ink/40 focus:ring-2"
                 />
                 <button
                   type="submit"
                   disabled={busy || !input.trim()}
                   aria-label={t.send}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25d366] text-[#05210f] transition-all enabled:hover:scale-105 disabled:opacity-40"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0028ed] to-[#3c09ff] text-white shadow-[0_6px_16px_rgba(60,9,255,.35)] transition-all enabled:hover:scale-105 disabled:opacity-35 disabled:shadow-none"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="rtl:-scale-x-100">
                     <path d="M2 21 23 12 2 3v7l15 2-15 2z" />
                   </svg>
                 </button>
               </div>
-              <p className="mt-2 text-center text-[10.5px] text-white/35">{t.disclaimer}</p>
+              <p className="mt-2 text-center text-[10.5px] text-ink/40">{t.disclaimer}</p>
             </form>
           </div>
         </div>
@@ -448,11 +471,11 @@ function Bubble({ role, at, children }: { role: "user" | "assistant"; at: string
   return (
     <div
       className={`max-w-[86%] animate-[bubble_.35s_cubic-bezier(.16,1,.3,1)] px-3.5 py-2.5 text-[14px] leading-[1.45] shadow-sm ${
-        mine ? "ms-auto rounded-2xl rounded-ee-sm bg-[#005c4b] text-white" : "rounded-2xl rounded-es-sm bg-[#1b1650] text-white/90"
+        mine ? "ms-auto rounded-2xl rounded-ee-sm bg-gradient-to-br from-[#0028ed] to-[#3c09ff] text-white" : "rounded-2xl rounded-es-sm bg-white text-ink shadow-[0_2px_8px_rgba(60,9,255,.08)]"
       }`}
     >
       {children}
-      {at && <span className="ms-2 inline-block translate-y-0.5 text-[10px] text-white/45">{at}</span>}
+      {at && <span className={`ms-2 inline-block translate-y-0.5 text-[10px] ${mine ? "text-white/60" : "text-ink/35"}`}>{at}</span>}
     </div>
   );
 }

@@ -334,3 +334,18 @@ body {
     transform: translateY(8px) scale(0.97);
   }
 }
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[floaty"] {
+    animation: none !important;
+  }
+}
