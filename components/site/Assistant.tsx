@@ -1,0 +1,442 @@
+"use client";
+
+import { Fragment, useEffect, useRef, useState } from "react";
+import { wa, type Lang } from "@/components/i18n";
+import { phoneDisplay } from "./ui";
+import { gsap } from "./motion";
+import { Mark, WhatsApp } from "./icons";
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+const PHONE = "905317234801";
+const SESSION_LIMIT = 20;
+
+const T: Record<
+  Lang,
+  {
+    name: string;
+    status: string;
+    hello: string;
+    placeholder: string;
+    send: string;
+    suggest: string;
+    chips: [string, string][];
+    fail: string;
+    limit: string;
+    continueWa: string;
+    disclaimer: string;
+    reset: string;
+  }
+> = {
+  tr: {
+    name: "Kutluk Asistan",
+    status: "Çevrimiçi · anında yanıt",
+    hello: "Merhaba! 👋 Ben Kutluk Asistan. Fiyatlar, esanslar, minimum sipariş, üretim süresi ya da kargo hakkında ne merak ediyorsanız sorun.",
+    placeholder: "Sorunuzu yazın…",
+    send: "Gönder",
+    suggest: "Sık sorulanlar",
+    chips: [
+      ["Fiyatlar ne kadar?", "Tek Kat 1.000 adet: **2.500 TL** (Standart), 2.700 TL (Parfüm), 2.900 TL (VIP).\nSelüloz 1.000 adet: **3.500 TL**, 3.700 TL, 3.800 TL.\nÖzel kesim +200 TL, 3D kesim +75 TL, yoğun koku +900 TL. Fiyatlar detaylara göre değişebilir."],
+      ["Minimum kaç adet?", "Minimum sipariş **1.000 adet**. Daha düşük adetlerde üretim yapmıyoruz."],
+      ["Üretim ne kadar sürer?", "Tasarım onayından sonra **12 iş günü**, yani yaklaşık 2 hafta. Baskı, kesim, esans ve paketleme kendi atölyemizde yapılır."],
+      ["Hangi kokular var?", "3 grupta 40 koku var:\n• **Standart**: Okyanus, Vanilya, Çilek, Lavanta, Çam…\n• **Parfüm**: Black Ice, One Million, Little Trees New Car…\n• **VIP**: Sauvage, Invictus, Bleu de Chanel esintisi…"],
+      ["Yurt dışına gönderiyor musunuz?", "Evet. Türkiye'nin 81 iline ve yurt dışına, Avrupa başta olmak üzere dünya geneline gönderim yapıyoruz."],
+    ],
+    fail: "Şu an yanıt veremedim. Sorunuzu WhatsApp'tan iletirseniz ekibimiz hemen dönüş yapar.",
+    limit: "Bu oturumdaki soru hakkınız doldu. Devamı için WhatsApp'tan yazabilirsiniz.",
+    continueWa: "WhatsApp'ta devam et",
+    disclaimer: "Yapay zekâ asistanı; kesin teklif WhatsApp'tan verilir.",
+    reset: "Sohbeti temizle",
+  },
+  en: {
+    name: "Kutluk Assistant",
+    status: "Online · instant replies",
+    hello: "Hi! 👋 I'm the Kutluk Assistant. Ask me about prices, scents, minimum order, production time or shipping.",
+    placeholder: "Type your question…",
+    send: "Send",
+    suggest: "Popular questions",
+    chips: [
+      ["How much does it cost?", "Single layer, 1,000 pcs: **2,500 TL** (Standard), 2,700 TL (Perfume), 2,900 TL (VIP).\nCellulose, 1,000 pcs: **3,500 TL**, 3,700 TL, 3,800 TL.\nCustom cut +200 TL, 3D cut +75 TL, intense scent +900 TL. Prices may vary with details."],
+      ["What is the minimum order?", "The minimum order is **1,000 pieces**. We don't produce smaller quantities."],
+      ["How long does production take?", "**12 business days** after design approval, about 2 weeks. Printing, cutting, scenting and packing all happen in our own workshop."],
+      ["Which scents do you have?", "40 scents in 3 groups:\n• **Standard**: Ocean, Vanilla, Strawberry, Lavender, Pine…\n• **Perfume**: Black Ice, One Million, Little Trees New Car…\n• **VIP**: inspired by Sauvage, Invictus, Bleu de Chanel…"],
+      ["Do you ship abroad?", "Yes. We ship across Turkey and worldwide, especially to Europe."],
+    ],
+    fail: "I couldn't answer right now. Send your question on WhatsApp and our team will reply quickly.",
+    limit: "You've reached the question limit for this session. Please continue on WhatsApp.",
+    continueWa: "Continue on WhatsApp",
+    disclaimer: "AI assistant; final quotes are given on WhatsApp.",
+    reset: "Clear chat",
+  },
+  de: {
+    name: "Kutluk Assistent",
+    status: "Online · sofortige Antwort",
+    hello: "Hallo! 👋 Ich bin der Kutluk Assistent. Fragen Sie mich zu Preisen, Düften, Mindestmenge, Produktionszeit oder Versand.",
+    placeholder: "Ihre Frage…",
+    send: "Senden",
+    suggest: "Häufige Fragen",
+    chips: [
+      ["Was kostet es?", "Einlagig, 1.000 Stück: **2.500 TL** (Standard), 2.700 TL (Parfüm), 2.900 TL (VIP).\nZellulose, 1.000 Stück: **3.500 TL**, 3.700 TL, 3.800 TL.\nSonderform +200 TL, 3D-Schnitt +75 TL, intensiver Duft +900 TL. Preise können je nach Details variieren."],
+      ["Was ist die Mindestmenge?", "Die Mindestbestellmenge beträgt **1.000 Stück**. Kleinere Mengen produzieren wir nicht."],
+      ["Wie lange dauert die Produktion?", "**12 Werktage** nach Designfreigabe, also etwa 2 Wochen. Druck, Schnitt, Duft und Verpackung erfolgen in unserer eigenen Werkstatt."],
+      ["Welche Düfte gibt es?", "40 Düfte in 3 Gruppen:\n• **Standard**: Ozean, Vanille, Erdbeere, Lavendel, Kiefer…\n• **Parfüm**: Black Ice, One Million, Little Trees New Car…\n• **VIP**: inspiriert von Sauvage, Invictus, Bleu de Chanel…"],
+      ["Liefern Sie ins Ausland?", "Ja. Wir liefern in die ganze Türkei und weltweit, vor allem nach Europa."],
+    ],
+    fail: "Ich konnte gerade nicht antworten. Schreiben Sie uns auf WhatsApp, unser Team meldet sich schnell.",
+    limit: "Das Fragenlimit für diese Sitzung ist erreicht. Bitte schreiben Sie uns auf WhatsApp.",
+    continueWa: "Auf WhatsApp weiter",
+    disclaimer: "KI-Assistent; verbindliche Angebote gibt es per WhatsApp.",
+    reset: "Chat leeren",
+  },
+  fr: {
+    name: "Assistant Kutluk",
+    status: "En ligne · réponse immédiate",
+    hello: "Bonjour ! 👋 Je suis l'assistant Kutluk. Posez-moi vos questions sur les prix, les parfums, la quantité minimum, les délais ou la livraison.",
+    placeholder: "Votre question…",
+    send: "Envoyer",
+    suggest: "Questions fréquentes",
+    chips: [
+      ["Quels sont les prix ?", "Simple couche, 1 000 pièces : **2 500 TL** (Standard), 2 700 TL (Parfum), 2 900 TL (VIP).\nCellulose, 1 000 pièces : **3 500 TL**, 3 700 TL, 3 800 TL.\nDécoupe sur mesure +200 TL, découpe 3D +75 TL, parfum intense +900 TL. Les prix peuvent varier selon les détails."],
+      ["Quelle est la quantité minimum ?", "La commande minimum est de **1 000 pièces**. Nous ne produisons pas de plus petites quantités."],
+      ["Quel est le délai de production ?", "**12 jours ouvrés** après validation du design, soit environ 2 semaines. Impression, découpe, parfum et emballage sont faits dans notre propre atelier."],
+      ["Quels parfums proposez-vous ?", "40 parfums en 3 groupes :\n• **Standard** : Océan, Vanille, Fraise, Lavande, Pin…\n• **Parfum** : Black Ice, One Million, Little Trees New Car…\n• **VIP** : inspirés de Sauvage, Invictus, Bleu de Chanel…"],
+      ["Livrez-vous à l'étranger ?", "Oui. Nous livrons dans toute la Turquie et dans le monde entier, surtout en Europe."],
+    ],
+    fail: "Je n'ai pas pu répondre. Envoyez votre question sur WhatsApp, notre équipe vous répondra rapidement.",
+    limit: "Vous avez atteint la limite de questions pour cette session. Continuez sur WhatsApp.",
+    continueWa: "Continuer sur WhatsApp",
+    disclaimer: "Assistant IA ; les devis définitifs sont donnés sur WhatsApp.",
+    reset: "Effacer",
+  },
+  ar: {
+    name: "مساعد كوتلوك",
+    status: "متصل · رد فوري",
+    hello: "مرحباً! 👋 أنا مساعد كوتلوك. اسألني عن الأسعار والروائح والحد الأدنى للطلب ومدة الإنتاج والشحن.",
+    placeholder: "اكتب سؤالك…",
+    send: "إرسال",
+    suggest: "أسئلة شائعة",
+    chips: [
+      ["كم الأسعار؟", "طبقة واحدة، 1000 قطعة: **2500 ليرة** (عادي)، 2700 (عطر)، 2900 (VIP).\nسليلوز، 1000 قطعة: **3500 ليرة**، 3700، 3800.\nقص خاص +200، قص ثلاثي الأبعاد +75، رائحة مركزة +900. قد تختلف الأسعار حسب التفاصيل."],
+      ["ما الحد الأدنى للطلب؟", "الحد الأدنى للطلب **1000 قطعة**. لا ننتج كميات أقل."],
+      ["كم تستغرق مدة الإنتاج؟", "**12 يوم عمل** بعد اعتماد التصميم، أي حوالي أسبوعين. الطباعة والقص والعطر والتغليف تتم في ورشتنا."],
+      ["ما الروائح المتوفرة؟", "40 رائحة في 3 مجموعات:\n• **عادي**: محيط، فانيليا، فراولة، لافندر، صنوبر…\n• **عطر**: Black Ice، One Million، Little Trees New Car…\n• **VIP**: مستوحاة من Sauvage وInvictus وBleu de Chanel…"],
+      ["هل تشحنون للخارج؟", "نعم. نشحن إلى جميع أنحاء تركيا وإلى العالم، خاصة أوروبا."],
+    ],
+    fail: "لم أتمكن من الرد الآن. أرسل سؤالك عبر واتساب وسيرد فريقنا بسرعة.",
+    limit: "وصلت إلى حد الأسئلة لهذه الجلسة. تابع عبر واتساب من فضلك.",
+    continueWa: "تابع عبر واتساب",
+    disclaimer: "مساعد ذكاء اصطناعي؛ العروض النهائية عبر واتساب.",
+    reset: "مسح المحادثة",
+  },
+};
+
+/** Renders **bold** and line breaks; everything else stays plain text (no HTML from the model). */
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("\n").map((line, i) => (
+        <Fragment key={i}>
+          {i > 0 && <br />}
+          {line.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
+            part.startsWith("**") && part.endsWith("**") ? (
+              <strong key={j} className="font-semibold text-white">
+                {part.slice(2, -2)}
+              </strong>
+            ) : (
+              <Fragment key={j}>{part}</Fragment>
+            )
+          )}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+function time() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+
+/** The phone in the WhatsApp section: a live assistant that answers questions about the products. */
+export default function Assistant({ lang }: { lang: Lang }) {
+  const t = T[lang];
+  const [msgs, setMsgs] = useState<(Msg & { at: string; local?: boolean })[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [sent, setSent] = useState(0);
+  const scroller = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const abort = useRef<AbortController | null>(null);
+  const [clock, setClock] = useState("12:04");
+  useEffect(() => {
+    const tick = () => setClock(time());
+    tick();
+    const id = window.setInterval(tick, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  // keep the newest message in view
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [msgs, waiting]);
+
+  // gentle entrance only; the phone stays still while people use it
+  useEffect(() => {
+    const el = box.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tw = gsap.from(el, { y: 60, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+    return () => {
+      tw.scrollTrigger?.kill();
+      tw.kill();
+    };
+  }, []);
+
+  useEffect(() => () => abort.current?.abort(), []);
+
+  const push = (m: Msg & { local?: boolean }) => setMsgs((list) => [...list, { ...m, at: time() }]);
+
+  async function ask(question: string, preset?: string) {
+    const q = question.trim().slice(0, 400);
+    if (!q || busy) return;
+    if (sent >= SESSION_LIMIT) {
+      push({ role: "user", content: q });
+      push({ role: "assistant", content: t.limit, local: true });
+      return;
+    }
+    setInput("");
+    setSent((n) => n + 1);
+    const history = [...msgs.filter((m) => !m.local).map(({ role, content }) => ({ role, content })), { role: "user" as const, content: q }];
+    push({ role: "user", content: q });
+    setBusy(true);
+    setWaiting(true);
+
+    // ready answers for the suggested questions: instant, no AI needed
+    if (preset) {
+      await new Promise((r) => setTimeout(r, 650 + Math.random() * 400));
+      setWaiting(false);
+      push({ role: "assistant", content: preset });
+      setBusy(false);
+      return;
+    }
+
+    try {
+      abort.current = new AbortController();
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang, messages: history.slice(-8) }),
+        signal: abort.current.signal,
+      });
+      if (!res.ok || !res.body) throw new Error(String(res.status));
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let text = "";
+      let started = false;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        text += dec.decode(value, { stream: true });
+        if (!text.trim()) continue;
+        if (!started) {
+          started = true;
+          setWaiting(false);
+          push({ role: "assistant", content: text });
+        } else {
+          setMsgs((list) => {
+            const next = list.slice();
+            next[next.length - 1] = { ...next[next.length - 1], content: text };
+            return next;
+          });
+        }
+      }
+      if (!started) throw new Error("empty");
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return;
+      setWaiting(false);
+      push({ role: "assistant", content: t.fail, local: true });
+    } finally {
+      setWaiting(false);
+      setBusy(false);
+    }
+  }
+
+  const userQs = msgs.filter((m) => m.role === "user").map((m) => m.content);
+  const waText = userQs.length
+    ? `${lang === "tr" ? "Merhaba, sitedeki asistana şunu sordum" : "Hello, I asked the site assistant"}: "${userQs[userQs.length - 1]}"`
+    : null;
+  const waHref = waText ? `https://wa.me/${PHONE}?text=${encodeURIComponent(waText)}` : wa(lang);
+  const answered = msgs.some((m) => m.role === "assistant");
+  const unused = t.chips.filter(([q]) => !userQs.includes(q));
+
+  return (
+    <div ref={box} className="relative mx-auto w-full max-w-[380px]">
+      {/* soft glow behind the phone */}
+      <div className="pointer-events-none absolute -inset-10 rounded-[80px] bg-[radial-gradient(closest-side,rgba(143,130,255,.45),transparent)] blur-2xl" aria-hidden="true" />
+      <div className="relative rounded-[52px] bg-gradient-to-b from-[#2a2470] to-[#0d0838] p-[3px] shadow-[0_60px_120px_-30px_rgba(5,1,31,.8)]">
+        <div className="rounded-[49px] bg-[#0b0730] p-[9px]">
+          <div className="relative flex h-[640px] max-h-[78svh] min-h-[540px] flex-col overflow-hidden rounded-[41px] bg-[#07031f]">
+            {/* status bar + island */}
+            <div className="relative flex h-11 shrink-0 items-center justify-between px-7 pt-1 text-[12px] font-semibold text-white/90" aria-hidden="true">
+              <span>{clock}</span>
+              <span className="absolute start-1/2 top-2.5 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black rtl:translate-x-1/2" />
+              <span className="flex items-center gap-1">
+                <svg width="16" height="10" viewBox="0 0 16 10" fill="currentColor"><rect x="0" y="6" width="3" height="4" rx="1" /><rect x="4.3" y="4" width="3" height="6" rx="1" /><rect x="8.6" y="2" width="3" height="8" rx="1" /><rect x="12.9" y="0" width="3" height="10" rx="1" /></svg>
+                <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x=".5" y=".5" width="18" height="10" rx="3" stroke="currentColor" opacity=".5" /><rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor" /><rect x="19.5" y="3.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".5" /></svg>
+              </span>
+            </div>
+
+            {/* chat header */}
+            <div className="flex shrink-0 items-center gap-3 border-b border-white/[0.06] bg-[#0f0a35]/80 px-4 py-3">
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0028ed] to-[#3c09ff]">
+                <Mark className="h-6 w-6" />
+                <span className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-[#0f0a35] bg-[#25d366]" />
+              </span>
+              <span className="min-w-0 flex-1 leading-tight">
+                <span className="block truncate text-[15px] font-semibold text-white">{t.name}</span>
+                <span className="block truncate text-[12px] text-[#8fdca6]">{waiting ? "…" : t.status}</span>
+              </span>
+              {msgs.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => (abort.current?.abort(), setMsgs([]), setBusy(false), setWaiting(false))}
+                  aria-label={t.reset}
+                  title={t.reset}
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-white/50 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5" />
+                  </svg>
+                </button>
+              )}
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener"
+                aria-label={t.continueWa}
+                title={t.continueWa}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25d366] text-white transition-transform hover:scale-110"
+              >
+                <WhatsApp className="h-5 w-5" />
+              </a>
+            </div>
+
+            {/* messages */}
+            <div
+              ref={scroller}
+              data-lenis-prevent
+              role="log"
+              aria-live="polite"
+              className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain px-3.5 py-4 [scrollbar-width:none]"
+              style={{
+                backgroundImage: "radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px)",
+                backgroundSize: "14px 14px",
+              }}
+            >
+              <Bubble role="assistant" at="">
+                {t.hello}
+              </Bubble>
+
+              {msgs.map((m, i) => (
+                <Bubble key={i} role={m.role} at={m.at}>
+                  <Rich text={m.content} />
+                  {m.local && (
+                    <a href={waHref} target="_blank" rel="noopener" className="mt-2 flex items-center gap-1.5 font-semibold text-[#8fdca6]">
+                      <WhatsApp className="h-4 w-4" /> {phoneDisplay}
+                    </a>
+                  )}
+                </Bubble>
+              ))}
+
+              {waiting && (
+                <div className="flex w-fit items-center gap-1 rounded-2xl rounded-es-sm bg-[#1b1650] px-4 py-3.5" aria-label="…">
+                  {[0, 1, 2].map((d) => (
+                    <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/60" style={{ animationDelay: `${d * 0.15}s` }} />
+                  ))}
+                </div>
+              )}
+
+              {!busy && unused.length > 0 && msgs.length < 6 && (
+                <div className="mt-1">
+                  <p className="label mb-2 text-[10px] text-white/40">{t.suggest}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {unused.map(([q, a]) => (
+                      <button
+                        key={q}
+                        type="button"
+                        onClick={() => ask(q, a)}
+                        className="rounded-full border border-[#8f82ff]/35 bg-[#8f82ff]/10 px-3 py-1.5 text-start text-[13px] text-[#d9d4ff] transition-colors hover:border-[#8f82ff] hover:bg-[#8f82ff]/25"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {answered && !busy && (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener"
+                  className="mx-auto mt-1 flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-2 text-[13px] font-semibold text-[#05210f] shadow-[0_8px_24px_rgba(37,211,102,.35)] transition-transform hover:scale-[1.03]"
+                >
+                  <WhatsApp className="h-4 w-4" />
+                  {t.continueWa}
+                </a>
+              )}
+            </div>
+
+            {/* composer */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                ask(input);
+              }}
+              className="shrink-0 border-t border-white/[0.06] bg-[#0f0a35] px-3 pb-3 pt-2.5"
+            >
+              <div className="flex items-center gap-2">
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  maxLength={400}
+                  placeholder={t.placeholder}
+                  aria-label={t.placeholder}
+                  enterKeyHint="send"
+                  autoComplete="off"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-full bg-[#1d1850] px-4 text-[16px] text-white outline-none ring-[#8f82ff] placeholder:text-white/40 focus:ring-1"
+                />
+                <button
+                  type="submit"
+                  disabled={busy || !input.trim()}
+                  aria-label={t.send}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25d366] text-[#05210f] transition-all enabled:hover:scale-105 disabled:opacity-40"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="rtl:-scale-x-100">
+                    <path d="M2 21 23 12 2 3v7l15 2-15 2z" />
+                  </svg>
+                </button>
+              </div>
+              <p className="mt-2 text-center text-[10.5px] text-white/35">{t.disclaimer}</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Bubble({ role, at, children }: { role: "user" | "assistant"; at: string; children: React.ReactNode }) {
+  const mine = role === "user";
+  return (
+    <div
+      className={`max-w-[86%] animate-[bubble_.35s_cubic-bezier(.16,1,.3,1)] px-3.5 py-2.5 text-[14px] leading-[1.45] shadow-sm ${
+        mine ? "ms-auto rounded-2xl rounded-ee-sm bg-[#005c4b] text-white" : "rounded-2xl rounded-es-sm bg-[#1b1650] text-white/90"
+      }`}
+    >
+      {children}
+      {at && <span className="ms-2 inline-block translate-y-0.5 text-[10px] text-white/45">{at}</span>}
+    </div>
+  );
+}
