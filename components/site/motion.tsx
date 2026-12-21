@@ -78,6 +78,7 @@ export function useSiteMotion(dep: unknown) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     let splits: SplitText[] = [];
+    const cleanups: (() => void)[] = [];
     const heroDelay = 0.15;
 
     const ctx = gsap.context(() => {
@@ -165,18 +166,37 @@ export function useSiteMotion(dep: unknown) {
       });
 
       // marquee: always runs forward; scrolling only speeds it up for a moment
-      gsap.utils.toArray<HTMLElement>("[data-marquee]").forEach((el) => {
+      // marquee: always runs forward and never stops while on screen; a quick scroll only speeds it up for a moment
+      const bands = gsap.utils.toArray<HTMLElement>("[data-marquee]").map((el) => {
         const tw = gsap.to(el, { xPercent: -50, ease: "none", duration: 36, repeat: -1 });
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: (self) => (self.isActive ? tw.play() : tw.pause()),
-          onUpdate(self) {
-            const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 3);
-            gsap.to(tw, { timeScale: boost, duration: 0.25, overwrite: true, onComplete: () => void gsap.to(tw, { timeScale: 1, duration: 1.2 }) });
-          },
+        return { el, tw };
+      });
+      const io = new IntersectionObserver((entries) =>
+        entries.forEach((e) => {
+          const band = bands.find((x) => x.el === e.target);
+          if (band) (e.isIntersecting ? band.tw.play() : band.tw.pause());
+        })
+      );
+      bands.forEach((x) => io.observe(x.el));
+      let lastY = window.scrollY;
+      let lastT = performance.now();
+      const onScroll = () => {
+        const now = performance.now();
+        const v = Math.abs(window.scrollY - lastY) / Math.max(1, now - lastT); // px per ms
+        lastY = window.scrollY;
+        lastT = now;
+        const boost = 1 + Math.min(v * 2.5, 3);
+        bands.forEach(({ tw }) => {
+          if (tw.paused()) return;
+          gsap.killTweensOf(tw);
+          gsap.timeline().to(tw, { timeScale: boost, duration: 0.2 }).to(tw, { timeScale: 1, duration: 1.2 });
         });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      cleanups.push(() => {
+        io.disconnect();
+        window.removeEventListener("scroll", onScroll);
+        bands.forEach(({ tw }) => tw.kill());
       });
 
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
@@ -215,6 +235,7 @@ export function useSiteMotion(dep: unknown) {
 
     return () => {
       window.removeEventListener("load", refresh);
+      cleanups.forEach((f) => f());
       splits.forEach((s) => s.revert());
       splits = [];
       ctx.revert();

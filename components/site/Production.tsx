@@ -68,7 +68,7 @@ export function Reel({ lang }: { lang: Lang }) {
   return (
     <section ref={root} id="uretim" className="overflow-hidden bg-ink text-white lg:h-[100svh]">
       <div className="flex h-full flex-col py-20 lg:py-16">
-        <div className="wrap mb-10 text-center">
+        <div className="wrap mb-10 text-center lg:mb-8">
           <p data-rise className="label text-violet-hi">{u.play}</p>
           <h2 data-split className="display mt-4 text-[clamp(44px,5.5vw,84px)]">{t.productionTitle}</h2>
           <p data-rise className="mx-auto mt-4 max-w-[560px] text-[16px] leading-relaxed text-mute-dark">{t.productionText}</p>
@@ -77,7 +77,7 @@ export function Reel({ lang }: { lang: Lang }) {
         <div className="min-h-0 flex-1 overflow-x-auto lg:overflow-visible [scrollbar-width:none]">
           <div ref={track} className="flex h-full gap-5 px-5 md:px-8 lg:ps-[max(32px,calc((100vw-1280px)/2))] will-change-transform">
             {clips.map((c, i) => (
-              <figure key={c.src} className={`relative m-0 h-[62svh] shrink-0 overflow-hidden bg-ink-2 lg:h-full lg:max-h-[620px] ${c.wide ? "aspect-video" : "aspect-[9/16]"}`}>
+              <figure key={c.src} className={`relative m-0 h-[62svh] shrink-0 overflow-hidden bg-ink-2 lg:h-full lg:max-h-[620px] ${c.wide ? "aspect-video" : "aspect-[9/16] lg:min-w-[230px]"}`}>
                 <video
                   src={`/videos/${c.src}.mp4`}
                   poster={`/img/poster-${c.src}.webp`}
@@ -88,10 +88,10 @@ export function Reel({ lang }: { lang: Lang }) {
                   className="h-full w-full object-cover"
                   aria-label={u.reel[i][0]}
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-16">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-20 md:p-5 md:pt-20">
                   <span className="label text-violet-hi">0{i + 1}</span>
-                  <span className="display mt-1 block text-[34px]">{u.reel[i][0]}</span>
-                  <span className="mt-1 block text-sm text-white/70">{u.reel[i][1]}</span>
+                  <span className="display mt-1.5 block text-[clamp(22px,2.1vw,32px)] [overflow-wrap:anywhere] [hyphens:auto]">{u.reel[i][0]}</span>
+                  <span className="mt-1.5 line-clamp-3 block text-[13px] leading-snug text-white/75">{u.reel[i][1]}</span>
                 </figcaption>
               </figure>
             ))}

@@ -106,13 +106,22 @@ body {
   font-family: var(--font-display);
   font-stretch: 68%;
   font-weight: 800;
-  line-height: 0.88;
+  line-height: 0.94;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
+/* room above each masked line so accents (Ü, İ, É) are not clipped or pushed into the line above */
+.split-line-mask {
+  padding-top: 0.14em;
+  margin-top: -0.14em;
+}
+[dir="rtl"] .split-line-mask {
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
 [dir="rtl"] .display {
   text-transform: none;
-  line-height: 1.15;
+  line-height: 1.3;
   font-weight: 600;
 }
 
