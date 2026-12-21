@@ -5,6 +5,7 @@ import { dict, languages, wa, type Lang } from "@/components/i18n";
 import { instagram, mail, mapsEmbedUrl, mapsOpenUrl, phoneDisplay, ui } from "./ui";
 import { scrollToId } from "./motion";
 import { sectionIds } from "./Header";
+import { guides, guidesIndex, indexPath, pagePath, sectors, sectorsIndex } from "@/components/content";
 import { Arrow, Instagram, Mail, Phone, Pin, Plus, WhatsApp } from "./icons";
 import Flag from "./Flag";
 import Logo from "./Logo";
@@ -127,10 +128,12 @@ export function About({ lang }: { lang: Lang }) {
   );
 }
 
-export function Footer({ lang }: { lang: Lang }) {
+export function Footer({ lang, paths }: { lang: Lang; paths?: Partial<Record<Lang, string>> }) {
   const t = dict[lang];
   const u = ui[lang];
+  const sec = (id: string) => (paths ? `/${lang}#${id}` : `#${id}`);
   const go = (id: string) => (e: React.MouseEvent) => {
+    if (!document.getElementById(id)) return;
     e.preventDefault();
     scrollToId(id);
   };
@@ -165,7 +168,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="wrap mt-16 md:mt-24">
         <div data-rise className="grid grid-cols-2 gap-x-6 gap-y-10 bg-ink p-6 text-[15px] md:p-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
           <div className="col-span-2 lg:col-span-1">
-            <a href="#home" onClick={go("home")} className="inline-flex items-center gap-3" aria-label="Kutluk Promosyon">
+            <a href={sec("home")} onClick={go("home")} className="inline-flex items-center gap-3" aria-label="Kutluk Promosyon">
               <Logo size="lg" />
             </a>
             <p className="mt-6 max-w-[340px] leading-relaxed text-mute-dark">{t.footerAbout}</p>
@@ -192,7 +195,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <ul className="space-y-2.5">
               {t.nav.map((n: string, i: number) => (
                 <li key={n}>
-                  <a href={`#${sectionIds[i]}`} onClick={go(sectionIds[i])} className="ulink text-white/80 hover:text-white">
+                  <a href={sec(sectionIds[i])} onClick={go(sectionIds[i])} className="ulink text-white/80 hover:text-white">
                     {n}
                   </a>
                 </li>
@@ -204,7 +207,7 @@ export function Footer({ lang }: { lang: Lang }) {
             <ul className="space-y-2.5">
               {t.footerProductLinks.map((n: string, i: number) => (
                 <li key={n}>
-                  <a href={i < 2 ? "#urunler" : "#esanslar"} onClick={go(i < 2 ? "urunler" : "esanslar")} className="ulink text-white/80 hover:text-white">
+                  <a href={sec(i < 2 ? "urunler" : "esanslar")} onClick={go(i < 2 ? "urunler" : "esanslar")} className="ulink text-white/80 hover:text-white">
                     {n}
                   </a>
                 </li>
@@ -235,6 +238,26 @@ export function Footer({ lang }: { lang: Lang }) {
             </ul>
           </div>
         </div>
+
+        {/* industry pages and guides */}
+        <div className="mt-12 grid gap-8 border-t border-white/10 pt-10 md:grid-cols-2">
+          {(["sector", "guide"] as const).map((kind) => (
+            <div key={kind}>
+              <a href={indexPath(lang, kind)} className="label text-[11px] text-violet-hi hover:text-white">
+                {(kind === "sector" ? sectorsIndex : guidesIndex)[lang].title} <span className="inline-block rtl:-scale-x-100">→</span>
+              </a>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {(kind === "sector" ? sectors : guides).map((pg) => (
+                  <li key={pg.id}>
+                    <a href={pagePath(lang, pg)} className="block rounded-full border border-white/15 px-3.5 py-1.5 text-[13px] text-white/75 transition-colors hover:border-white/50 hover:text-white">
+                      {kind === "sector" ? pg.t[lang].kicker : pg.t[lang].title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* KUTLUK PROMOSYON, one after another, in black */}
@@ -257,7 +280,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <p className="m-0">© {new Date().getFullYear()} Kutluk Promosyon. {t.footerRights}</p>
           <nav aria-label={u.language} className="flex flex-wrap items-center gap-1">
             {languages.map((l) => (
-              <a key={l.code} href={`/${l.code}`} hrefLang={l.code} aria-current={lang === l.code ? "true" : undefined} className={`label flex h-11 items-center gap-2 px-2.5 text-[11px] ${lang === l.code ? "text-white" : "hover:text-white"}`}>
+              <a key={l.code} href={paths?.[l.code] ?? `/${l.code}`} hrefLang={l.code} aria-current={lang === l.code ? "true" : undefined} className={`label flex h-11 items-center gap-2 px-2.5 text-[11px] ${lang === l.code ? "text-white" : "hover:text-white"}`}>
                 <Flag lang={l.code as Lang} />
                 {l.code}
               </a>

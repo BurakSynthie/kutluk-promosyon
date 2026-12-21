@@ -10,7 +10,9 @@ import Logo from "./Logo";
 
 export const sectionIds = ["home", "urunler", "fiyatlar", "esanslar", "uretim", "sorular", "iletisim"];
 
-export default function Header({ lang }: { lang: Lang }) {
+export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Record<Lang, string>> }) {
+  // on inner pages section links point back to the home page
+  const sec = (id: string) => (paths ? `/${lang}#${id}` : `#${id}`);
   const t = dict[lang];
   const u = ui[lang];
   const bar = useRef<HTMLElement>(null);
@@ -81,11 +83,12 @@ export default function Header({ lang }: { lang: Lang }) {
   // switching language opens that language's own page and keeps the section you were on
   const keepHash = (code: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const hash = window.location.hash;
+    const hash = paths ? "" : window.location.hash;
     window.location.href = `${e.currentTarget.getAttribute("href") ?? "/" + code}${hash}`;
   };
 
   const go = (id: string) => (e: React.MouseEvent) => {
+    if (!document.getElementById(id)) return; // inner page: follow the link home
     e.preventDefault();
     setOpen(false);
     setTimeout(() => scrollToId(id), open ? 450 : 0);
@@ -100,13 +103,13 @@ export default function Header({ lang }: { lang: Lang }) {
         }`}
       >
         <div className={`wrap flex h-[84px] items-center justify-between gap-6 border-b transition-colors duration-500 ${solid ? "border-transparent" : "border-white/10"}`}>
-          <a href="#home" onClick={go("home")} className="flex items-center gap-3" aria-label="Kutluk Promosyon">
+          <a href={paths ? `/${lang}` : "#home"} onClick={go("home")} className="flex items-center gap-3" aria-label="Kutluk Promosyon">
             <Logo />
           </a>
 
           <nav className="hidden items-center gap-8 text-[14px] text-white/75 lg:flex" aria-label={u.menu}>
             {t.nav.slice(1).map((n: string, i: number) => (
-              <a key={n} href={`#${sectionIds[i + 1]}`} onClick={go(sectionIds[i + 1])} className="ulink py-1 hover:text-white">
+              <a key={n} href={sec(sectionIds[i + 1])} onClick={go(sectionIds[i + 1])} className="ulink py-1 hover:text-white">
                 {n}
               </a>
             ))}
@@ -135,7 +138,7 @@ export default function Header({ lang }: { lang: Lang }) {
                 {languages.map((l) => (
                   <li key={l.code}>
                     <a
-                      href={`/${l.code}`}
+                      href={paths?.[l.code] ?? `/${l.code}`}
                       hrefLang={l.code}
                       lang={l.code}
                       onClick={keepHash(l.code)}
@@ -184,7 +187,7 @@ export default function Header({ lang }: { lang: Lang }) {
             <div key={n} className="overflow-hidden">
               <a
                 data-mi
-                href={`#${sectionIds[i]}`}
+                href={sec(sectionIds[i])}
                 onClick={go(sectionIds[i])}
                 className="display flex items-baseline gap-4 text-[clamp(44px,11vw,96px)] hover:text-violet-hi"
                 tabIndex={open ? 0 : -1}
@@ -200,7 +203,7 @@ export default function Header({ lang }: { lang: Lang }) {
             {languages.map((l) => (
               <a
                 key={l.code}
-                href={`/${l.code}`}
+                href={paths?.[l.code] ?? `/${l.code}`}
                 hrefLang={l.code}
                 onClick={keepHash(l.code)}
                 tabIndex={open ? 0 : -1}

@@ -14,7 +14,11 @@ let lenis: Lenis | null = null;
 
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) {
+    // inner pages have no "home" section: back to the top instead
+    if (id === "home") lenis ? lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
   if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 });
   else el.scrollIntoView({ behavior: "smooth" });
 }
