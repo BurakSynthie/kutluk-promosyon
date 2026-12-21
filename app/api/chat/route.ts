@@ -123,7 +123,7 @@ export async function POST(request: Request) {
       model: MODEL,
       system: system(lang),
       messages,
-      maxOutputTokens: 350,
+      maxOutputTokens: 900,
       temperature: 0.3,
       abortSignal: request.signal,
     });
