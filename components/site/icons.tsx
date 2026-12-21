@@ -36,7 +36,7 @@ export function WhatsApp({ className }: P) {
 export function Mark({ className }: P) {
   return (
     <svg className={className} viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="none" stroke="#a67cff" strokeWidth="2.6" />
+      <path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="none" stroke="#8f82ff" strokeWidth="2.6" />
       <path d="M14.5 11.5h4.6v6.6l6.1-6.6h5.6l-7.2 7.6 7.6 9.4h-5.8l-5-6.5-1.3 1.4v5.1h-4.6Z" fill="#fff" />
     </svg>
   );

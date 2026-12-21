@@ -57,9 +57,9 @@ function ScentLines() {
     <svg viewBox="0 0 400 640" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id="scent" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#a67cff" stopOpacity="0" />
-          <stop offset=".45" stopColor="#a67cff" stopOpacity=".55" />
-          <stop offset="1" stopColor="#a67cff" stopOpacity="0" />
+          <stop offset="0" stopColor="#8f82ff" stopOpacity="0" />
+          <stop offset=".45" stopColor="#8f82ff" stopOpacity=".55" />
+          <stop offset="1" stopColor="#8f82ff" stopOpacity="0" />
         </linearGradient>
       </defs>
       {paths.map((d, i) => (
@@ -98,7 +98,12 @@ export default function Hero({ lang }: { lang: Lang }) {
         }}
         aria-hidden="true"
       />
-      <div className="pointer-events-none absolute end-[5%] top-[18%] h-[520px] w-[520px] rounded-full bg-violet/30 blur-[140px]" aria-hidden="true" />
+      {/* brand gradient washing in from the top corner */}
+      <div
+        className="brand-bg pointer-events-none absolute inset-0 opacity-90"
+        style={{ maskImage: "linear-gradient(170deg, #000 0%, rgba(0,0,0,.65) 35%, transparent 75%)", WebkitMaskImage: "linear-gradient(170deg, #000 0%, rgba(0,0,0,.65) 35%, transparent 75%)" }}
+        aria-hidden="true"
+      />
 
       <div className="wrap relative grid min-h-[100svh] items-center gap-6 pb-10 pt-28 lg:grid-cols-[1.15fr_.85fr] lg:pb-16">
         <div className="relative z-10 text-center lg:text-start">
@@ -116,7 +121,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             {t.heroText}
           </p>
           <div data-rise="0.65" className="mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <a data-magnetic href={wa(lang)} className="btn btn-violet !min-h-[58px] !px-7">
+            <a href={wa(lang)} className="btn btn-violet !min-h-[58px] !px-7">
               <WhatsApp />
               {t.heroWhatsapp}
             </a>

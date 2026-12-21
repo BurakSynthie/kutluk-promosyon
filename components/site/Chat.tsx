@@ -52,11 +52,11 @@ function Phone({ lang }: { lang: Lang }) {
 
   return (
     <div ref={box} className="relative mx-auto w-[300px] will-change-transform sm:w-[330px]" aria-hidden="true">
-      <div className="rounded-[46px] bg-[#1b1822] p-[10px] shadow-[0_60px_120px_-30px_rgba(123,63,228,.55),inset_0_0_0_1.5px_rgba(255,255,255,.12)]">
-        <div className="relative overflow-hidden rounded-[37px] bg-[#0e0d12]">
+      <div className="rounded-[46px] bg-[#100b3d] p-[10px] shadow-[0_60px_120px_-30px_rgba(60,9,255,.55),inset_0_0_0_1.5px_rgba(255,255,255,.12)]">
+        <div className="relative overflow-hidden rounded-[37px] bg-[#07031f]">
           <div className="absolute start-1/2 top-2.5 z-10 h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-black" />
           {/* chat header */}
-          <div className="flex items-center gap-3 bg-[#18161d] px-4 pb-3 pt-11">
+          <div className="flex items-center gap-3 bg-[#120d3a] px-4 pb-3 pt-11">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink">
               <Mark className="h-7 w-7" />
             </span>
@@ -69,7 +69,7 @@ function Phone({ lang }: { lang: Lang }) {
           <div
             className="flex h-[400px] flex-col justify-end gap-3 px-3 pb-4"
             style={{
-              backgroundColor: "#0e0d12",
+              backgroundColor: "#07031f",
               backgroundImage: "radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px)",
               backgroundSize: "14px 14px",
             }}
@@ -86,8 +86,8 @@ function Phone({ lang }: { lang: Lang }) {
             </div>
           </div>
           {/* composer */}
-          <div className="flex items-center gap-2 bg-[#18161d] px-3 py-3">
-            <span className="min-h-[40px] flex-1 rounded-full bg-[#26232d] px-4 py-2.5 text-[13px] leading-tight text-white/90">
+          <div className="flex items-center gap-2 bg-[#120d3a] px-3 py-3">
+            <span className="min-h-[40px] flex-1 rounded-full bg-[#1d1850] px-4 py-2.5 text-[13px] leading-tight text-white/90">
               {sent ? "\u00a0" : typed}
               {!sent && <span className="ms-0.5 inline-block h-[14px] w-[1.5px] translate-y-0.5 animate-pulse bg-[#25d366]" />}
             </span>
@@ -107,7 +107,7 @@ export function ChatCta({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const u = ui[lang];
   return (
-    <section className="relative overflow-hidden bg-violet text-white">
+    <section className="brand-bg relative overflow-hidden text-white">
       {/* big outline WhatsApp mark drifting behind */}
       <svg data-parallax="0.4" className="pointer-events-none absolute -end-40 -top-20 h-[720px] w-[720px] text-white/[0.07]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.25" aria-hidden="true">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Z" />
@@ -121,12 +121,12 @@ export function ChatCta({ lang }: { lang: Lang }) {
           <h2 data-split className="display mt-6 text-[clamp(48px,6.5vw,104px)]">{u.chatTitle}</h2>
           <p data-rise className="mx-auto mt-8 max-w-[480px] text-[18px] leading-relaxed text-white/80 lg:mx-0">{u.chatText}</p>
           <div data-rise className="mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <a data-magnetic href={wa(lang)} className="btn btn-white !min-h-[60px] !px-8 !text-[16px]">
+            <a href={wa(lang)} className="btn btn-white !min-h-[60px] !px-8 !text-[16px]">
               <WhatsApp />
               {t.contactButton}
               <Arrow className="arrow" />
             </a>
-            <a href="tel:+905317234801" className="btn btn-ghost !min-h-[60px] !shadow-[inset_0_0_0_1px_rgba(255,255,255,.45)] hover:!text-violet">
+            <a href="tel:+905317234801" className="btn btn-ghost !min-h-[60px] !shadow-[inset_0_0_0_1px_rgba(255,255,255,.45)]">
               {phoneDisplay}
             </a>
           </div>
@@ -158,7 +158,7 @@ export function WhatsAppFab({ lang }: { lang: Lang }) {
   return (
     <div className={`fixed bottom-5 end-5 z-40 flex items-end gap-3 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}>
       <div
-        className={`hidden max-w-[240px] origin-bottom-right rounded-2xl rounded-ee-sm bg-white p-4 text-[14px] leading-snug text-ink shadow-[0_20px_60px_rgba(11,10,15,.25)] transition-all duration-500 sm:block ${
+        className={`hidden max-w-[240px] origin-bottom-right rounded-2xl rounded-ee-sm bg-white p-4 text-[14px] leading-snug text-ink shadow-[0_20px_60px_rgba(5,1,31,.25)] transition-all duration-500 sm:block ${
           bubble && show ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"
         }`}
         role="status"

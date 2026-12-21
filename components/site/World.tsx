@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import createGlobe from "cobe";
+import { useEffect, useRef } from "react";
 import { dict, wa, type Lang } from "@/components/i18n";
 import { ui } from "./ui";
 import { WhatsApp } from "./icons";
@@ -26,166 +25,261 @@ const DEST: [number, number][] = [
   [59.3293, 18.0686],
 ];
 
-/** Fallback when WebGL is off: an SVG wireframe globe that turns, with the same arcs out of Istanbul. */
-function WireGlobe() {
-  const meridians = Array.from({ length: 12 }, (_, i) => i * 15);
-  return (
-    <svg viewBox="-110 -110 220 220" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <radialGradient id="wg" cx="40%" cy="35%" r="70%">
-          <stop offset="0" stopColor="#2a2140" />
-          <stop offset="1" stopColor="#0b0a0f" />
-        </radialGradient>
-      </defs>
-      <circle r="100" fill="url(#wg)" stroke="#7b3fe4" strokeOpacity=".6" />
-      {[-60, -30, 0, 30, 60].map((lat) => (
-        <ellipse key={lat} cx="0" cy={-Math.sin((lat * Math.PI) / 180) * 100} rx={Math.cos((lat * Math.PI) / 180) * 100} ry={Math.cos((lat * Math.PI) / 180) * 18} fill="none" stroke="#a67cff" strokeOpacity=".18" />
-      ))}
-      <g className="wire-spin">
-        {meridians.map((m) => (
-          <ellipse key={m} rx={Math.abs(Math.cos((m * Math.PI) / 180)) * 100} ry="100" fill="none" stroke="#a67cff" strokeOpacity=".22" />
-        ))}
-      </g>
-      <circle cx="18" cy="-38" r="4" fill="#fff" />
-      {[[-60, -55], [-75, -20], [70, -45], [60, 10], [-20, 40], [40, 60]].map(([x, y], i) => (
-        <g key={i}>
-          <path d={`M18 -38 Q ${(18 + x) / 2} ${(-38 + y) / 2 - 40} ${x} ${y}`} fill="none" stroke="#a67cff" strokeWidth="1.2" pathLength={1} strokeDasharray="0.3 0.7" className="wire-arc" style={{ animationDelay: `${i * 0.4}s` }} />
-          <circle cx={x} cy={y} r="2.4" fill="#a67cff" />
-        </g>
-      ))}
-    </svg>
-  );
+type V3 = [number, number, number];
+const RAD = Math.PI / 180;
+const vec = ([lat, lon]: [number, number]): V3 => [Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD)];
+// spherical interpolation between two points on the globe
+function slerp(a: V3, b: V3, t: number): V3 {
+  const d = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
+  if (d < 1e-6) return a;
+  const s1 = Math.sin((1 - t) * d) / Math.sin(d),
+    s2 = Math.sin(t * d) / Math.sin(d);
+  return [a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2];
 }
 
-/** Rotating WebGL globe (cobe) with arcs drawn out of Istanbul one after another. */
+/**
+ * The real world: country shapes from Natural Earth (world-atlas), drawn on an
+ * orthographic globe with d3-geo. Turkey in violet, routes lifting off Istanbul.
+ * Turns slowly; drag to spin it.
+ */
 function Globe() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [ok, setOk] = useState(true);
   useEffect(() => {
     const c = canvas.current;
     if (!c) return;
-    const probe = document.createElement("canvas");
-    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) {
-      setOk(false);
-      return;
-    }
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    let phi = Math.PI - ((IST[1] * Math.PI) / 180 - Math.PI / 2) + 0.4;
-    let globe: ReturnType<typeof createGlobe> | null = null;
-    let raf = 0,
-      size = 0,
-      visible = true,
-      dragX: number | null = null,
-      vel = 0;
-    const start = performance.now();
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    let cancelled = false;
+    let cleanup = () => {};
 
-    const make = () => {
-      size = c.clientWidth;
-      if (!size || globe) return;
-      try {
-        globe = createGlobe(c, {
-          devicePixelRatio: dpr,
-          width: size * dpr,
-          height: size * dpr,
-          phi,
-          theta: 0.32,
-          dark: 1,
-          diffuse: 1.4,
-          mapSamples: 24000,
-          mapBrightness: 6,
-          mapBaseBrightness: 0.04,
-          baseColor: [0.17, 0.14, 0.24],
-          markerColor: [0.65, 0.49, 1],
-          glowColor: [0.36, 0.2, 0.7],
-          arcColor: [0.72, 0.58, 1],
-          arcWidth: 0.6,
-          arcHeight: 0.28,
-          markers: [{ location: IST, size: 0.08, color: [1, 1, 1] }, ...DEST.map((d) => ({ location: d, size: 0.035 }))],
-          arcs: DEST.map((d) => ({ from: IST, to: d, progress: reduce ? 1 : 0 })),
+    (async () => {
+      const [{ geoOrthographic, geoPath, geoGraticule10 }, { feature, mesh }, topo] = await Promise.all([
+        import("d3-geo"),
+        import("topojson-client"),
+        import("world-atlas/countries-110m.json"),
+      ]);
+      if (cancelled) return;
+      type Topo = import("topojson-specification").Topology<{ countries: import("topojson-specification").GeometryCollection }>;
+      const world = (topo as unknown as { default?: Topo }).default ?? (topo as unknown as Topo);
+      const countries = feature(world, world.objects.countries) as unknown as GeoJSON.FeatureCollection;
+      const borders = mesh(world, world.objects.countries, (a, b) => a !== b);
+      const turkey = countries.features.find((f) => String(f.id) === "792");
+      const graticule = geoGraticule10();
+
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const projection = geoOrthographic().clipAngle(90).precision(0.6);
+      const path = geoPath(projection, ctx);
+      let W = 0,
+        R = 0;
+      let lambda = -IST[1] + 18,
+        phi = -IST[0] + 12;
+      let vel = 0.06;
+      let dragging = false,
+        lx = 0,
+        ly = 0,
+        visible = true;
+      const ist = vec(IST);
+      const dests = DEST.map(vec);
+      const start = performance.now();
+
+      const resize = () => {
+        W = c.clientWidth;
+        c.width = W * dpr;
+        c.height = W * dpr;
+        R = W * 0.46;
+        projection.scale(R).translate([W / 2, W / 2]);
+      };
+      resize();
+
+      // rotate a unit vector by the current view (same rotation the projection uses)
+      const view = (v: V3): V3 => {
+        const l = lambda * RAD,
+          p = phi * RAD;
+        const x1 = v[0] * Math.cos(l) + v[2] * Math.sin(l);
+        const z1 = -v[0] * Math.sin(l) + v[2] * Math.cos(l);
+        const y2 = v[1] * Math.cos(p) + z1 * Math.sin(p);
+        const z2 = -v[1] * Math.sin(p) + z1 * Math.cos(p);
+        return [x1, y2, z2];
+      };
+      const screen = (v: V3, lift = 0) => [W / 2 + v[0] * R * (1 + lift), W / 2 - v[1] * R * (1 + lift)] as const;
+
+      const draw = (now: number) => {
+        const t = (now - start) / 1000;
+        projection.rotate([lambda, phi]);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, W);
+
+        // ocean
+        const g = ctx.createRadialGradient(W / 2 - R * 0.35, W / 2 - R * 0.4, R * 0.1, W / 2, W / 2, R);
+        g.addColorStop(0, "#14096a");
+        g.addColorStop(1, "#05011f");
+        ctx.beginPath();
+        path({ type: "Sphere" });
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        ctx.beginPath();
+        path(graticule);
+        ctx.strokeStyle = "rgba(143,130,255,.07)";
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+
+        // land
+        ctx.beginPath();
+        path(countries);
+        ctx.fillStyle = "#1d1872";
+        ctx.fill();
+        ctx.beginPath();
+        path(borders);
+        ctx.strokeStyle = "rgba(170,175,255,.28)";
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+        if (turkey) {
+          ctx.beginPath();
+          path(turkey);
+          ctx.fillStyle = "#3c09ff";
+          ctx.fill();
+          ctx.strokeStyle = "#c3bdff";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // rim light
+        const rim = ctx.createRadialGradient(W / 2, W / 2, R * 0.82, W / 2, W / 2, R);
+        rim.addColorStop(0, "rgba(60,9,255,0)");
+        rim.addColorStop(1, "rgba(143,130,255,.35)");
+        ctx.beginPath();
+        path({ type: "Sphere" });
+        ctx.fillStyle = rim;
+        ctx.fill();
+
+        // routes: each one grows out of Istanbul, then a bright pulse keeps travelling along it
+        dests.forEach((d, i) => {
+          const local = reduce ? 99 : t - 0.3 - i * 0.18;
+          const grow = Math.max(0, Math.min(1, local / 1.3));
+          if (grow <= 0) return;
+          const N = 48;
+          const pts: { x: number; y: number; z: number }[] = [];
+          for (let k = 0; k <= N * grow; k++) {
+            const s = k / N;
+            const v = view(slerp(ist, d, s));
+            const lift = Math.sin(Math.PI * s) * 0.18;
+            const [x, y] = screen(v, lift);
+            pts.push({ x, y, z: v[2] + lift * 0.9 });
+          }
+          ctx.lineWidth = 1.4;
+          for (let k = 1; k < pts.length; k++) {
+            if (pts[k].z < 0 || pts[k - 1].z < 0) continue;
+            ctx.beginPath();
+            ctx.moveTo(pts[k - 1].x, pts[k - 1].y);
+            ctx.lineTo(pts[k].x, pts[k].y);
+            ctx.strokeStyle = `rgba(160,170,255,${0.25 + 0.45 * Math.min(1, pts[k].z * 3)})`;
+            ctx.stroke();
+          }
+          if (grow >= 1 && !reduce) {
+            const p = ((local - 1.3) / 2.6 + i * 0.17) % 1;
+            const k = Math.floor(p * N);
+            if (pts[k] && pts[k].z > 0) {
+              ctx.beginPath();
+              ctx.arc(pts[k].x, pts[k].y, 2.4, 0, Math.PI * 2);
+              ctx.fillStyle = "#fff";
+              ctx.shadowColor = "#8f82ff";
+              ctx.shadowBlur = 12;
+              ctx.fill();
+              ctx.shadowBlur = 0;
+            }
+          }
+          const end = view(d);
+          if (grow >= 1 && end[2] > 0) {
+            const [x, y] = screen(end);
+            ctx.beginPath();
+            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = "#8f82ff";
+            ctx.fill();
+          }
         });
-        c.style.opacity = "1";
-        raf = requestAnimationFrame(frame);
-      } catch {
-        setOk(false);
-      }
-    };
 
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
-      if (!visible || !globe) return;
-      const t = (now - start) / 1000;
-      if (dragX === null) {
-        vel *= 0.94;
-        phi += vel + (reduce ? 0 : 0.0018);
-      }
-      const arcs = DEST.map((d, i) => {
-        if (reduce) return { from: IST, to: d, progress: 1 };
-        const local = t - 0.4 - i * 0.22;
-        if (local < 1.2) return { from: IST, to: d, progress: Math.max(0, Math.min(1, local / 1.2)) };
-        const p = ((local - 1.2) / 3 + i * 0.13) % 1;
-        return { from: IST, to: d, progress: [Math.max(0, p - 0.35), p] as [number, number] };
-      });
-      globe.update({ phi, arcs });
-    };
+        // Istanbul: white point with a pulse
+        const iv = view(ist);
+        if (iv[2] > 0) {
+          const [x, y] = screen(iv);
+          const pulse = reduce ? 0.5 : (t % 2) / 2;
+          ctx.beginPath();
+          ctx.arc(x, y, 5 + pulse * 18, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255,255,255,${0.6 * (1 - pulse)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#fff";
+          ctx.fill();
+          ctx.font = '500 12px "Geist Mono Variable", ui-monospace, monospace';
+          ctx.fillStyle = "rgba(255,255,255,.85)";
+          ctx.fillText("ISTANBUL", x + 12, y - 10);
+        }
+      };
 
-    const ro = new ResizeObserver(() => {
-      if (!globe) return make();
-      const w = c.clientWidth;
-      if (w && w !== size) {
-        size = w;
-        globe.update({ width: size * dpr, height: size * dpr });
-      }
-    });
-    ro.observe(c);
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "200px 0px" });
-    io.observe(c);
-    const lost = (e: Event) => {
-      e.preventDefault();
-      setOk(false);
-    };
-    c.addEventListener("webglcontextlost", lost);
+      let raf = 0;
+      const loop = (now: number) => {
+        raf = requestAnimationFrame(loop);
+        if (!visible) return;
+        if (!dragging && !reduce) {
+          lambda += vel;
+          vel += (0.06 - vel) * 0.02;
+        }
+        draw(now);
+      };
+      raf = requestAnimationFrame(loop);
+      c.style.opacity = "1";
 
-    const down = (e: PointerEvent) => {
-      dragX = e.clientX;
-      c.style.cursor = "grabbing";
-    };
-    const move = (e: PointerEvent) => {
-      if (dragX === null) return;
-      vel = (e.clientX - dragX) * 0.005;
-      dragX = e.clientX;
-      phi += vel;
-    };
-    const up = () => {
-      dragX = null;
-      c.style.cursor = "grab";
-    };
-    c.addEventListener("pointerdown", down);
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-    make();
+      const down = (e: PointerEvent) => {
+        dragging = true;
+        lx = e.clientX;
+        ly = e.clientY;
+        c.style.cursor = "grabbing";
+      };
+      const move = (e: PointerEvent) => {
+        if (!dragging) return;
+        const dx = e.clientX - lx,
+          dy = e.clientY - ly;
+        lx = e.clientX;
+        ly = e.clientY;
+        lambda += dx * 0.3;
+        phi = Math.max(-60, Math.min(60, phi - dy * 0.3));
+        vel = dx * 0.3;
+      };
+      const up = () => {
+        dragging = false;
+        c.style.cursor = "grab";
+      };
+      c.addEventListener("pointerdown", down);
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+      const ro = new ResizeObserver(resize);
+      ro.observe(c);
+      const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "200px 0px" });
+      io.observe(c);
+      if (reduce) draw(performance.now());
 
+      cleanup = () => {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        io.disconnect();
+        c.removeEventListener("pointerdown", down);
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+      };
+    })();
     return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      c.removeEventListener("webglcontextlost", lost);
-      c.removeEventListener("pointerdown", down);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-      globe?.destroy();
+      cancelled = true;
+      cleanup();
     };
   }, []);
 
   return (
     <div className="relative aspect-square w-full">
-      {ok ? (
-        <canvas ref={canvas} className="absolute inset-0 h-full w-full cursor-grab opacity-0 transition-opacity duration-[1500ms]" style={{ touchAction: "pan-y" }} aria-hidden="true" />
-      ) : (
-        <div className="absolute inset-[6%]">
-          <WireGlobe />
-        </div>
-      )}
+      <canvas ref={canvas} className="absolute inset-0 h-full w-full cursor-grab opacity-0 transition-opacity duration-[1500ms]" style={{ touchAction: "pan-y" }} aria-hidden="true" />
     </div>
   );
 }
@@ -199,7 +293,7 @@ export default function World({ lang }: { lang: Lang }) {
         <p data-rise className="label text-violet-hi">{u.worldEyebrow}</p>
         <h2 data-split className="display mx-auto mt-6 max-w-[980px] text-[clamp(48px,7.5vw,120px)]">{u.worldTitle}</h2>
         <p data-rise className="mx-auto mt-8 max-w-[560px] text-[17px] leading-relaxed text-mute-dark">{u.worldText}</p>
-        <a data-rise data-magnetic href={wa(lang)} className="btn btn-violet mt-10">
+        <a data-rise href={wa(lang)} className="btn btn-violet mt-10">
           <WhatsApp />
           {t.heroWhatsapp}
         </a>

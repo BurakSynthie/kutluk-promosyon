@@ -43,7 +43,7 @@ export default function Intro() {
     <div ref={root} className="fixed inset-0 z-[100] flex items-center justify-center bg-ink" style={{ clipPath: "inset(0 0 0% 0)" }} aria-hidden="true">
       <div data-inner className="flex flex-col items-center gap-6">
         <svg viewBox="0 0 40 40" className="h-24 w-24">
-          <path data-hex pathLength={1} strokeDasharray="1" d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="none" stroke="#a67cff" strokeWidth="2" />
+          <path data-hex pathLength={1} strokeDasharray="1" d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="none" stroke="#8f82ff" strokeWidth="2" />
           <path data-k d="M14.5 11.5h4.6v6.6l6.1-6.6h5.6l-7.2 7.6 7.6 9.4h-5.8l-5-6.5-1.3 1.4v5.1h-4.6Z" fill="#fff" />
         </svg>
         <div data-word className="display flex overflow-hidden text-[44px] text-white">

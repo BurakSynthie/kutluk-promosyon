@@ -143,13 +143,13 @@ export function Footer({ lang }: { lang: Lang }) {
   const words = Array.from({ length: 4 });
 
   return (
-    <footer className="relative overflow-hidden bg-violet text-white">
+    <footer className="brand-bg relative overflow-hidden text-white">
       {/* closing call to action */}
       <div className="wrap pt-24 text-center md:pt-36">
         <h2 data-split className="display mx-auto max-w-[1100px] text-[clamp(48px,8vw,136px)]">{t.footerTitle}</h2>
         <p data-rise className="mx-auto mt-8 max-w-[520px] text-[17px] leading-relaxed text-white/80">{t.footerText}</p>
         <div data-rise className="mt-10 flex flex-wrap justify-center gap-3">
-          <a data-magnetic href={wa(lang)} className="btn btn-white !min-h-[58px] !px-7">
+          <a href={wa(lang)} className="btn btn-white !min-h-[58px] !px-7">
             <WhatsApp />
             {t.footerQuote}
           </a>
@@ -241,7 +241,7 @@ export function Footer({ lang }: { lang: Lang }) {
       </div>
 
       {/* KUTLUK PROMOSYON, one after another, in black */}
-      <div className="mt-20 overflow-hidden py-4 md:mt-28" aria-hidden="true" dir="ltr">
+      <div className="mt-20 overflow-hidden bg-gradient-to-r from-[#0028ed] via-[#3c09ff] to-[#5a1dff] py-5 md:mt-28" aria-hidden="true" dir="ltr">
         <div data-marquee className="flex w-max">
           {[...words, ...words].map((_, i) => (
             <span key={i} className="display flex shrink-0 items-center gap-[4vw] pe-[4vw] text-[clamp(72px,13vw,220px)] leading-[.85] text-ink">

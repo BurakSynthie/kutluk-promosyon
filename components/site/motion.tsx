@@ -166,25 +166,6 @@ export function useSiteMotion(dep: unknown) {
         );
       });
 
-      // magnetic buttons lean toward the pointer
-      if (matchMedia("(hover: hover)").matches) {
-        gsap.utils.toArray<HTMLElement>("[data-magnetic]").forEach((el) => {
-          const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-          const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-          const move = (e: PointerEvent) => {
-            const r = el.getBoundingClientRect();
-            xTo((e.clientX - r.left - r.width / 2) * 0.3);
-            yTo((e.clientY - r.top - r.height / 2) * 0.4);
-          };
-          const leave = () => {
-            xTo(0);
-            yTo(0);
-          };
-          el.addEventListener("pointermove", move);
-          el.addEventListener("pointerleave", leave);
-        });
-      }
-
       // marquee: speed and direction follow the scroll
       gsap.utils.toArray<HTMLElement>("[data-marquee]").forEach((el) => {
         const tw = gsap.to(el, { xPercent: -50, ease: "none", duration: 36, repeat: -1 });

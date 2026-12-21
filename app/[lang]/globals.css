@@ -7,17 +7,18 @@
 @import "lenis/dist/lenis.css";
 
 @theme {
-  --color-ink: #0b0a0f;
-  --color-ink-2: #16131d;
-  --color-ink-line: #2a2633;
+  --color-ink: #05011f;
+  --color-ink-2: #0c0742;
+  --color-ink-line: #221c63;
   --color-paper: #ffffff;
-  --color-mist: #f4f2f7;
-  --color-line: #e6e3ec;
-  --color-mute: #6e6a7a;
-  --color-mute-dark: #a8a3b3;
-  --color-violet: #7b3fe4;
-  --color-violet-hi: #a67cff;
-  --color-violet-tint: #f1ebfd;
+  --color-mist: #f3f2fc;
+  --color-line: #e4e2f2;
+  --color-mute: #5f5b7a;
+  --color-mute-dark: #aaa6cc;
+  --color-violet: #3c09ff;
+  --color-blue: #0028ed;
+  --color-violet-hi: #8f82ff;
+  --color-violet-tint: #ecebff;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --font-display: "Archivo Variable", "Geist Variable", sans-serif;
@@ -50,6 +51,14 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-violet-hi);
   outline-offset: 3px;
+}
+
+/* the brand gradient: electric blue into violet into deep indigo */
+.brand-bg {
+  background-color: #1a00a8;
+  background-image: url("/img/brand-gradient.webp");
+  background-size: cover;
+  background-position: center;
 }
 
 @layer components {
