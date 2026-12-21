@@ -78,11 +78,7 @@ export function useSiteMotion(dep: unknown) {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     let splits: SplitText[] = [];
-    let firstVisit = false;
-    try {
-      firstVisit = sessionStorage.getItem("kp-intro") !== "1";
-    } catch {}
-    const heroDelay = firstVisit ? 2.7 : 0.15;
+    const heroDelay = 0.15;
 
     const ctx = gsap.context(() => {
       document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {

@@ -11,7 +11,6 @@ import { About, Faq, Footer } from "@/components/site/Closing";
 import { SmoothScroll, useSiteMotion } from "@/components/site/motion";
 import World from "@/components/site/World";
 import { ChatCta, WhatsAppFab } from "@/components/site/Chat";
-import Intro from "@/components/site/Intro";
 import Showcase from "@/components/site/Showcase";
 import Reviews from "@/components/site/Reviews";
 
@@ -23,7 +22,6 @@ export default function Site({ lang }: { lang: Lang }) {
   return (
     <main className="relative overflow-x-clip">
       <SeoJsonLd lang={lang} />
-      <Intro />
       <SmoothScroll />
       <Header lang={lang} />
       <Hero lang={lang} />
