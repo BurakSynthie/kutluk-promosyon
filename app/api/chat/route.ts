@@ -128,14 +128,3 @@ export async function POST(request: Request) {
   }
 }
 
-// TEMP diagnostics (removed after setup check)
-export async function GET(request: Request) {
-  if (new URL(request.url).searchParams.get("d") !== "c4ea09b74412cec3") return new Response(null, { status: 404 });
-  const { generateText } = await import("ai");
-  try {
-    const r = await generateText({ model: MODEL, prompt: "Say OK", maxOutputTokens: 5 });
-    return Response.json({ ok: r.text, oidc: !!request.headers.get("x-vercel-oidc-token"), key: !!process.env.AI_GATEWAY_API_KEY });
-  } catch (e) {
-    return Response.json({ err: String((e as Error).message).slice(0, 400), oidc: !!request.headers.get("x-vercel-oidc-token"), envOidc: !!process.env.VERCEL_OIDC_TOKEN, key: !!process.env.AI_GATEWAY_API_KEY });
-  }
-}

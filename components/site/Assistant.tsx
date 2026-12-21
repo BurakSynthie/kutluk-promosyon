@@ -130,6 +130,20 @@ const T: Record<
   },
 };
 
+// keywords (all languages) that point to one of the ready answers, used when the AI cannot answer
+const KEYS: RegExp[] = [
+  /fiyat|ücret|ucret|kaç tl|kac tl|tl\b|price|cost|how much|preis|kost|prix|coût|combien|سعر|أسعار|كم/i,
+  /minimum|en az|kaç adet|kac adet|500|mindest|quantité|الحد الأدنى|كمية/i,
+  /süre|sure|kaç gün|kac gun|ne zaman|teslim|how long|time|dauer|wie lange|délai|combien de temps|مدة|كم يوم/i,
+  /koku|esans|parfüm|parfum|scent|fragrance|duft|odeur|رائحة|روائح|عطر/i,
+  /kargo|gönderi|gonder|yurt ?dışı|yurtdisi|ship|deliver|abroad|versand|liefer|ausland|livr|étranger|شحن|توصيل/i,
+];
+
+function localAnswer(q: string, chips: [string, string][]) {
+  const i = KEYS.findIndex((re) => re.test(q));
+  return i >= 0 ? chips[i][1] : null;
+}
+
 /** Renders **bold** and line breaks; everything else stays plain text (no HTML from the model). */
 function Rich({ text }: { text: string }) {
   return (
@@ -255,7 +269,9 @@ export default function Assistant({ lang }: { lang: Lang }) {
     } catch (e) {
       if ((e as Error).name === "AbortError") return;
       setWaiting(false);
-      push({ role: "assistant", content: t.fail, local: true });
+      const known = localAnswer(q, t.chips);
+      if (known) push({ role: "assistant", content: known });
+      else push({ role: "assistant", content: t.fail, local: true });
     } finally {
       setWaiting(false);
       setBusy(false);
