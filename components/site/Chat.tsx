@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { dict, wa, type Lang } from "@/components/i18n";
 import { phoneDisplay, ui } from "./ui";
-import { gsap, ScrollTrigger } from "./motion";
+import { gsap, ScrollTrigger, scrollToId } from "./motion";
 import { Arrow, Mark, WhatsApp } from "./icons";
 
 const firstMessage: Record<Lang, string> = {
@@ -165,7 +165,7 @@ export function WhatsAppFab({ lang }: { lang: Lang }) {
     };
   }, []);
   return (
-    <div className={`fixed bottom-5 end-5 z-40 flex items-end gap-3 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${show && !inCalc ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"}`}>
+    <div className={`pointer-events-none fixed bottom-5 end-5 z-40 flex items-end gap-3 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${show && !inCalc ? "translate-y-0 opacity-100 [&>a]:pointer-events-auto" : "translate-y-24 opacity-0"}`}>
       <div
         className={`hidden max-w-[240px] origin-bottom-right rounded-2xl rounded-ee-sm bg-white p-4 text-[14px] leading-snug text-ink shadow-[0_20px_60px_rgba(5,1,31,.25)] transition-all duration-500 sm:block ${
           bubble && show ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"
@@ -185,5 +185,60 @@ export function WhatsAppFab({ lang }: { lang: Lang }) {
         <WhatsApp className="relative h-8 w-8" />
       </a>
     </div>
+  );
+}
+
+/** Small round "back to top" button: appears after a short scroll, rings with page progress, sits above the WhatsApp button. */
+export function BackToTop({ lang }: { lang: Lang }) {
+  const u = ui[lang];
+  const [show, setShow] = useState(false);
+  const [inCalc, setInCalc] = useState(false);
+  const ring = useRef<SVGCircleElement>(null);
+  useEffect(() => {
+    const el = document.getElementById("fiyatlar");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInCalc(e.isIntersecting && window.innerWidth < 1024), { rootMargin: "-20% 0px -20% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setShow(y > 320);
+      if (ring.current) ring.current.style.strokeDashoffset = String(113.1 * (1 - Math.min(1, y / Math.max(1, max))));
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  const visible = show && !inCalc;
+  return (
+    <button
+      type="button"
+      onClick={() => scrollToId("home")}
+      aria-label={u.backTop}
+      tabIndex={visible ? 0 : -1}
+      className={`fixed bottom-[100px] end-[30px] z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink/90 text-white shadow-[0_10px_30px_rgba(5,1,31,.35)] ring-1 ring-white/15 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:bg-violet ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+      }`}
+    >
+      <svg className="absolute inset-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+        <circle ref={ring} cx="22" cy="22" r="18" fill="none" stroke="#8f82ff" strokeWidth="2" strokeLinecap="round" strokeDasharray="113.1" strokeDashoffset="113.1" />
+      </svg>
+      <svg className="relative h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 19V5 M6 11l6-6 6 6" />
+      </svg>
+    </button>
   );
 }

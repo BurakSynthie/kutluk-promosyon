@@ -10,7 +10,7 @@ import { Reel, Steps } from "@/components/site/Production";
 import { About, Faq, Footer } from "@/components/site/Closing";
 import { SmoothScroll, useSiteMotion } from "@/components/site/motion";
 import World from "@/components/site/World";
-import { ChatCta, WhatsAppFab } from "@/components/site/Chat";
+import { BackToTop, ChatCta, WhatsAppFab } from "@/components/site/Chat";
 import Showcase from "@/components/site/Showcase";
 import Reviews from "@/components/site/Reviews";
 
@@ -38,6 +38,7 @@ export default function Site({ lang }: { lang: Lang }) {
       <About lang={lang} />
       <Footer lang={lang} />
 
+      <BackToTop lang={lang} />
       <WhatsAppFab lang={lang} />
     </main>
   );
