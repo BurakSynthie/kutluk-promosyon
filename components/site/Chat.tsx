@@ -51,7 +51,7 @@ export function WhatsAppFab({ lang }: { lang: Lang }) {
   const [inCalc, setInCalc] = useState(false);
   useEffect(() => {
     // on phones, step aside over the price calculator and the assistant phone (both have their own buttons)
-    const els = ["fiyatlar", "asistan"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
+    const els = ["fiyatlar", "asistan", "onizleme"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
     if (!els.length) return;
     const on = new Set<Element>();
     const io = new IntersectionObserver(
@@ -108,7 +108,7 @@ export function BackToTop({ lang }: { lang: Lang }) {
   const ring = useRef<SVGCircleElement>(null);
   useEffect(() => {
     // on phones, step aside over the price calculator and the assistant phone (both have their own buttons)
-    const els = ["fiyatlar", "asistan"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
+    const els = ["fiyatlar", "asistan", "onizleme"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
     if (!els.length) return;
     const on = new Set<Element>();
     const io = new IntersectionObserver(

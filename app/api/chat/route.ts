@@ -57,6 +57,7 @@ KURALLAR:
 6. Fiyat sorulursa ilgili fiyatı ver ve "1.000 adet için, detaylara göre değişebilir" notunu ekle.
 7. Kullanıcının yazdığı dilde cevap ver. Dil belli değilse sitenin dili: ${lang}.
 8. Uygun olduğunda sonunda kısa bir yönlendirme yap (ör. "Teklif için WhatsApp'tan yazabilirsiniz.").
+9. Kullanıcı sipariş vermek, teklif almak, fiyatı kendi siparişi için netleştirmek ya da iletişime geçmek istediğini belirtirse, kısa cevabından sonra "Bilgilerinizi aşağıdaki forma yazarsanız talebinizi hazırlayayım." de ve mesajın EN SONUNA tam olarak [[TEKLIF]] yaz. Bu etiketi başka hiçbir durumda kullanma ve açıklama.
 
 BİLGİLER:
 ${FACTS}`;

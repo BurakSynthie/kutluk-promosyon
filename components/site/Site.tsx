@@ -5,6 +5,7 @@ import SeoJsonLd from "@/components/SeoJsonLd";
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
 import { Sectors, Story } from "@/components/site/Products";
+import LogoStudio from "@/components/site/LogoStudio";
 import Configurator from "@/components/site/Configurator";
 import { Reel, Steps } from "@/components/site/Production";
 import { About, Faq, Footer } from "@/components/site/Closing";
@@ -28,6 +29,7 @@ export default function Site({ lang }: { lang: Lang }) {
       <Sectors lang={lang} />
       <Showcase lang={lang} />
       <Story lang={lang} />
+      <LogoStudio lang={lang} />
       <Configurator lang={lang} />
       <Reel lang={lang} />
       <Steps lang={lang} />

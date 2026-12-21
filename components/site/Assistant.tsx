@@ -28,6 +28,23 @@ const T: Record<
     reset: string;
     badgeFast: string;
     badgeLive: string;
+    quote: string;
+    leadTitle: string;
+    leadIntro: string;
+    company: string;
+    personName: string;
+    qty: string;
+    product: string;
+    unsure: string;
+    city: string;
+    note: string;
+    make: string;
+    ready: string;
+    sendLead: string;
+    edit: string;
+    required: string;
+    head: string;
+    qLabel: string;
   }
 > = {
   tr: {
@@ -51,6 +68,23 @@ const T: Record<
     reset: "Sohbeti temizle",
     badgeFast: "Anında yanıt",
     badgeLive: "7/24 çevrimiçi",
+    quote: "Teklif almak istiyorum",
+    leadTitle: "Teklif talebi",
+    leadIntro: "Birkaç bilgi verin, talebinizi hazır bir WhatsApp mesajı yapayım.",
+    company: "Firma adı",
+    personName: "Adınız",
+    qty: "Adet",
+    product: "Ürün",
+    unsure: "Henüz karar vermedim",
+    city: "Şehir / ülke",
+    note: "Not (isteğe bağlı)",
+    make: "Talebi hazırla",
+    ready: "Talebiniz hazır ✅ Aşağıdaki butona basınca WhatsApp'ta mesajınız hazır açılır, sadece göndermeniz yeterli.",
+    sendLead: "Talebi WhatsApp'tan gönder",
+    edit: "Düzenle",
+    required: "Firma adı ve adet gerekli.",
+    head: "Merhaba, Kutluk Promosyon sitesinden teklif talebi:",
+    qLabel: "Sorduğum konular",
   },
   en: {
     name: "Kutluk Assistant",
@@ -73,6 +107,23 @@ const T: Record<
     reset: "Clear chat",
     badgeFast: "Instant replies",
     badgeLive: "Online 24/7",
+    quote: "I'd like a quote",
+    leadTitle: "Quote request",
+    leadIntro: "Share a few details and I'll turn your request into a ready WhatsApp message.",
+    company: "Company name",
+    personName: "Your name",
+    qty: "Quantity",
+    product: "Product",
+    unsure: "Not decided yet",
+    city: "City / country",
+    note: "Note (optional)",
+    make: "Prepare request",
+    ready: "Your request is ready ✅ Tap the button below and WhatsApp opens with your message filled in; just hit send.",
+    sendLead: "Send request on WhatsApp",
+    edit: "Edit",
+    required: "Company name and quantity are required.",
+    head: "Hello, quote request from the Kutluk Promosyon website:",
+    qLabel: "Topics I asked about",
   },
   de: {
     name: "Kutluk Assistent",
@@ -95,6 +146,23 @@ const T: Record<
     reset: "Chat leeren",
     badgeFast: "Sofortige Antwort",
     badgeLive: "24/7 online",
+    quote: "Ich möchte ein Angebot",
+    leadTitle: "Angebotsanfrage",
+    leadIntro: "Ein paar Angaben – ich mache daraus eine fertige WhatsApp-Nachricht.",
+    company: "Firmenname",
+    personName: "Ihr Name",
+    qty: "Stückzahl",
+    product: "Produkt",
+    unsure: "Noch offen",
+    city: "Stadt / Land",
+    note: "Notiz (optional)",
+    make: "Anfrage erstellen",
+    ready: "Ihre Anfrage ist fertig ✅ Tippen Sie unten, WhatsApp öffnet sich mit der fertigen Nachricht – nur noch senden.",
+    sendLead: "Anfrage per WhatsApp senden",
+    edit: "Bearbeiten",
+    required: "Firmenname und Stückzahl sind erforderlich.",
+    head: "Hallo, Angebotsanfrage über die Website von Kutluk Promosyon:",
+    qLabel: "Meine Fragen",
   },
   fr: {
     name: "Assistant Kutluk",
@@ -117,6 +185,23 @@ const T: Record<
     reset: "Effacer",
     badgeFast: "Réponse immédiate",
     badgeLive: "En ligne 24h/24",
+    quote: "Je veux un devis",
+    leadTitle: "Demande de devis",
+    leadIntro: "Quelques informations et je prépare votre demande en message WhatsApp.",
+    company: "Nom de l'entreprise",
+    personName: "Votre nom",
+    qty: "Quantité",
+    product: "Produit",
+    unsure: "Pas encore décidé",
+    city: "Ville / pays",
+    note: "Remarque (facultatif)",
+    make: "Préparer la demande",
+    ready: "Votre demande est prête ✅ Appuyez ci-dessous : WhatsApp s'ouvre avec le message rempli, il suffit d'envoyer.",
+    sendLead: "Envoyer sur WhatsApp",
+    edit: "Modifier",
+    required: "Le nom de l'entreprise et la quantité sont requis.",
+    head: "Bonjour, demande de devis depuis le site Kutluk Promosyon :",
+    qLabel: "Mes questions",
   },
   ar: {
     name: "مساعد كوتلوك",
@@ -139,6 +224,23 @@ const T: Record<
     reset: "مسح المحادثة",
     badgeFast: "رد فوري",
     badgeLive: "متصل على مدار الساعة",
+    quote: "أريد عرض سعر",
+    leadTitle: "طلب عرض سعر",
+    leadIntro: "شارك بعض المعلومات وسأجهز طلبك كرسالة واتساب جاهزة.",
+    company: "اسم الشركة",
+    personName: "اسمك",
+    qty: "الكمية",
+    product: "المنتج",
+    unsure: "لم أقرر بعد",
+    city: "المدينة / الدولة",
+    note: "ملاحظة (اختياري)",
+    make: "جهّز الطلب",
+    ready: "طلبك جاهز ✅ اضغط الزر أدناه وسيفتح واتساب برسالتك جاهزة، فقط أرسلها.",
+    sendLead: "أرسل الطلب عبر واتساب",
+    edit: "تعديل",
+    required: "اسم الشركة والكمية مطلوبان.",
+    head: "مرحباً، طلب عرض سعر من موقع كوتلوك بروموسيون:",
+    qLabel: "الأسئلة التي طرحتها",
   },
 };
 
@@ -221,6 +323,13 @@ export default function Assistant({ lang }: { lang: Lang }) {
 
   useEffect(() => () => abort.current?.abort(), []);
 
+  const [lead, setLead] = useState<"off" | "form" | "ready">("off");
+  const [form, setForm] = useState({ company: "", personName: "", qty: "1.000", product: "", city: "", note: "" });
+  const [formErr, setFormErr] = useState(false);
+  const openLead = () => {
+    if (lead === "off") setLead("form");
+  };
+
   const push = (m: Msg & { local?: boolean }) => setMsgs((list) => [...list, { ...m, at: time() }]);
 
   async function ask(question: string, preset?: string) {
@@ -258,13 +367,17 @@ export default function Assistant({ lang }: { lang: Lang }) {
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader();
       const dec = new TextDecoder();
+      let raw = "";
       let text = "";
       let started = false;
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        text += dec.decode(value, { stream: true });
-        if (!text.trim()) continue;
+        raw += dec.decode(value, { stream: true });
+        if (raw.includes("[[TEKLIF]]")) openLead();
+        // the model may end with [[TEKLIF]] to open the quote form; never show it (also not half-received)
+        text = raw.replace(/\s*\[\[TEKLIF\]\]\s*/g, " ").replace(/\s*\[\[?T?E?K?L?I?F?\]?$/, "").trim();
+        if (!text) continue;
         if (!started) {
           started = true;
           setWaiting(false);
@@ -291,6 +404,19 @@ export default function Assistant({ lang }: { lang: Lang }) {
   }
 
   const userQs = msgs.filter((m) => m.role === "user").map((m) => m.content);
+  const leadText = [
+    t.head,
+    `${t.company}: ${form.company.trim()}`,
+    form.personName.trim() && `${t.personName}: ${form.personName.trim()}`,
+    `${t.qty}: ${form.qty}`,
+    form.product && `${t.product}: ${form.product}`,
+    form.city.trim() && `${t.city}: ${form.city.trim()}`,
+    form.note.trim() && `${t.note.replace(/\s*\(.*\)$/, "")}: ${form.note.trim()}`,
+    userQs.filter((q) => q !== t.quote).length ? `${t.qLabel}: ${userQs.filter((q) => q !== t.quote).slice(-3).join(" / ")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const leadHref = `https://wa.me/${PHONE}?text=${encodeURIComponent(leadText)}`;
   const waText = userQs.length
     ? `${lang === "tr" ? "Merhaba, sitedeki asistana şunu sordum" : "Hello, I asked the site assistant"}: "${userQs[userQs.length - 1]}"`
     : null;
@@ -339,7 +465,7 @@ export default function Assistant({ lang }: { lang: Lang }) {
               {msgs.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => (abort.current?.abort(), setMsgs([]), setBusy(false), setWaiting(false))}
+                  onClick={() => (abort.current?.abort(), setMsgs([]), setBusy(false), setWaiting(false), setLead("off"))}
                   aria-label={t.reset}
                   title={t.reset}
                   className="flex h-9 w-9 items-center justify-center rounded-full text-ink/40 transition-colors hover:bg-[#f1effc] hover:text-ink"
@@ -380,7 +506,7 @@ export default function Assistant({ lang }: { lang: Lang }) {
               {msgs.map((m, i) => (
                 <Bubble key={i} role={m.role} at={m.at}>
                   <Rich text={m.content} />
-                  {m.local && (
+                  {m.local && m.role === "assistant" && (
                     <a href={waHref} target="_blank" rel="noopener" className="mt-2 flex items-center gap-1.5 font-semibold text-[#128c4a]">
                       <WhatsApp className="h-4 w-4" /> {phoneDisplay}
                     </a>
@@ -396,10 +522,38 @@ export default function Assistant({ lang }: { lang: Lang }) {
                 </div>
               )}
 
-              {!busy && unused.length > 0 && msgs.length < 6 && (
+              {lead !== "off" && (
+                <LeadCard
+                  t={t}
+                  form={form}
+                  setForm={setForm}
+                  state={lead}
+                  err={formErr}
+                  href={leadHref}
+                  onMake={() => {
+                    if (!form.company.trim() || !form.qty) return setFormErr(true);
+                    setFormErr(false);
+                    setLead("ready");
+                  }}
+                  onEdit={() => setLead("form")}
+                />
+              )}
+
+              {!busy && lead === "off" && msgs.length < 8 && (
                 <div className="mt-1">
                   <p className="label mb-2 text-[10px] text-ink/45">{t.suggest}</p>
                   <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        push({ role: "user", content: t.quote, local: true });
+                        setTimeout(() => setLead("form"), 350);
+                      }}
+                      className="flex items-center gap-1.5 rounded-full bg-gradient-to-br from-[#0028ed] to-[#3c09ff] px-3 py-1.5 text-start text-[13px] font-semibold text-white shadow-[0_6px_16px_-6px_rgba(60,9,255,.7)] transition-transform hover:-translate-y-px"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>
+                      {t.quote}
+                    </button>
                     {unused.map(([q, a]) => (
                       <button
                         key={q}
@@ -414,7 +568,7 @@ export default function Assistant({ lang }: { lang: Lang }) {
                 </div>
               )}
 
-              {answered && !busy && (
+              {answered && !busy && lead === "off" && (
                 <a
                   href={waHref}
                   target="_blank"
@@ -463,6 +617,95 @@ export default function Assistant({ lang }: { lang: Lang }) {
         </div>
       </div>
     </div>
+  );
+}
+
+type LeadForm = { company: string; personName: string; qty: string; product: string; city: string; note: string };
+
+function LeadCard({
+  t,
+  form,
+  setForm,
+  state,
+  err,
+  href,
+  onMake,
+  onEdit,
+}: {
+  t: (typeof T)[Lang];
+  form: LeadForm;
+  setForm: React.Dispatch<React.SetStateAction<LeadForm>>;
+  state: "form" | "ready";
+  err: boolean;
+  href: string;
+  onMake: () => void;
+  onEdit: () => void;
+}) {
+  const f = (k: keyof LeadForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm((p) => ({ ...p, [k]: e.target.value }));
+  const input = "h-10 w-full rounded-xl border border-[#e2defa] bg-[#f8f7ff] px-3 text-[16px] text-ink outline-none placeholder:text-ink/35 focus:border-[#3c09ff] sm:text-[14px]";
+  if (state === "ready")
+    return (
+      <div className="animate-[bubble_.35s_cubic-bezier(.16,1,.3,1)] rounded-2xl rounded-es-sm bg-white p-3.5 text-[14px] leading-[1.45] text-ink shadow-[0_2px_8px_rgba(60,9,255,.08)]">
+        <p>{t.ready}</p>
+        <div className="mt-3 rounded-xl bg-[#f4f3ff] px-3 py-2.5 text-[13px] leading-relaxed">
+          <p className="font-semibold">{form.company}</p>
+          <p className="text-ink/65">
+            {[`${form.qty} ${t.qty.toLowerCase()}`, form.product, form.city].filter(Boolean).join(" · ")}
+          </p>
+        </div>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener"
+          className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#25d366] px-4 py-3 text-[14px] font-semibold text-white shadow-[0_8px_24px_rgba(37,211,102,.35)] transition-transform hover:scale-[1.02]"
+        >
+          <WhatsApp className="h-5 w-5" />
+          {t.sendLead}
+        </a>
+        <button type="button" onClick={onEdit} className="mt-2 w-full text-center text-[12px] font-medium text-[#3c09ff]">
+          {t.edit}
+        </button>
+      </div>
+    );
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onMake();
+      }}
+      className="animate-[bubble_.35s_cubic-bezier(.16,1,.3,1)] rounded-2xl rounded-es-sm bg-white p-3.5 text-ink shadow-[0_2px_8px_rgba(60,9,255,.08)]"
+    >
+      <p className="text-[14px] font-semibold">{t.leadTitle}</p>
+      <p className="mt-0.5 text-[12.5px] leading-snug text-ink/60">{t.leadIntro}</p>
+      <div className="mt-3 grid gap-2">
+        <input className={input} placeholder={`${t.company} *`} value={form.company} onChange={f("company")} maxLength={80} autoComplete="organization" />
+        <input className={input} placeholder={t.personName} value={form.personName} onChange={f("personName")} maxLength={60} autoComplete="name" />
+        <div className="grid grid-cols-2 gap-2">
+          <select className={input} value={form.qty} onChange={f("qty")} aria-label={t.qty}>
+            {["1.000", "2.000", "3.000", "5.000", "10.000", "20.000+"].map((q) => (
+              <option key={q} value={q}>
+                {q} {t.qty.toLowerCase()}
+              </option>
+            ))}
+          </select>
+          <select className={input} value={form.product} onChange={f("product")} aria-label={t.product}>
+            <option value="">{t.product}…</option>
+            <option value="Tek Kat">Tek Kat</option>
+            <option value="Selüloz">Selüloz</option>
+            <option value={t.unsure}>{t.unsure}</option>
+          </select>
+        </div>
+        <input className={input} placeholder={t.city} value={form.city} onChange={f("city")} maxLength={60} autoComplete="address-level2" />
+        <input className={input} placeholder={t.note} value={form.note} onChange={f("note")} maxLength={160} />
+      </div>
+      {err && <p className="mt-2 text-[12px] text-red-600">{t.required}</p>}
+      <button
+        type="submit"
+        className="mt-3 w-full rounded-xl bg-gradient-to-br from-[#0028ed] to-[#3c09ff] py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(60,9,255,.35)] transition-transform hover:scale-[1.02]"
+      >
+        {t.make}
+      </button>
+    </form>
   );
 }
 
