@@ -210,7 +210,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
           {/* product stage + live summary, sticky on large screens */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative aspect-[4/5] overflow-hidden bg-ink-2 sm:aspect-[5/5]" style={{ perspective: 1400 }}>
-              <div className="pointer-events-none absolute inset-[15%] rounded-full blur-[90px] transition-colors duration-1000" style={{ background: glow }} aria-hidden="true" />
+              <div className="pointer-events-none absolute inset-0 transition-[background] duration-1000" style={{ background: `radial-gradient(closest-side, ${glow}, transparent)` }} aria-hidden="true" />
               <div
                 className="pointer-events-none absolute inset-0 opacity-40"
                 style={{

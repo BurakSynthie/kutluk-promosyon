@@ -32,7 +32,7 @@ function Tile({ item, label }: { item: Item; label: string }) {
       ) : (
         <video data-autoplay src={item.src} poster={item.poster} muted loop playsInline preload="none" aria-label={item.alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]" />
       )}
-      <figcaption className="label absolute start-3 top-3 bg-white/90 px-2.5 py-1.5 text-[10px] text-ink backdrop-blur">{label}</figcaption>
+      <figcaption className="label absolute start-3 top-3 bg-white/90 px-2.5 py-1.5 text-[10px] text-ink">{label}</figcaption>
     </figure>
   );
 }

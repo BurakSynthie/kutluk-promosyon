@@ -38,7 +38,7 @@ export function Story({ lang }: { lang: Lang }) {
         </ol>
         <div data-wipe className="relative mt-16 aspect-[16/9] overflow-hidden bg-mist md:aspect-[21/9]">
           <video data-autoplay data-parallax="0.15" src="/videos/ip-hatti.mp4" poster="/img/poster-ip-hatti.webp" muted loop playsInline preload="none" aria-label={u.reel[2][0]} className="absolute inset-0 h-[115%] w-full object-cover" />
-          <span className="label absolute bottom-4 start-4 inline-flex items-center gap-2 bg-ink/80 px-3 py-2 text-[10px] text-white backdrop-blur">
+          <span className="label absolute bottom-4 start-4 inline-flex items-center gap-2 bg-ink/80 px-3 py-2 text-[10px] text-white">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff4d4d] motion-reduce:animate-none" aria-hidden="true" />
             {u.liveFrom}
           </span>

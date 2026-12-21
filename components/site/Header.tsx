@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { dict, languages, wa, type Lang } from "@/components/i18n";
 import { ui } from "./ui";
 import { gsap, ScrollTrigger, scrollToId, stopScroll } from "./motion";
-import { Arrow, Mark } from "./icons";
+import { Arrow } from "./icons";
 import Flag from "./Flag";
+import Logo from "./Logo";
 
 export const sectionIds = ["home", "urunler", "fiyatlar", "esanslar", "uretim", "sorular", "iletisim"];
 
@@ -88,16 +89,12 @@ export default function Header({ lang }: { lang: Lang }) {
       <header
         ref={bar}
         className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-500 ${
-          solid || open ? "bg-ink/95 backdrop-blur-md" : "bg-transparent"
+          solid || open ? "bg-ink/95" : "bg-transparent"
         }`}
       >
-        <div className={`wrap flex h-[72px] items-center justify-between gap-6 border-b transition-colors duration-500 ${solid ? "border-transparent" : "border-white/10"}`}>
+        <div className={`wrap flex h-[84px] items-center justify-between gap-6 border-b transition-colors duration-500 ${solid ? "border-transparent" : "border-white/10"}`}>
           <a href="#home" onClick={go("home")} className="flex items-center gap-3" aria-label="Kutluk Promosyon">
-            <Mark className="h-9 w-9" />
-            <span className="leading-none">
-              <span className="display block text-[22px] tracking-wide">Kutluk</span>
-              <span className="label block text-[10px] text-violet-hi">Promosyon</span>
-            </span>
+            <Logo />
           </a>
 
           <nav className="hidden items-center gap-8 text-[14px] text-white/75 lg:flex" aria-label={u.menu}>

@@ -5,8 +5,9 @@ import { dict, languages, wa, type Lang } from "@/components/i18n";
 import { instagram, mail, mapsEmbedUrl, mapsOpenUrl, phoneDisplay, ui } from "./ui";
 import { scrollToId } from "./motion";
 import { sectionIds } from "./Header";
-import { Arrow, Instagram, Mail, Mark, Phone, Pin, Plus, WhatsApp } from "./icons";
+import { Arrow, Instagram, Mail, Phone, Pin, Plus, WhatsApp } from "./icons";
 import Flag from "./Flag";
+import Logo from "./Logo";
 
 export function Faq({ lang }: { lang: Lang }) {
   const t = dict[lang];
@@ -165,11 +166,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div data-rise className="grid gap-12 bg-ink p-8 text-[15px] sm:grid-cols-2 md:p-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
             <a href="#home" onClick={go("home")} className="inline-flex items-center gap-3" aria-label="Kutluk Promosyon">
-              <Mark className="h-11 w-11" />
-              <span className="leading-none">
-                <span className="display block text-[26px] tracking-wide">Kutluk</span>
-                <span className="label block text-[10px] text-violet-hi">Promosyon</span>
-              </span>
+              <Logo size="lg" />
             </a>
             <p className="mt-6 max-w-[340px] leading-relaxed text-mute-dark">{t.footerAbout}</p>
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Sosyal medya ve iletişim">
@@ -244,7 +241,7 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className="mt-20 overflow-hidden bg-gradient-to-r from-[#0028ed] via-[#3c09ff] to-[#5a1dff] py-5 md:mt-28" aria-hidden="true" dir="ltr">
         <div data-marquee className="flex w-max">
           {[...words, ...words].map((_, i) => (
-            <span key={i} className="display flex shrink-0 items-center gap-[4vw] pe-[4vw] text-[clamp(72px,13vw,220px)] leading-[.85] text-ink">
+            <span key={i} className="brand-word flex shrink-0 items-center gap-[4vw] pe-[4vw] text-[clamp(56px,10vw,170px)] text-ink">
               Kutluk Promosyon
               <svg viewBox="0 0 40 40" className="h-[0.55em] w-[0.55em] shrink-0">
                 <path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="none" stroke="currentColor" strokeWidth="4" />

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/unbounded";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource/ibm-plex-sans-arabic/400.css";
@@ -22,6 +23,7 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --font-display: "Archivo Variable", "Geist Variable", sans-serif;
+  --font-brand: "Unbounded Variable", "Archivo Variable", sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -53,15 +55,52 @@ body {
   outline-offset: 3px;
 }
 
-/* the brand gradient: electric blue into violet into deep indigo */
+/* the brand gradient, drawn in code (no image): electric blue at the top, violet on the left,
+   a plum glow lower right, settling into deep indigo. A faint grain dithers the
+   transitions so they never band into steps. */
 .brand-bg {
-  background-color: #1a00a8;
-  background-image: url("/img/brand-gradient.webp");
-  background-size: cover;
-  background-position: center;
+  background-color: #07003a;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(110% 75% at 0% 8%, rgb(64 14 255 / 0.95) 0%, rgb(64 14 255 / 0) 60%),
+    radial-gradient(85% 60% at 48% -12%, rgb(0 46 255 / 0.95) 0%, rgb(0 46 255 / 0) 62%),
+    radial-gradient(60% 55% at 82% 62%, rgb(52 0 98 / 0.85) 0%, rgb(52 0 98 / 0) 70%),
+    linear-gradient(180deg, #0b06c9 0%, #1400a0 22%, #12007a 45%, #080052 72%, #040033 100%);
+  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+@supports (background: linear-gradient(in oklab, red, blue)) {
+  .brand-bg {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(110% 75% at 0% 8% in oklab, rgb(64 14 255 / 0.95) 0%, rgb(64 14 255 / 0) 60%),
+      radial-gradient(85% 60% at 48% -12% in oklab, rgb(0 46 255 / 0.95) 0%, rgb(0 46 255 / 0) 62%),
+      radial-gradient(60% 55% at 82% 62% in oklab, rgb(52 0 98 / 0.85) 0%, rgb(52 0 98 / 0) 70%),
+      linear-gradient(in oklab 180deg, #0b06c9 0%, #1400a0 22%, #12007a 45%, #080052 72%, #040033 100%);
+  }
 }
 
 @layer components {
+/* brand lettering: Unbounded, wide and confident, for the logo and the closing wordmark */
+.brand-word {
+  font-family: var(--font-brand);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.brand-shine {
+  background: linear-gradient(100deg, #ffffff 0%, #ffffff 40%, #b8b0ff 60%, #ffffff 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s ease-in-out infinite;
+}
+@keyframes shine {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
 /* Display type: condensed Archivo, set tight */
 .display {
   font-family: var(--font-display);
@@ -256,6 +295,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .scent-line,
+  .brand-shine,
   .reviews-belt,
   .wire-spin,
   .wire-arc {

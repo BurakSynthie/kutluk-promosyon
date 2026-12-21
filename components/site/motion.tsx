@@ -132,6 +132,7 @@ export function useSiteMotion(dep: unknown) {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+        el.style.willChange = "transform";
         const amt = Number(el.dataset.parallax) || 0.15;
         gsap.fromTo(
           el,
@@ -158,7 +159,8 @@ export function useSiteMotion(dep: unknown) {
       });
 
       // dark bands open like a curtain as they arrive: rounded, inset, then full-bleed
-      gsap.utils.toArray<HTMLElement>("[data-curtain]").forEach((el) => {
+      // clip-path scrubbing repaints large areas, so it runs on wide screens only
+      gsap.utils.toArray<HTMLElement>(window.innerWidth >= 1024 ? "[data-curtain]" : "[data-none]").forEach((el) => {
         gsap.fromTo(
           el,
           { clipPath: "inset(0% 3% 0% 3% round 32px)" },

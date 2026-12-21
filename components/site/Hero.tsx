@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { dict, wa, type Lang } from "@/components/i18n";
 import { scrollToId } from "./motion";
 import { Arrow, WhatsApp } from "./icons";
@@ -10,13 +10,31 @@ const clips = ["tag-fahrzeug", "tag-stefano", "tag-truck"];
 /** Real tags from the shop, swinging on their cords; the clips cross-fade one into the next. */
 function HeroReel() {
   const [i, setI] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => setI((v) => (v + 1) % clips.length), 4200);
     return () => clearInterval(id);
   }, []);
+  // only the clip on screen decodes; the others rest (and all rest once the hero scrolls away)
+  useEffect(() => {
+    const vids = Array.from(box.current?.querySelectorAll("video") ?? []);
+    let onScreen = true;
+    const sync = () =>
+      vids.forEach((v, n) => {
+        if (onScreen && n === i) v.play().catch(() => {});
+        else v.pause();
+      });
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      sync();
+    });
+    if (box.current) io.observe(box.current);
+    sync();
+    return () => io.disconnect();
+  }, [i]);
   return (
-    <div className="absolute inset-0 overflow-hidden bg-ink-2">
+    <div ref={box} className="absolute inset-0 overflow-hidden bg-ink-2">
       {clips.map((c, n) => (
         <video
           key={c}
@@ -25,7 +43,6 @@ function HeroReel() {
           muted
           loop
           playsInline
-          autoPlay
           preload={n === 0 ? "auto" : "metadata"}
           aria-hidden="true"
           className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)] ${n === i ? "scale-100 opacity-100" : "scale-[1.08] opacity-0"}`}

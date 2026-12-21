@@ -67,7 +67,9 @@ function Globe() {
       const graticule = geoGraticule10();
 
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const small = window.innerWidth < 768;
+      let skip = false;
       const projection = geoOrthographic().clipAngle(90).precision(0.6);
       const path = geoPath(projection, ctx);
       let W = 0,
@@ -224,6 +226,11 @@ function Globe() {
       const loop = (now: number) => {
         raf = requestAnimationFrame(loop);
         if (!visible) return;
+        // phones draw every other frame: smooth enough for a slow spin, half the work
+        if (small && !dragging) {
+          skip = !skip;
+          if (skip) return;
+        }
         if (!dragging && !reduce) {
           lambda += vel;
           vel += (0.06 - vel) * 0.02;
@@ -300,11 +307,10 @@ export default function World({ lang }: { lang: Lang }) {
       </div>
 
       <div className="relative left-1/2 -mt-4 w-[min(1100px,150vw)] max-w-none -translate-x-1/2 md:mt-6" style={{ marginBottom: "-36%" }}>
-        <div className="pointer-events-none absolute inset-[12%] rounded-full bg-violet/25 blur-[100px]" aria-hidden="true" />
         <Globe />
       </div>
 
-      <div className="relative z-10 border-t border-ink-line bg-ink/80 backdrop-blur-md">
+      <div className="relative z-10 border-t border-ink-line bg-ink/90">
         <dl className="wrap grid grid-cols-1 text-center sm:grid-cols-3">
           {u.worldStats.map(([v, l], i) => (
             <div key={l} className={`py-8 ${i > 0 ? "border-t border-ink-line sm:border-s sm:border-t-0" : ""}`}>
