@@ -1,79 +1,64 @@
 "use client";
 
-import { useState } from "react";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import TrustMarquee from "@/components/TrustMarquee";
-import ScrollStory from "@/components/ScrollStory";
-import Products from "@/components/Products";
-import Scents from "@/components/Scents";
-import Production from "@/components/Production";
-import Questions from "@/components/Questions";
-import AboutContact from "@/components/AboutContact";
-import Footer from "@/components/Footer";
-import MobileBottomBar from "@/components/MobileBottomBar";
-import MobileMenu from "@/components/MobileMenu";
-import ScrollToTop from "@/components/ScrollToTop";
-import SiteEffects from "@/components/SiteEffects";
-import PremiumInteractions from "@/components/PremiumInteractions";
-import SectionNavigator from "@/components/SectionNavigator";
-import LoadingScreen from "@/components/LoadingScreen";
+import { useEffect, useState } from "react";
+import { dict, wa, type Lang } from "@/components/i18n";
 import SeoJsonLd from "@/components/SeoJsonLd";
-import type { Lang } from "@/components/i18n";
+import Header from "@/components/site/Header";
+import Hero from "@/components/site/Hero";
+import { Prices, Products, Sectors, Story } from "@/components/site/Products";
+import Scents from "@/components/site/Scents";
+import { Reel, Steps } from "@/components/site/Production";
+import { About, Faq, Footer } from "@/components/site/Closing";
+import { SmoothScroll, useSiteMotion } from "@/components/site/motion";
+import { WhatsApp } from "@/components/site/icons";
 
 export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("tr");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const dark = theme === "dark";
+  const [showBar, setShowBar] = useState(false);
+  const t = dict[lang];
+
+  useSiteMotion(lang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
+
+  useEffect(() => {
+    const on = () => setShowBar(window.scrollY > window.innerHeight * 0.8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
 
   return (
-    <main
-      dir={lang === "ar" ? "rtl" : "ltr"}
-      className={`relative min-h-screen overflow-x-hidden transition-colors duration-500 ${
-        dark ? "bg-[#070907] text-white" : "bg-[#fbfcf7] text-[#080b08]"
-      }`}
-    >
+    <main dir={lang === "ar" ? "rtl" : "ltr"} className="relative overflow-x-clip">
       <SeoJsonLd />
-      <LoadingScreen />
-      <SiteEffects theme={theme} />
-      <PremiumInteractions />
-      <SectionNavigator lang={lang} theme={theme} />
+      <SmoothScroll />
+      <Header lang={lang} setLang={setLang} />
+      <Hero lang={lang} />
+      <Sectors lang={lang} />
+      <Story lang={lang} />
+      <Products lang={lang} />
+      <Prices lang={lang} />
+      <Scents lang={lang} />
+      <Reel lang={lang} />
+      <Steps lang={lang} />
+      <Faq lang={lang} />
+      <About lang={lang} />
+      <Footer lang={lang} />
 
-      <Navbar
-        lang={lang}
-        setLang={setLang}
-        theme={theme}
-        setTheme={setTheme}
-        onMenuOpen={() => setMenuOpen(true)}
-      />
-
-      <Hero lang={lang} theme={theme} />
-      <TrustMarquee lang={lang} theme={theme} />
-      <ScrollStory lang={lang} theme={theme} />
-      <Products lang={lang} theme={theme} />
-      <Scents lang={lang} theme={theme} />
-      <Production lang={lang} theme={theme} />
-      <Questions lang={lang} theme={theme} />
-      <AboutContact lang={lang} theme={theme} />
-      <Footer lang={lang} theme={theme} />
-
-      <MobileBottomBar
-        lang={lang}
-        theme={theme}
-        onMenuOpen={() => setMenuOpen(true)}
-      />
-
-      <MobileMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        lang={lang}
-        setLang={setLang}
-        theme={theme}
-        setTheme={setTheme}
-      />
-
-      <ScrollToTop theme={theme} />
+      {/* Mobile: WhatsApp always one tap away once past the hero */}
+      <a
+        href={wa(lang)}
+        className={`btn btn-violet fixed inset-x-4 bottom-4 z-30 shadow-[0_12px_40px_rgba(11,10,15,.35)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] md:hidden ${
+          showBar ? "translate-y-0" : "translate-y-[150%]"
+        }`}
+        tabIndex={showBar ? 0 : -1}
+      >
+        <WhatsApp />
+        {t.heroWhatsapp}
+      </a>
     </main>
   );
 }

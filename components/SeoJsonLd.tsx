@@ -51,8 +51,8 @@ export default function SeoJsonLd() {
     "@id": "https://www.kutlukpromosyon.com/#product",
     name: "Logo Baskılı Araç Kokusu",
     image: [
-      "https://www.kutlukpromosyon.com/products/hero-floating.png",
-      "https://www.kutlukpromosyon.com/products/paketli.png",
+      "https://www.kutlukpromosyon.com/img/hero-floating.webp",
+      "https://www.kutlukpromosyon.com/img/paketli.webp",
     ],
     description:
       "Logo baskılı araç kokusu üretimi. Tek kat ve selüloz araç kokusu seçenekleri, özel kesim ve farklı esans alternatifleri.",

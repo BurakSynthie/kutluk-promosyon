@@ -1,0 +1,180 @@
+"use client";
+
+import { useEffect, useLayoutEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import Lenis from "lenis";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+let lenis: Lenis | null = null;
+
+export function scrollToId(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 });
+  else el.scrollIntoView({ behavior: "smooth" });
+}
+
+export function stopScroll(stop: boolean) {
+  if (!lenis) {
+    document.documentElement.style.overflow = stop ? "hidden" : "";
+    return;
+  }
+  if (stop) lenis.stop();
+  else lenis.start();
+}
+
+/** Lenis smooth scroll driven by GSAP's ticker so ScrollTrigger stays in sync. */
+export function SmoothScroll() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (t: number) => lenis?.raf(t * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis?.destroy();
+      lenis = null;
+    };
+  }, []);
+  return null;
+}
+
+/**
+ * Page-wide scroll motion, declared with data attributes:
+ *  data-split      heading: lines rise out of a mask
+ *  data-rise       block: fades up
+ *  data-stagger    container: children rise one after another
+ *  data-parallax   number: moves at a different speed while scrolling
+ *  data-count      element: counts up to its own text once
+ *  data-wipe       image box: revealed by a clip wipe
+ * Re-runs when `dep` (the language) changes so split lines match the new text.
+ */
+export function useSiteMotion(dep: unknown) {
+  useIso(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    let splits: SplitText[] = [];
+
+    const ctx = gsap.context(() => {
+      document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
+        const s = SplitText.create(el, {
+          type: "lines",
+          mask: "lines",
+          linesClass: "split-line",
+          autoSplit: true,
+          onSplit(self) {
+            return gsap.from(self.lines, {
+              yPercent: 105,
+              duration: 1.2,
+              ease: "expo.out",
+              stagger: 0.08,
+              delay: el.dataset.split === "now" ? 0.15 : 0,
+              scrollTrigger:
+                el.dataset.split === "now"
+                  ? undefined
+                  : { trigger: el, start: "top 88%", once: true },
+            });
+          },
+        });
+        splits.push(s);
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
+        gsap.from(el, {
+          y: 48,
+          opacity: 0,
+          duration: 1.1,
+          ease: "expo.out",
+          delay: Number(el.dataset.rise) || 0,
+          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {
+        gsap.from(el.children, {
+          y: 36,
+          opacity: 0,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+        const amt = Number(el.dataset.parallax) || 0.15;
+        gsap.fromTo(
+          el,
+          { yPercent: -amt * 50 },
+          {
+            yPercent: amt * 50,
+            ease: "none",
+            scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-wipe]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.4,
+            ease: "expo.inOut",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
+        const final = el.textContent ?? "";
+        const m = final.match(/[\d.,]+/);
+        if (!m) return;
+        const target = Number(m[0].replace(/[.,](?=\d{3})/g, "").replace(",", "."));
+        if (!Number.isFinite(target)) return;
+        const obj = { v: 0 };
+        const fmt = (v: number) => {
+          const n = Math.round(v);
+          const s = target >= 1000 ? n.toLocaleString("tr-TR") : String(n);
+          return final.replace(m[0], s);
+        };
+        gsap.to(obj, {
+          v: target,
+          duration: 1.6,
+          ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+          onStart: () => {
+            el.textContent = fmt(0);
+          },
+          onUpdate: () => {
+            el.textContent = fmt(obj.v);
+          },
+          onComplete: () => {
+            el.textContent = final;
+          },
+        });
+      });
+    });
+
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh);
+
+    return () => {
+      window.removeEventListener("load", refresh);
+      splits.forEach((s) => s.revert());
+      splits = [];
+      ctx.revert();
+    };
+  }, [dep]);
+}
+
+export { gsap, ScrollTrigger };
