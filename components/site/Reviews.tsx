@@ -80,29 +80,25 @@ export default function Reviews({ lang }: { lang: Lang }) {
   const go = (d: number) => setI((v) => (v + d + list.length) % list.length);
 
   return (
-    <section id="yorumlar" data-curtain className="relative overflow-hidden bg-ink py-28 text-white md:py-40">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{ background: "radial-gradient(60% 50% at 15% 30%, rgba(60,9,255,.35), transparent), radial-gradient(50% 45% at 90% 80%, rgba(0,40,237,.25), transparent)" }}
-        aria-hidden="true"
-      />
+    <section id="yorumlar" className="sheet bg-mist py-20 text-ink md:py-32">
       <div className="wrap relative">
-        <Head dark eyebrow={c.eyebrow} title={c.title} text={c.text} />
-
-        <div data-rise className="mt-10 flex items-center justify-center gap-4">
-          <span className="brand-word text-[56px]">{avg.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
-          <Stars n={Math.round(avg)} size={24} />
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+          <Head align="start" stack title={c.title} text={c.text} className="max-w-[760px]" />
+          <div data-rise className="flex items-center gap-4 lg:pb-2">
+            <span className="brand-word text-[56px]">{avg.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
+            <Stars n={Math.round(avg)} size={24} />
+          </div>
         </div>
 
         <div
-          className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
+          className="mt-10 grid md:mt-14 gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
           {/* spotlight */}
-          <figure className="relative m-0 flex min-h-[420px] min-w-0 flex-col justify-between overflow-hidden border border-ink-line bg-ink-2/80 p-8 md:p-12" aria-live="polite">
+          <figure className="relative m-0 flex min-h-[420px] min-w-0 flex-col justify-between overflow-hidden rounded-[24px] bg-ink p-7 text-white md:rounded-[32px] md:p-12" aria-live="polite">
             <svg className="absolute end-8 top-8 h-20 w-24 text-violet/60" viewBox="0 0 34 26" aria-hidden="true">
               <path fill="currentColor" d="M0 26V15C0 6.6 4.4 1.6 13.2 0l1.4 3.4C9.8 4.8 7.4 7.6 7.2 11.8H14V26Zm19 0V15c0-8.4 4.4-13.4 13.2-15l1.4 3.4c-4.8 1.4-7.2 4.2-7.4 8.4H33V26Z" />
             </svg>
@@ -133,12 +129,12 @@ export default function Reviews({ lang }: { lang: Lang }) {
                 </span>
               </span>
               <span className="flex items-center gap-2">
-                <button type="button" onClick={() => go(-1)} aria-label={c.prev} className="flex h-12 w-12 items-center justify-center border border-ink-line transition-colors hover:border-white hover:bg-white hover:text-ink">
+                <button type="button" onClick={() => go(-1)} aria-label={c.prev} className="flex h-12 w-12 items-center justify-center rounded-full border border-ink-line transition-colors hover:border-white hover:bg-white hover:text-ink">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="rtl:-scale-x-100">
                     <path d="M20 12H5M11 6l-6 6 6 6" />
                   </svg>
                 </button>
-                <button type="button" onClick={() => go(1)} aria-label={c.next} className="flex h-12 w-12 items-center justify-center border border-ink-line transition-colors hover:border-white hover:bg-white hover:text-ink">
+                <button type="button" onClick={() => go(1)} aria-label={c.next} className="flex h-12 w-12 items-center justify-center rounded-full border border-ink-line transition-colors hover:border-white hover:bg-white hover:text-ink">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="rtl:-scale-x-100">
                     <path d="M4 12h15M13 6l6 6-6 6" />
                   </svg>
@@ -161,7 +157,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
                     type="button"
                     onClick={() => setI(k)}
                     aria-current={on ? "true" : undefined}
-                    className={`flex w-[260px] items-center gap-4 border p-4 text-start transition-all duration-500 lg:w-full ${on ? "border-violet bg-violet/15" : "border-ink-line bg-ink-2/40 hover:border-white/30"}`}
+                    className={`flex w-[260px] items-center gap-4 rounded-2xl border p-4 text-start transition-all duration-500 lg:w-full ${on ? "border-violet bg-white shadow-[0_20px_40px_-24px_rgba(60,9,255,.5)]" : "border-line bg-white/60 hover:border-violet/40"}`}
                   >
                     <Avatar name={x.name} country={x.country} />
                     <span className="min-w-0 flex-1">
@@ -169,7 +165,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
                         <span className="truncate font-medium">{x.name}</span>
                         <Stars n={x.stars} size={12} />
                       </span>
-                      <span className="mt-1 block truncate text-sm text-mute-dark">{x.text}</span>
+                      <span className="mt-1 block truncate text-sm text-mute">{x.text}</span>
                     </span>
                   </button>
                 </li>

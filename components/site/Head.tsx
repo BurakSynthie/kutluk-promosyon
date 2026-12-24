@@ -3,28 +3,45 @@ type Props = {
   title: string;
   text?: string;
   dark?: boolean;
+  /** "start": title on the left with the text beside it. "center": one centred column. */
+  align?: "center" | "start";
+  /** start only: keep the text under the title instead of beside it */
+  stack?: boolean;
   className?: string;
 };
 
-/** One section heading used everywhere, so every section lines up on the same centre axis. */
-export default function Head({ eyebrow, title, text, dark, className = "" }: Props) {
+/** Section heading. */
+export default function Head({ eyebrow, title, text, dark, align = "center", stack, className = "" }: Props) {
+  const label = eyebrow && (
+    <p data-rise className={`label mb-5 ${dark ? "text-violet-hi" : "text-violet"}`}>
+      {eyebrow}
+    </p>
+  );
+  const para = (extra: string) =>
+    text && (
+      <p data-rise className={`text-[17px] leading-relaxed ${dark ? "text-mute-dark" : "text-mute"} ${extra}`}>
+        {text}
+      </p>
+    );
+  if (align === "start")
+    return (
+      <div className={`${stack ? "" : "grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16"} ${className}`}>
+        <div>
+          {label}
+          <h2 data-split className={`display ${stack ? "text-[clamp(42px,4.6vw,72px)]" : "text-[clamp(44px,6.2vw,96px)]"}`}>
+            {title}
+          </h2>
+        </div>
+        {para(stack ? "mt-6 max-w-[520px]" : "max-w-[460px] lg:pb-2")}
+      </div>
+    );
   return (
     <div className={`mx-auto max-w-[960px] text-center ${className}`}>
-      {eyebrow && (
-        <p data-rise className={`label inline-flex items-center gap-3 ${dark ? "text-violet-hi" : "text-violet"}`}>
-          <span className="h-px w-6 bg-current" aria-hidden="true" />
-          {eyebrow}
-          <span className="h-px w-6 bg-current" aria-hidden="true" />
-        </p>
-      )}
-      <h2 data-split className="display mt-6 text-[clamp(44px,6.4vw,100px)]">
+      {label}
+      <h2 data-split className="display text-[clamp(44px,6.2vw,96px)]">
         {title}
       </h2>
-      {text && (
-        <p data-rise className={`mx-auto mt-7 max-w-[560px] text-[17px] leading-relaxed ${dark ? "text-mute-dark" : "text-mute"}`}>
-          {text}
-        </p>
-      )}
+      {para("mx-auto mt-7 max-w-[560px]")}
     </div>
   );
 }

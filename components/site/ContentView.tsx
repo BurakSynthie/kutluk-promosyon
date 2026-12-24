@@ -45,7 +45,7 @@ const U: Record<
     from: "1.000 adet",
     per: "başlayan fiyat",
     calc: "Fiyatını hesapla",
-    studio: "Logonu yükle, kokunu gör",
+    studio: "Logonuzu yükleyin, kokunuzu görün",
     studioText: "Logonuzu farklı şekil ve renklerde anında görün.",
     faq: "Sık sorulan sorular",
     moreSectors: "Diğer sektörler",

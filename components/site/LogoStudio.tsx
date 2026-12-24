@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { Lang } from "@/components/i18n";
 import Head from "./Head";
 import { W, H, type ShapeId } from "./studio-shapes";
-import { prepareLogo, render, type Ink, type StudioState } from "./studio-render";
+import { render, type Ink, type StudioState } from "./studio-render";
+import { flick, TagView } from "./Tag";
+import { loadLogo, LOGO_TYPES, setStudio, useTag } from "./tag-store";
 import { WhatsApp } from "./icons";
 
 const PHONE = "905317234801";
@@ -42,11 +44,11 @@ type Str = {
 const T: Record<Lang, Str> = {
   tr: {
     eyebrow: "Canlı önizleme",
-    title: "Logonu yükle, kokunu gör.",
+    title: "Logonuzu yükleyin, kokunuzu görün.",
     text: "Logonuzu seçin, şeklini ve rengini belirleyin; kokunuz anında ekranda hazır olsun.",
-    upload: "Logonu yükle",
+    upload: "Logonuzu yükleyin",
     uploadHint: "PNG, JPG, SVG veya WebP · sürükleyip bırakabilirsiniz",
-    replace: "Logoyu değiştir",
+    replace: "Logoyu değiştirin",
     privacy: "Logonuz cihazınızdan çıkmaz, sunucuya yüklenmez.",
     removeBg: "Beyaz arka planı kaldır",
     shape: "Şekil",
@@ -222,82 +224,22 @@ function ShapeIcon({ id }: { id: ShapeId }) {
 /** Logo preview: upload a logo and see it printed on a hanging car air freshener. Runs fully in the browser. */
 export default function LogoStudio({ lang }: { lang: Lang }) {
   const t = T[lang];
-  const cv = useRef<HTMLCanvasElement>(null);
   const fileIn = useRef<HTMLInputElement>(null);
-  const [logo, setLogo] = useState<HTMLCanvasElement | null>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [isSample, setIsSample] = useState(true);
-  const [removeBg, setRemoveBg] = useState(false);
+  const { logo, own, file, removed: removeBg, busy, s } = useTag();
+  const isSample = !own;
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [s, setS] = useState<StudioState>({ shape: "rect", color: "#ffffff", scale: 0.9, ink: "original", caption: "", thick: false });
-  const set = <K extends keyof StudioState>(k: K, v: StudioState[K]) => setS((p) => ({ ...p, [k]: v }));
-
-  // sample logo until the visitor brings their own
-  useEffect(() => {
-    let off = false;
-    const word = { tr: "LOGONUZ", en: "YOUR LOGO", de: "IHR LOGO", fr: "VOTRE LOGO", ar: "شعارك" }[lang];
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
-<path d="M400 20 556 110v180L400 380 244 290V110Z" fill="none" stroke="#3c09ff" stroke-width="26" stroke-linejoin="round"/>
-<path d="M343 112h47v68l63-68h58l-74 78 78 97h-60l-52-67-13 14v53h-47Z" fill="#0028ed"/>
-<text x="400" y="515" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="92" letter-spacing="6" fill="#14112b">${word}</text>
-</svg>`;
-    prepareLogo(new Blob([svg], { type: "image/svg+xml" }), false)
-      .then((r) => {
-        if (!off) setLogo((cur) => cur ?? r.canvas);
-      })
-      .catch(() => {});
-    return () => {
-      off = true;
-    };
-  }, [lang]);
-
-  // draw on every change, at most once per frame
-  useEffect(() => {
-    const c = cv.current;
-    if (!c) return;
-    const id = requestAnimationFrame(() => {
-      const ctx = c.getContext("2d");
-      if (ctx) render(ctx, logo, s, false);
-    });
-    return () => cancelAnimationFrame(id);
-  }, [logo, s]);
-
-  const load = useCallback(
-    async (f: File, bg: boolean | "auto") => {
-      if (!/^image\/(png|jpe?g|svg\+xml|webp|gif)$/.test(f.type) || f.size > 15 * 1024 * 1024) {
-        setError(t.bad);
-        return;
-      }
-      setBusy(true);
-      setError("");
-      try {
-        const r = await prepareLogo(f, bg);
-        setLogo(r.canvas);
-        setFile(f);
-        setIsSample(false);
-        setRemoveBg(r.removed);
-        // a dark logo on the default black card would vanish: switch to white card
-        setS((p) => ({ ...p, ink: "original" }));
-      } catch {
-        setError(t.bad);
-      } finally {
-        setBusy(false);
-      }
-    },
-    [t.bad]
-  );
-
-  const pick = (f?: File | null) => f && load(f, "auto");
-
-  const toggleBg = async (v: boolean) => {
-    setRemoveBg(v);
-    if (file) {
-      const r = await prepareLogo(file, v);
-      setLogo(r.canvas);
-    }
+  const set = <K extends keyof StudioState>(k: K, v: StudioState[K]) => {
+    setStudio({ [k]: v });
+    if (k === "shape" || k === "thick") flick(34);
   };
+  const pick = async (f?: File | null) => {
+    if (!f) return;
+    const ok = await loadLogo(f);
+    setError(ok ? "" : t.bad);
+    if (ok) flick(50);
+  };
+  const toggleBg = (v: boolean) => file && loadLogo(file, v);
 
   const colorName = (lang === "tr" && COLORS.find(([c]) => c === s.color)?.[1]) || s.color.toUpperCase();
   const message = t.msg(t.shapes[s.shape], colorName, s.thick ? t.thick : t.thin, s.caption.trim());
@@ -310,7 +252,7 @@ export default function LogoStudio({ lang }: { lang: Lang }) {
       c.height = H;
       const ctx = c.getContext("2d");
       if (!ctx) return res(null);
-      render(ctx, logo, s, true);
+      render(ctx, logo, s);
       c.toBlob(res, "image/png");
     });
 
@@ -344,15 +286,16 @@ export default function LogoStudio({ lang }: { lang: Lang }) {
   };
 
   return (
-    <section id="onizleme" className="bg-mist">
-      <div className="wrap py-20 md:py-32">
-        <Head eyebrow={t.eyebrow} title={t.title} text={t.text} className="mb-12 md:mb-16" />
+    <section id="onizleme" className="sheet bg-mist">
+      <div className="wrap pb-20 pt-16 md:py-32">
+        {/* phones: the tag stays pinned on top while the options scroll beneath it. wide screens: it hangs on the right */}
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14">
+          <Head align="start" stack eyebrow={t.eyebrow} title={t.title} text={t.text} className="mb-8 lg:mb-10" />
 
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10">
-          {/* stage */}
-          <div className="lg:sticky lg:top-[100px]">
+          <div className="sticky top-0 z-20 -mx-5 bg-mist px-5 pb-3 pt-3 md:-mx-8 md:px-8 lg:relative lg:z-auto lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:p-0">
             <div
-              className={`relative overflow-hidden rounded-[28px] border bg-[linear-gradient(180deg,#f6f5ff,#e4e0fb)] shadow-[0_40px_80px_-40px_rgba(30,10,120,.35)] transition-colors ${
+              id="studio-stage"
+              className={`relative flex h-[40svh] min-h-[270px] justify-center overflow-hidden rounded-[24px] border bg-[radial-gradient(90%_70%_at_50%_35%,#ffffff,#e7e3fd)] shadow-[0_40px_80px_-40px_rgba(30,10,120,.35)] transition-colors lg:sticky lg:top-[104px] lg:h-[min(76vh,680px)] lg:rounded-[32px] ${
                 drag ? "border-violet" : "border-line"
               }`}
               onDragOver={(e) => {
@@ -366,29 +309,18 @@ export default function LogoStudio({ lang }: { lang: Lang }) {
                 pick(e.dataTransfer.files?.[0]);
               }}
             >
-              <div className="studio-sway mx-auto w-full max-w-[520px] origin-top">
-                <canvas ref={cv} width={W} height={H} className="block h-auto w-full" aria-label={t.title} role="img" />
-              </div>
-              {isSample && (
-                <span className="label absolute start-4 top-4 rounded-full bg-ink/80 px-3 py-1.5 text-[10px] text-white">{t.sample}</span>
-              )}
+              <TagView lang={lang} slot="studio" label={t.title} string="40px" className="h-[112%] text-[#1c1640] lg:h-[108%]" />
+              {isSample && <span className="label absolute start-4 top-4 rounded-full bg-ink/80 px-3 py-1.5 text-[10px] text-white">{t.sample}</span>}
               {busy && <div className="absolute inset-0 animate-pulse bg-white/50" />}
             </div>
-            <p className="mt-3 flex items-center justify-center gap-2 text-center text-[13px] text-mute">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="5" y="11" width="14" height="10" rx="2" />
-                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-              </svg>
-              {t.privacy}
-            </p>
           </div>
 
           {/* controls */}
-          <div className="rounded-[28px] border border-line bg-white p-5 md:p-8">
+          <div className="mt-3 rounded-[24px] border border-line bg-white p-5 md:p-8 lg:col-start-1 lg:mt-0 lg:rounded-[32px]">
             <input
               ref={fileIn}
               type="file"
-              accept="image/png,image/jpeg,image/svg+xml,image/webp"
+              accept={LOGO_TYPES}
               className="hidden"
               onChange={(e) => {
                 pick(e.target.files?.[0]);
@@ -418,8 +350,16 @@ export default function LogoStudio({ lang }: { lang: Lang }) {
               </label>
             )}
 
+            <p className="mt-3 flex items-center gap-2 text-[13px] text-mute">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="shrink-0">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              {t.privacy}
+            </p>
+
             <Field label={t.shape}>
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
                 {SHAPES.map((id) => (
                   <button
                     key={id}

@@ -14,10 +14,9 @@ export function Faq({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="sorular" className="bg-white">
+    <section id="sorular" className="sheet bg-white">
       <div className="wrap grid gap-12 py-20 md:py-32 lg:grid-cols-[.8fr_1.2fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p data-rise className="label mb-6 text-violet">{t.questionsEyebrow}</p>
           <h2 data-split className="display text-[clamp(44px,6vw,92px)]">{t.questionsTitle}</h2>
           <p data-rise className="mt-6 max-w-[380px] text-[17px] leading-relaxed text-mute">{t.questionsText}</p>
           <div data-rise className="mt-10 border-t border-line pt-6">
@@ -73,13 +72,13 @@ export function About({ lang }: { lang: Lang }) {
     { k: t.contactInstagram, v: `@${instagram}`, href: `https://www.instagram.com/${instagram}` },
   ];
   return (
-    <section id="iletisim" className="bg-mist">
+    <section id="iletisim" className="sheet bg-mist">
       <div className="wrap grid gap-16 py-20 md:py-32 lg:grid-cols-2">
         <div>
           <p data-rise className="label mb-6 text-violet">{t.aboutBadge}</p>
           <h2 data-split className="display text-[clamp(40px,5vw,76px)]">{t.aboutTitle}</h2>
           <p data-rise className="mt-8 max-w-[520px] text-[17px] leading-relaxed text-mute">{t.aboutText}</p>
-          <div data-wipe className="relative mt-12 aspect-[4/5] overflow-hidden bg-ink sm:aspect-[4/3]">
+          <div data-wipe className="relative mt-12 aspect-[4/5] overflow-hidden rounded-[24px] bg-ink sm:aspect-[4/3]">
             <video data-autoplay src="/videos/kartli-paket.mp4" poster="/img/poster-kartli-paket.webp" muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" aria-label={u.reel[4][0]} />
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-gradient-to-t from-black/80 to-transparent p-5 pt-16 text-white">
               <span className="label inline-flex items-center gap-2 text-[11px]">
@@ -115,7 +114,7 @@ export function About({ lang }: { lang: Lang }) {
               <p className="mt-1 text-sm text-mute">{t.shippingText}</p>
             </div>
           </div>
-          <div data-rise className="relative mt-8 min-h-[280px] flex-1 overflow-hidden bg-line grayscale">
+          <div data-rise className="relative mt-8 min-h-[280px] flex-1 overflow-hidden rounded-[24px] bg-line grayscale">
             <iframe src={mapsEmbedUrl} title="Kutluk Promosyon — Google Maps" loading="lazy" className="absolute inset-0 h-full w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
           </div>
           <a href={mapsOpenUrl} target="_blank" rel="noreferrer" className="btn btn-ink mt-4 self-start">
@@ -147,26 +146,10 @@ export function Footer({ lang, paths }: { lang: Lang; paths?: Partial<Record<Lan
   const words = Array.from({ length: 4 });
 
   return (
-    <footer className="brand-bg relative overflow-hidden text-white">
-      {/* closing call to action */}
-      <div className="wrap pt-24 text-center md:pt-36">
-        <h2 data-split className="display mx-auto max-w-[1100px] text-[clamp(48px,8vw,136px)]">{t.footerTitle}</h2>
-        <p data-rise className="mx-auto mt-8 max-w-[520px] text-[17px] leading-relaxed text-white/80">{t.footerText}</p>
-        <div data-rise className="mt-10 flex flex-wrap justify-center gap-3">
-          <a href={wa(lang)} className="btn btn-white !min-h-[58px] !px-7">
-            <WhatsApp />
-            {t.footerQuote}
-          </a>
-          <a href={mapsOpenUrl} target="_blank" rel="noreferrer" className="btn btn-ghost !min-h-[58px] !px-7 !shadow-[inset_0_0_0_1px_rgba(255,255,255,.45)] hover:!text-violet">
-            {t.footerDirections}
-            <Arrow className="arrow" />
-          </a>
-        </div>
-      </div>
-
+    <footer className="brand-bg sheet overflow-hidden text-white">
       {/* link panel on ink */}
-      <div className="wrap mt-16 md:mt-24">
-        <div data-rise className="grid grid-cols-2 gap-x-6 gap-y-10 bg-ink p-6 text-[15px] md:p-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
+      <div className="wrap pt-20 md:pt-28">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 rounded-[24px] bg-ink md:rounded-[32px] p-6 text-[15px] md:p-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] lg:gap-12">
           <div className="col-span-2 lg:col-span-1">
             <a href={sec("home")} onClick={go("home")} className="inline-flex items-center gap-3" aria-label="Kutluk Promosyon">
               <Logo size="lg" />

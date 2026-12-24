@@ -94,10 +94,12 @@ export function useSiteMotion(dep: unknown) {
           autoSplit: true,
           onSplit(self) {
             return gsap.from(self.lines, {
-              yPercent: 105,
-              duration: 1.2,
+              yPercent: 112,
+              rotation: 2.5,
+              transformOrigin: "0% 100%",
+              duration: 1.15,
               ease: "expo.out",
-              stagger: 0.08,
+              stagger: 0.09,
               delay: el.dataset.split === "now" ? heroDelay : 0,
               scrollTrigger:
                 el.dataset.split === "now"
@@ -112,13 +114,19 @@ export function useSiteMotion(dep: unknown) {
       gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
         const inHero = !!el.closest("#home");
         gsap.from(el, {
-          y: 48,
+          y: 28,
           opacity: 0,
-          duration: 1.1,
+          duration: 0.95,
           ease: "expo.out",
           delay: (Number(el.dataset.rise) || 0) + (inHero ? heroDelay : 0),
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
         });
+      });
+
+      // the hero tag drops in on its string and settles
+      gsap.utils.toArray<HTMLElement>("[data-drop]").forEach((el) => {
+        if (window.scrollY > 40) return;
+        gsap.fromTo(el, { yPercent: -115 }, { yPercent: 0, duration: 1.4, ease: "expo.out", clearProps: "transform" });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {
@@ -167,17 +175,6 @@ export function useSiteMotion(dep: unknown) {
         );
       });
 
-      // dark bands open like a curtain as they arrive: rounded, inset, then full-bleed
-      // clip-path scrubbing repaints large areas, so it runs on wide screens only
-      gsap.utils.toArray<HTMLElement>(window.innerWidth >= 1024 ? "[data-curtain]" : "[data-none]").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(0% 3% 0% 3% round 32px)" },
-          { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 25%", scrub: true } }
-        );
-      });
-
-      // marquee: always runs forward; scrolling only speeds it up for a moment
       // marquee: always runs forward and never stops while on screen; a quick scroll only speeds it up for a moment
       const bands = gsap.utils.toArray<HTMLElement>("[data-marquee]").map((el) => {
         const tw = gsap.to(el, { xPercent: -50, ease: "none", duration: 36, repeat: -1 });

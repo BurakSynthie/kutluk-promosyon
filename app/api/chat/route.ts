@@ -19,10 +19,10 @@ Adres: Maltepe, Davutpaşa Cd. Güven İş Merkezi No:83 C Blok No:251, Zeytinbu
 Müşteriler: oto yıkama, galeri, rent a car, oto servis, ekspertiz, araç detailing, kurumsal firmalar, ajanslar.
 
 ÜRÜNLER (fiyatlar 1.000 adet için, KDV hariç):
-- Tek Kat: ekonomik, tek kat karton, 3 güne kadar kalıcılık, geniş dağıtım için ideal. Standart esans 2.500 TL, Parfüm esans 2.700 TL, VIP esans 2.900 TL.
-- Selüloz: daha kalın selüloz yapı, iç koku kartı, 6 güne kadar kalıcılık, premium marka algısı. Standart 3.500 TL, Parfüm 3.700 TL, VIP 3.800 TL.
+- Tek Kat: ekonomik, tek kat karton, 3-4 gün kalıcılık, geniş dağıtım için ideal. Standart esans 2.500 TL, Parfüm esans 2.700 TL, VIP esans 2.900 TL.
+- Selüloz: daha kalın selüloz yapı, iç koku kartı, 7 güne kadar kalıcılık, premium marka algısı. Standart 3.500 TL, Parfüm 3.700 TL, VIP 3.800 TL.
 - Ekstralar (1.000 adet için): Özel Kesim +200 TL, 3D Kesim +75 TL, Yoğun / SAF Koku +900 TL.
-- Fiyatlar ürün tipi, esans grubu, özel kesim ve üretim detaylarına göre değişebilir; kesin teklif WhatsApp'tan verilir. Sitede "Kokunu oluştur, fiyatını gör" hesaplayıcısı var.
+- Fiyatlar ürün tipi, esans grubu, özel kesim ve üretim detaylarına göre değişebilir; kesin teklif WhatsApp'tan verilir. Sitede "Kokunuzu oluşturun, fiyatını görün" hesaplayıcısı var.
 
 ESANSLAR:
 - Standart (20 çeşit): Okyanus, Sakız, Portakal, Çilek, Limon, Bahar, Fresh, Mentol, Hanımeli, Mango, Elma, Lavanta, Vanilya, Blackberry, Latte, Çam, Kavun, Tropik Meyve, Burcu, Kiraz Çiçeği.

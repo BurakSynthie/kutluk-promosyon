@@ -236,23 +236,26 @@ function paintBackground(ctx: CanvasRenderingContext2D) {
 }
 
 /** Renders the whole scene to ctx. */
-export function render(ctx: CanvasRenderingContext2D, logo: HTMLCanvasElement | null, s: StudioState, withBackground = true) {
+export function render(ctx: CanvasRenderingContext2D, logo: HTMLCanvasElement | null, s: StudioState, opt: { background?: boolean; string?: boolean } = {}) {
+  const { background = true, string = true } = opt;
   const { mask, hole, box } = buildMask(logo, s);
   const light = luminance(s.color) > 0.45;
 
   ctx.clearRect(0, 0, W, H);
-  if (withBackground) paintBackground(ctx);
+  if (background) paintBackground(ctx);
 
   // string
-  ctx.strokeStyle = "#1c1640";
-  ctx.lineWidth = 5;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(hole.x - 10, -10);
-  ctx.quadraticCurveTo(hole.x - 4, hole.y * 0.5, hole.x - 8, hole.y - 4);
-  ctx.moveTo(hole.x + 10, -10);
-  ctx.quadraticCurveTo(hole.x + 4, hole.y * 0.5, hole.x + 8, hole.y - 4);
-  ctx.stroke();
+  if (string) {
+    ctx.strokeStyle = "#1c1640";
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(hole.x - 10, -10);
+    ctx.quadraticCurveTo(hole.x - 4, hole.y * 0.5, hole.x - 8, hole.y - 4);
+    ctx.moveTo(hole.x + 10, -10);
+    ctx.quadraticCurveTo(hole.x + 4, hole.y * 0.5, hole.x + 8, hole.y - 4);
+    ctx.stroke();
+  }
 
   // drop shadow
   const sh = canvas();
@@ -296,6 +299,18 @@ export function render(ctx: CanvasRenderingContext2D, logo: HTMLCanvasElement | 
   sheen.addColorStop(1, "rgba(0,0,0,.12)");
   cx.fillStyle = sheen;
   cx.fillRect(0, 0, W, H);
+  // the cut edge catches light on the upper left and falls into shade on the lower right
+  for (const [dx, dy, col] of [[-3, -3, "rgba(255,255,255,.55)"], [3, 4, "rgba(10,4,50,.22)"]] as const) {
+    const rim = canvas();
+    const rx = rim.getContext("2d")!;
+    rx.drawImage(mask, 0, 0);
+    rx.globalCompositeOperation = "source-in";
+    rx.fillStyle = col;
+    rx.fillRect(0, 0, W, H);
+    rx.globalCompositeOperation = "destination-out";
+    rx.drawImage(mask, -dx, -dy);
+    cx.drawImage(rim, 0, 0);
+  }
   // punch the hole
   cx.globalCompositeOperation = "destination-out";
   cx.beginPath();
@@ -309,9 +324,12 @@ export function render(ctx: CanvasRenderingContext2D, logo: HTMLCanvasElement | 
   ctx.beginPath();
   ctx.arc(hole.x, hole.y, 18, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.strokeStyle = "#1c1640";
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.ellipse(hole.x, hole.y - 4, 12, 15, 0, Math.PI * 0.95, Math.PI * 2.05);
-  ctx.stroke();
+  if (string) {
+    ctx.strokeStyle = "#1c1640";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.ellipse(hole.x, hole.y - 4, 12, 15, 0, Math.PI * 0.95, Math.PI * 2.05);
+    ctx.stroke();
+  }
+  return hole;
 }

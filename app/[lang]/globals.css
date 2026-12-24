@@ -350,21 +350,39 @@ body {
   }
 }
 
-/* the preview freshener swings gently on its string */
-@keyframes studio-sway {
-  0%,
-  100% {
-    transform: rotate(-1.6deg);
+
+@layer components {
+  /* sections are sheets: each one slides over the last with rounded shoulders */
+  .sheet {
+    position: relative;
+    isolation: isolate;
+    margin-top: -28px;
+    border-radius: 28px 28px 0 0;
   }
-  50% {
-    transform: rotate(1.6deg);
+  @media (min-width: 768px) {
+    .sheet {
+      margin-top: -44px;
+      border-radius: 44px 44px 0 0;
+    }
+  }
+  /* double cord from which the tag hangs; it runs up past the top and ends behind the punched hole */
+  .cord {
+    position: absolute;
+    top: calc(var(--run, 120vh) * -1);
+    height: calc(var(--run, 120vh) + var(--hole));
+    width: 7px;
+    margin-left: -3.5px;
+    border-inline: 1.6px solid currentColor;
+    opacity: var(--cord, 1);
+  }
+  .tick {
+    display: inline-block;
+    animation: tick 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
-.studio-sway {
-  animation: studio-sway 5.5s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .studio-sway {
-    animation: none;
+@keyframes tick {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
   }
 }

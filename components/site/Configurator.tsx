@@ -1,15 +1,28 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { dict, type Lang } from "@/components/i18n";
 import { prices, scents } from "./ui";
+import { home } from "./home";
 import { gsap } from "./motion";
+import { flick, TagView, useHang } from "./Tag";
+import { setStudio, tagArt, useTag } from "./tag-store";
 import { Arrow, WhatsApp } from "./icons";
 import Head from "./Head";
 
 const PHONE = "905317234801";
 const base = { tek: [2500, 2700, 2900], sel: [3500, 3700, 3800] };
 const extraCost = [200, 75, 900];
+const QTY = [1000, 2000, 3000, 5000, 10000];
+const num: Record<Lang, (n: number) => string> = {
+  tr: (n) => n.toLocaleString("tr-TR"),
+  de: (n) => n.toLocaleString("de-DE"),
+  en: (n) => n.toLocaleString("en-US"),
+  fr: (n) => String(n).replace(/(\d{3})$/, " $1"),
+  ar: (n) => String(n),
+};
+/** swaps the "1.000" written in a text for the chosen quantity */
+const withQty = (s: string, q: string) => s.replace(/1[., ]?000(?!.*1[., ]?000)/, q);
 
 const L: Record<
   Lang,
@@ -34,15 +47,15 @@ const L: Record<
 > = {
   tr: {
     eyebrow: "Fiyat hesapla",
-    title: "Kokunu oluştur, fiyatını gör.",
-    text: "Ürünü, esans grubunu, kokuyu ve ekstraları seç. Fiyat anında güncellenir, seçimin tek dokunuşla WhatsApp'a gider.",
+    title: "Kokunuzu oluşturun, fiyatını görün.",
+    text: "Ürünü, adedi, kokuyu ve ekstraları seçin. Fiyat anında güncellenir, seçiminiz tek dokunuşla WhatsApp'a gider.",
     steps: ["Ürün", "Esans grubu", "Koku", "Ekstralar"],
-    pick: "Seç",
+    pick: "Seçin",
     optional: "İsteğe bağlı",
     total: "Toplam",
     per: "1.000 adet için",
     cta: "Bu seçimle teklif al",
-    summary: "Seçimin",
+    summary: "Seçiminiz",
     product: "Ürün",
     group: "Esans grubu",
     scent: "Koku",
@@ -132,8 +145,8 @@ function Step({ n, title, hint, children }: { n: number; title: string; hint?: s
   return (
     <div className="border-t border-ink-line py-7">
       <div className="mb-5 flex items-baseline justify-between gap-4">
-        <h3 className="m-0 flex items-baseline gap-3 text-[15px] font-medium text-white">
-          <span className="label text-violet-hi">0{n}</span>
+        <h3 className="m-0 flex items-center gap-3 text-[17px] font-medium text-white">
+          <span className="flex h-7 w-7 items-center justify-center self-center rounded-full border border-ink-line text-[13px] text-violet-hi">{n}</span>
           {title}
         </h3>
         {hint && <span className="label text-[10px] text-white/35">{hint}</span>}
@@ -143,19 +156,49 @@ function Step({ n, title, hint, children }: { n: number; title: string; hint?: s
   );
 }
 
+/** the visitor's own tag, small, for the phone price bar */
+function Thumb() {
+  const tag = useTag();
+  const cv = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const x = cv.current?.getContext("2d");
+    if (!x) return;
+    x.clearRect(0, 0, 120, 150);
+    x.drawImage(tagArt().canvas, 0, 0, 120, 150);
+  }, [tag.logo, tag.s]);
+  return <canvas ref={cv} width={120} height={150} className="h-14 w-11 shrink-0 scale-125" aria-hidden="true" />;
+}
+
 export default function Configurator({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const l = L[lang];
-  const [prod, setProd] = useState<"tek" | "sel">("tek");
+  const h = home[lang];
+  // product choice and logo are shared with the preview studio
+  const tag = useTag();
+  const prod = tag.s.thick ? "sel" : "tek";
+  const setProd = (x: "tek" | "sel") => {
+    setStudio({ thick: x === "sel" });
+    flick(40);
+  };
+  const [showOwn, setShowOwn] = useState(true);
+  const mine = tag.own && showOwn;
+  const [qty, setQty] = useState(1000);
+  const photo = useRef<HTMLDivElement>(null);
+  useHang(photo);
   const [group, setGroup] = useState(0);
   const [scent, setScent] = useState(0);
-  const [extras, setExtras] = useState<boolean[]>([false, false, false]);
+  // cutting along the logo's own outline is the "custom cut" extra, so it starts switched on until the visitor decides
+  const [picked, setExtras] = useState<(boolean | null)[]>([null, false, false]);
+  const extras = picked.map((v) => v ?? (tag.own && tag.s.shape === "custom"));
   const [side, setSide] = useState(0);
   const totalEl = useRef<HTMLSpanElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const shown = useRef(0);
 
-  const total = useMemo(() => base[prod][group] + extras.reduce((s, on, i) => s + (on ? extraCost[i] : 0), 0), [prod, group, extras]);
+  const per1000 = base[prod][group] + extras.reduce((s, on, i) => s + (on ? extraCost[i] : 0), 0);
+  const total = (per1000 * qty) / 1000;
+  const each = `${(per1000 / 1000).toLocaleString(lang === "en" ? "en-US" : "tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} TL`;
+  const q = num[lang](qty);
 
   // price rolls to its new value
   useEffect(() => {
@@ -188,7 +231,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!stage.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.fromTo(stage.current, { rotateY: -70, opacity: 0, scale: 0.92 }, { rotateY: 0, opacity: 1, scale: 1, duration: 1, ease: "expo.out" });
-  }, [prod]);
+  }, [prod, mine]);
 
   const products = [
     { id: "tek" as const, name: t.tek, desc: t.tekDesc, days: t.day3, img: "/img/tek-kat", from: base.tek[0] },
@@ -196,20 +239,20 @@ export default function Configurator({ lang }: { lang: Lang }) {
   ];
   const p = products.find((x) => x.id === prod)!;
   const chosenExtras = t.extras.filter((_: string, i: number) => extras[i]);
-  const message = l.msg(p.name, t.scentGroups[group], scents[group][scent], chosenExtras.length ? chosenExtras.join(", ") : l.none, fmt(total));
+  const message = withQty(l.msg(p.name, t.scentGroups[group], scents[group][scent], chosenExtras.length ? chosenExtras.join(", ") : l.none, fmt(total)), q) + (tag.own ? `\n• ${h.ownLine}` : "");
   const href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
   const glow = ["rgba(60,9,255,.35)", "rgba(143,130,255,.45)", "rgba(214,190,255,.55)"][group];
 
   return (
-    <section id="fiyatlar" data-curtain className="relative overflow-clip bg-ink text-white">
+    <section id="fiyatlar" className="sheet overflow-clip bg-ink text-white">
       <span id="urunler" className="absolute top-0" aria-hidden="true" />
       <div className="wrap py-20 md:py-32">
-        <Head dark eyebrow={l.eyebrow} title={l.title} text={l.text} className="mb-10 md:mb-16" />
+        <Head dark align="start" eyebrow={l.eyebrow} title={l.title} text={l.text} className="mb-10 md:mb-16" />
 
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           {/* product stage + live summary, sticky on large screens */}
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="relative aspect-[4/3] overflow-hidden bg-ink-2 lg:aspect-auto lg:h-[min(50vh,500px)]" style={{ perspective: 1400 }}>
+          <div className="lg:sticky lg:top-24 lg:order-2 lg:self-start">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-ink-2 lg:aspect-auto lg:rounded-b-none lg:h-[min(50vh,500px)]" style={{ perspective: 1400 }}>
               <div className="pointer-events-none absolute inset-0 transition-[background] duration-1000" style={{ background: `radial-gradient(closest-side, ${glow}, transparent)` }} aria-hidden="true" />
               <div
                 className="pointer-events-none absolute inset-0 opacity-40"
@@ -220,31 +263,43 @@ export default function Configurator({ lang }: { lang: Lang }) {
                 aria-hidden="true"
               />
               <div ref={stage} className="absolute inset-0 flex items-center justify-center [transform-style:preserve-3d]">
+                {mine ? (
+                  <TagView lang={lang} label={h.yourLogo} string="60px" className="h-[112%] text-[#cfc8ff]" />
+                ) : (
+                  <div ref={photo} className="flex h-full items-center justify-center will-change-transform" style={{ transformOrigin: "50% -22vh" }}>
                 <img
                   key={p.img + side}
                   src={`${p.img}-${side ? "back" : "hero"}.webp`}
                   alt={`${p.name} — Kutluk Promosyon`}
                   className="h-[88%] w-auto drop-shadow-[0_40px_60px_rgba(0,0,0,.6)] transition-opacity duration-500"
                 />
+                  </div>
+                )}
               </div>
               <div className="absolute start-4 top-4 flex gap-1">
-                {[0, 1].map((i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setSide(i)}
-                    aria-pressed={side === i}
-                    className={`label h-9 px-3 text-[10px] transition-colors ${side === i ? "bg-white text-ink" : "bg-white/5 text-white/60 hover:text-white"}`}
-                  >
-                    {i === 0 ? sideLabel[lang][0] : sideLabel[lang][1]}
-                  </button>
-                ))}
+                {[...(tag.own ? [-1] : []), 0, 1].map((i) => {
+                  const on = i < 0 ? mine : !mine && side === i;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        setShowOwn(i < 0);
+                        if (i >= 0) setSide(i);
+                      }}
+                      aria-pressed={on}
+                      className={`h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors ${on ? "bg-white text-ink" : "bg-white/10 text-white/70 hover:text-white"}`}
+                    >
+                      {i < 0 ? h.yourLogo : sideLabel[lang][i]}
+                    </button>
+                  );
+                })}
               </div>
-              <span className="label absolute end-4 top-4 bg-violet px-3 py-2 text-[10px]">{p.days}</span>
+              <span className="absolute bottom-4 end-4 rounded-full bg-violet px-3.5 py-2 text-[13px] font-medium">{p.days}</span>
             </div>
 
             {/* summary (large screens; phones get the sticky bar below) */}
-            <div className="hidden border-x border-b border-ink-line bg-ink-2/60 p-6 lg:block">
+            <div className="hidden rounded-b-[24px] border-x border-b border-ink-line bg-ink-2/60 p-6 lg:block">
               <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
                 <div>
                   <dt className="label text-[10px] text-white/40">{l.product}</dt>
@@ -266,10 +321,13 @@ export default function Configurator({ lang }: { lang: Lang }) {
               <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-ink-line pt-5">
                 <div>
                   <p className="label m-0 text-[10px] text-white/40">
-                    {l.total} · {l.per}
+                    {l.total} · {withQty(l.per, q)}
                   </p>
                   <span ref={totalEl} className="display mt-1 block text-[clamp(48px,5vw,72px)] text-white" aria-live="polite">
                     {fmt(total)}
+                  </span>
+                  <span className="mt-1.5 block text-[14px] text-mute-dark">
+                    {h.each} {each}
                   </span>
                 </div>
                 <a href={href} target="_blank" rel="noreferrer" className="btn btn-violet !min-h-[58px] !px-6">
@@ -297,7 +355,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
                         setProd(x.id);
                         setSide(0);
                       }}
-                      className={`group relative flex flex-col items-start gap-3 overflow-hidden border p-5 text-start transition-colors duration-500 ${on ? "border-violet bg-violet/10" : "border-ink-line hover:border-white/30"}`}
+                      className={`group relative flex flex-col items-start gap-3 overflow-hidden rounded-2xl border p-5 text-start transition-colors duration-500 ${on ? "border-violet bg-violet/10" : "border-ink-line hover:border-white/30"}`}
                     >
                       <span className="flex w-full items-center justify-between">
                         <span className="display text-[36px] leading-none">{x.name}</span>
@@ -316,7 +374,38 @@ export default function Configurator({ lang }: { lang: Lang }) {
               </div>
             </Step>
 
-            <Step n={2} title={l.steps[1]}>
+            <Step n={2} title={h.qty}>
+              <div role="radiogroup" aria-label={h.qty} className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                {QTY.map((n) => {
+                  const on = qty === n;
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setQty(n)}
+                      className={`h-14 rounded-xl border text-[17px] font-semibold tabular-nums transition-all duration-300 active:scale-[.97] ${on ? "border-white bg-white text-ink" : "border-ink-line text-white/80 hover:border-white/40 hover:text-white"}`}
+                    >
+                      {num[lang](n)}
+                    </button>
+                  );
+                })}
+              </div>
+              {/* the note only takes room when it applies */}
+              <div className="acc" data-open={qty >= 5000}>
+                <div className="acc-body">
+                  <div>
+                    <p className="m-0 pt-3 text-sm leading-relaxed text-mute-dark">
+                      {h.bigOrder}
+                      {qty >= 10000 ? ` ${h.sampleSet}` : ""}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Step>
+
+            <Step n={3} title={l.steps[1]}>
               <div role="radiogroup" aria-label={l.steps[1]} className="grid grid-cols-3 gap-2">
                 {t.scentGroups.map((g: string, i: number) => {
                   const on = group === i;
@@ -330,7 +419,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
                         setGroup(i);
                         setScent(0);
                       }}
-                      className={`flex flex-col items-center gap-1 border px-2 py-4 text-center transition-colors duration-500 ${on ? "border-violet bg-violet text-white" : "border-ink-line text-white/70 hover:border-white/30 hover:text-white"}`}
+                      className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-4 text-center transition-colors duration-500 ${on ? "border-violet bg-violet text-white" : "border-ink-line text-white/70 hover:border-white/30 hover:text-white"}`}
                     >
                       <span className="display text-[24px] leading-none">{g}</span>
                       <span className={`text-[13px] ${on ? "text-white/85" : "text-white/45"}`}>{fmt(base[prod][i])}</span>
@@ -342,7 +431,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
             </Step>
 
             <span id="esanslar" className="block -translate-y-24" aria-hidden="true" />
-            <Step n={3} title={l.steps[2]} hint={`${scents[group].length} ${t.scentVariety}`}>
+            <Step n={4} title={l.steps[2]} hint={`${scents[group].length} ${t.scentVariety}`}>
               <div role="radiogroup" aria-label={l.steps[2]} className="flex flex-wrap gap-2">
                 {scents[group].map((s, i) => {
                   const on = scent === i;
@@ -362,7 +451,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
               </div>
             </Step>
 
-            <Step n={4} title={l.steps[3]} hint={l.optional}>
+            <Step n={5} title={l.steps[3]} hint={l.optional}>
               <div className="grid gap-2">
                 {t.extras.map((x: string, i: number) => {
                   const on = extras[i];
@@ -372,8 +461,8 @@ export default function Configurator({ lang }: { lang: Lang }) {
                       type="button"
                       role="switch"
                       aria-checked={on}
-                      onClick={() => setExtras((v) => v.map((b, k) => (k === i ? !b : b)))}
-                      className={`flex items-center justify-between gap-4 border px-5 py-4 text-start transition-colors duration-500 ${on ? "border-violet bg-violet/10" : "border-ink-line hover:border-white/30"}`}
+                      onClick={() => setExtras((v) => v.map((b, k) => (k === i ? !extras[i] : b)))}
+                      className={`flex items-center justify-between gap-4 rounded-xl border px-5 py-4 text-start transition-colors duration-500 ${on ? "border-violet bg-violet/10" : "border-ink-line hover:border-white/30"}`}
                     >
                       <span className="flex items-center gap-4">
                         <span className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-300 ${on ? "bg-violet" : "bg-white/15"}`} aria-hidden="true">
@@ -381,7 +470,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
                         </span>
                         <span className="font-medium">{x}</span>
                       </span>
-                      <span className="display text-[22px]">{prices.extras[i]}</span>
+                      <span className="display whitespace-nowrap text-[22px]">{prices.extras[i]}</span>
                     </button>
                   );
                 })}
@@ -391,15 +480,15 @@ export default function Configurator({ lang }: { lang: Lang }) {
 
             {/* phones: the choice and price stay pinned to the bottom while picking */}
             <div className="sticky bottom-3 z-20 mt-6 lg:hidden">
-              <div className="flex items-center gap-3 border border-violet/60 bg-ink/95 p-3 shadow-[0_20px_50px_rgba(0,0,0,.5)]">
-                <img src={`${p.img}-hero.webp`} alt="" className="h-14 w-10 shrink-0 object-contain" />
+              <div className="flex items-center gap-3 rounded-2xl border border-violet/60 bg-ink/95 p-3 shadow-[0_20px_50px_rgba(0,0,0,.5)]">
+                {mine ? <Thumb /> : <img src={`${p.img}-hero.webp`} alt="" className="h-14 w-10 shrink-0 object-contain" />}
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate text-[13px] text-white/70">
-                    {p.name} · {t.scentGroups[group]} · {scents[group][scent]}
+                    {p.name} · {q} · {scents[group][scent]}
                   </span>
                   <span className="display mt-0.5 block text-[28px]">{fmt(total)}</span>
                 </span>
-                <a href={href} target="_blank" rel="noreferrer" aria-label={l.cta} className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#25d366] text-white">
+                <a href={href} target="_blank" rel="noreferrer" aria-label={l.cta} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#25d366] text-white">
                   <WhatsApp className="h-6 w-6" />
                 </a>
               </div>

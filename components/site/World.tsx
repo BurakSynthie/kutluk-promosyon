@@ -295,10 +295,9 @@ export default function World({ lang }: { lang: Lang }) {
   const u = ui[lang];
   const t = dict[lang];
   return (
-    <section id="dunya" data-curtain className="relative overflow-hidden bg-ink text-white">
+    <section id="dunya" className="sheet overflow-hidden bg-ink text-white">
       <div className="wrap relative z-10 pt-20 text-center md:pt-32">
-        <p data-rise className="label text-violet-hi">{u.worldEyebrow}</p>
-        <h2 data-split className="display mx-auto mt-6 max-w-[980px] text-[clamp(48px,7.5vw,120px)]">{u.worldTitle}</h2>
+        <h2 data-split className="display mx-auto max-w-[980px] text-[clamp(48px,7.5vw,120px)]">{u.worldTitle}</h2>
         <p data-rise className="mx-auto mt-8 max-w-[560px] text-[17px] leading-relaxed text-mute-dark">{u.worldText}</p>
         <a data-rise href={wa(lang)} className="btn btn-violet mt-10">
           <WhatsApp />
@@ -310,20 +309,20 @@ export default function World({ lang }: { lang: Lang }) {
         <Globe />
       </div>
 
-      <div className="relative z-10 border-t border-ink-line bg-ink/90">
-        <dl className="wrap grid grid-cols-1 text-center sm:grid-cols-3">
+      <div className="relative z-10 border-t border-ink-line bg-ink/90 pb-[28px] md:pb-[44px]">
+        <dl className="wrap grid grid-cols-3 text-center">
           {u.worldStats.map(([v, l], i) => (
-            <div key={l} className={`py-8 ${i > 0 ? "border-t border-ink-line sm:border-s sm:border-t-0" : ""}`}>
+            <div key={l} className={`px-1 py-6 sm:py-8 ${i > 0 ? "border-s border-ink-line" : ""}`}>
               <dt className="sr-only">{l}</dt>
               <dd className="m-0">
-                <span className="display block text-[clamp(36px,4vw,56px)]">{v}</span>
-                <span className="mt-2 block text-sm text-mute-dark">{l}</span>
+                <span className="display block text-[clamp(24px,4vw,56px)]">{v}</span>
+                <span className="mt-1.5 block text-[12px] text-mute-dark sm:text-sm">{l}</span>
               </dd>
             </div>
           ))}
         </dl>
       </div>
-      <p className="label pointer-events-none absolute bottom-[150px] end-6 z-10 hidden text-[10px] text-white/40 md:block">{u.worldDrag}</p>
+      <p className="label pointer-events-none absolute bottom-[200px] end-6 z-10 hidden text-[10px] text-white/40 md:block">{u.worldDrag}</p>
     </section>
   );
 }

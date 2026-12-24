@@ -203,12 +203,12 @@ export const guides: ContentPage[] = [
         blocks: [
           {
             h: "Tek Kat: geniş dağıtım için ekonomik seçim",
-            p: ["Tek kat kartondan üretilir ve 3 güne kadar kalıcılık sunar. Birim maliyeti düşük olduğu için çok sayıda kişiye ulaşmanız gereken durumlarda idealdir: oto yıkamada her araca, fuarda her ziyaretçiye, kampanyada her müşteriye."],
+            p: ["Tek kat kartondan üretilir ve 3-4 gün kalıcılık sunar. Birim maliyeti düşük olduğu için çok sayıda kişiye ulaşmanız gereken durumlarda idealdir: oto yıkamada her araca, fuarda her ziyaretçiye, kampanyada her müşteriye."],
             list: ["1.000 adet: Standart 2.500 TL · Parfüm 2.700 TL · VIP 2.900 TL", "Geniş dağıtım ve kampanyalar için", "Her yıkama/kiralama sonrası değiştirilen kullanımlar için"],
           },
           {
             h: "Selüloz: premium marka algısı",
-            p: ["Daha kalın selüloz yapıdadır, içinde koku kartı bulunur ve 6 güne kadar kalıcılık sunar. Elde daha dolgun ve kaliteli hissettirir. Galeri teslimatları, kurumsal hediyeler, VIP müşteriler ve detailing gibi 'ilk izlenimin' önemli olduğu yerlerde öne çıkar."],
+            p: ["Daha kalın selüloz yapıdadır, içinde koku kartı bulunur ve 7 güne kadar kalıcılık sunar. Elde daha dolgun ve kaliteli hissettirir. Galeri teslimatları, kurumsal hediyeler, VIP müşteriler ve detailing gibi 'ilk izlenimin' önemli olduğu yerlerde öne çıkar."],
             list: ["1.000 adet: Standart 3.500 TL · Parfüm 3.700 TL · VIP 3.800 TL", "Daha uzun kalıcılık", "Hediye ve premium hizmetler için"],
           },
           {
@@ -233,8 +233,8 @@ export const guides: ContentPage[] = [
         metaDesc: "The differences between Single Layer and Cellulose car air fresheners: structure, scent life, price and use. Which one is right for your business? A comparison with prices.",
         lead: "Both products are printed with your logo and made with the same 40 scents. The difference is thickness, scent life, perception and budget. The right choice depends on how you will hand them out.",
         blocks: [
-          { h: "Single Layer: the economical choice for wide distribution", p: ["Made from single-layer board, with a scent life of up to 3 days. Its low unit cost makes it ideal when you need to reach many people: every car at a car wash, every visitor at a fair, every customer in a campaign."], list: ["1,000 pcs: Standard 2,500 TL · Perfume 2,700 TL · VIP 2,900 TL", "For wide distribution and campaigns", "For uses where it is replaced after every wash or rental"] },
-          { h: "Cellulose: a premium brand impression", p: ["Thicker cellulose body with an inner scent card and a scent life of up to 6 days. It feels fuller and higher quality in the hand, and shines where first impressions matter: dealership deliveries, corporate gifts, VIP customers and detailing."], list: ["1,000 pcs: Standard 3,500 TL · Perfume 3,700 TL · VIP 3,800 TL", "Longer-lasting scent", "For gifts and premium services"] },
+          { h: "Single Layer: the economical choice for wide distribution", p: ["Made from single-layer board, with a scent life of 3-4 days. Its low unit cost makes it ideal when you need to reach many people: every car at a car wash, every visitor at a fair, every customer in a campaign."], list: ["1,000 pcs: Standard 2,500 TL · Perfume 2,700 TL · VIP 2,900 TL", "For wide distribution and campaigns", "For uses where it is replaced after every wash or rental"] },
+          { h: "Cellulose: a premium brand impression", p: ["Thicker cellulose body with an inner scent card and a scent life of up to 7 days. It feels fuller and higher quality in the hand, and shines where first impressions matter: dealership deliveries, corporate gifts, VIP customers and detailing."], list: ["1,000 pcs: Standard 3,500 TL · Perfume 3,700 TL · VIP 3,800 TL", "Longer-lasting scent", "For gifts and premium services"] },
           { h: "Which should I choose?", p: ["Ask yourself: am I handing this out as a small treat, or giving it as a gift? For treats and volume, Single Layer; for gifts and brand perception, Cellulose.", "On a tight budget, combining Single Layer with a Perfume or VIP scent lifts the experience without much extra cost. Both products can have custom cutting (+200 TL), 3D cutting (+75 TL) and intense scent (+900 TL)."] },
         ],
         faq: [
@@ -251,8 +251,8 @@ export const guides: ContentPage[] = [
         metaDesc: "Unterschiede zwischen einlagigen und Zellulose-Duftbäumen: Aufbau, Duftdauer, Preis und Einsatz. Welcher passt zu Ihrem Unternehmen? Vergleich mit Preisen.",
         lead: "Beide Produkte werden mit Ihrem Logo bedruckt und mit denselben 40 Düften hergestellt. Unterschiede gibt es bei Dicke, Duftdauer, Wirkung und Budget. Die richtige Wahl hängt davon ab, wie Sie verteilen.",
         blocks: [
-          { h: "Einlagig: wirtschaftlich für die breite Verteilung", p: ["Aus einlagigem Karton, Duftdauer bis zu 3 Tage. Der niedrige Stückpreis macht ihn ideal, wenn Sie viele Menschen erreichen wollen: jedes Auto in der Waschanlage, jeder Messebesucher, jeder Kampagnenkunde."], list: ["1.000 Stück: Standard 2.500 TL · Parfüm 2.700 TL · VIP 2.900 TL", "Für breite Verteilung und Kampagnen", "Für Einsätze mit Wechsel nach jeder Wäsche oder Miete"] },
-          { h: "Zellulose: hochwertige Markenwirkung", p: ["Dickere Zellulose-Struktur mit innerer Duftkarte, Duftdauer bis zu 6 Tage. Fühlt sich voller und hochwertiger an und überzeugt, wo der erste Eindruck zählt: Fahrzeugübergaben, Firmengeschenke, VIP-Kunden und Aufbereitung."], list: ["1.000 Stück: Standard 3.500 TL · Parfüm 3.700 TL · VIP 3.800 TL", "Längerer Duft", "Für Geschenke und Premium-Services"] },
+          { h: "Einlagig: wirtschaftlich für die breite Verteilung", p: ["Aus einlagigem Karton, Duftdauer 3-4 Tage. Der niedrige Stückpreis macht ihn ideal, wenn Sie viele Menschen erreichen wollen: jedes Auto in der Waschanlage, jeder Messebesucher, jeder Kampagnenkunde."], list: ["1.000 Stück: Standard 2.500 TL · Parfüm 2.700 TL · VIP 2.900 TL", "Für breite Verteilung und Kampagnen", "Für Einsätze mit Wechsel nach jeder Wäsche oder Miete"] },
+          { h: "Zellulose: hochwertige Markenwirkung", p: ["Dickere Zellulose-Struktur mit innerer Duftkarte, Duftdauer bis zu 7 Tage. Fühlt sich voller und hochwertiger an und überzeugt, wo der erste Eindruck zählt: Fahrzeugübergaben, Firmengeschenke, VIP-Kunden und Aufbereitung."], list: ["1.000 Stück: Standard 3.500 TL · Parfüm 3.700 TL · VIP 3.800 TL", "Längerer Duft", "Für Geschenke und Premium-Services"] },
           { h: "Was soll ich wählen?", p: ["Fragen Sie sich: Verteile ich eine kleine Aufmerksamkeit oder ein Geschenk? Für Aufmerksamkeit und Menge einlagig, für Geschenk und Markenwirkung Zellulose.", "Bei knappem Budget hebt die Kombination einlagig plus Parfüm- oder VIP-Duft das Erlebnis ohne große Mehrkosten. Beide Produkte gibt es mit Sonderzuschnitt (+200 TL), 3D-Schnitt (+75 TL) und intensivem Duft (+900 TL)."] },
         ],
         faq: [
@@ -269,8 +269,8 @@ export const guides: ContentPage[] = [
         metaDesc: "Les différences entre désodorisants simple couche et cellulose : structure, tenue, prix et usage. Lequel convient à votre entreprise ? Comparatif avec prix.",
         lead: "Les deux produits sont imprimés à votre logo et fabriqués avec les mêmes 40 parfums. La différence : épaisseur, tenue, perception et budget. Le bon choix dépend de la façon dont vous les distribuez.",
         blocks: [
-          { h: "Simple couche : l'option économique pour une large distribution", p: ["Fabriqué en carton simple couche, avec une tenue jusqu'à 3 jours. Son faible coût unitaire le rend idéal pour toucher beaucoup de monde : chaque voiture lavée, chaque visiteur d'un salon, chaque client d'une campagne."], list: ["1 000 pièces : Standard 2 500 TL · Parfum 2 700 TL · VIP 2 900 TL", "Pour les grandes distributions et campagnes", "Pour un usage renouvelé à chaque lavage ou location"] },
-          { h: "Cellulose : une image premium", p: ["Structure cellulose plus épaisse avec carte parfumée intérieure et tenue jusqu'à 6 jours. Plus dense et plus qualitatif en main, il brille là où la première impression compte : livraisons en concession, cadeaux d'entreprise, clients VIP et detailing."], list: ["1 000 pièces : Standard 3 500 TL · Parfum 3 700 TL · VIP 3 800 TL", "Tenue plus longue", "Pour les cadeaux et services premium"] },
+          { h: "Simple couche : l'option économique pour une large distribution", p: ["Fabriqué en carton simple couche, avec une tenue de 3-4 jours. Son faible coût unitaire le rend idéal pour toucher beaucoup de monde : chaque voiture lavée, chaque visiteur d'un salon, chaque client d'une campagne."], list: ["1 000 pièces : Standard 2 500 TL · Parfum 2 700 TL · VIP 2 900 TL", "Pour les grandes distributions et campagnes", "Pour un usage renouvelé à chaque lavage ou location"] },
+          { h: "Cellulose : une image premium", p: ["Structure cellulose plus épaisse avec carte parfumée intérieure et tenue jusqu'à 7 jours. Plus dense et plus qualitatif en main, il brille là où la première impression compte : livraisons en concession, cadeaux d'entreprise, clients VIP et detailing."], list: ["1 000 pièces : Standard 3 500 TL · Parfum 3 700 TL · VIP 3 800 TL", "Tenue plus longue", "Pour les cadeaux et services premium"] },
           { h: "Lequel choisir ?", p: ["Demandez-vous : est-ce une petite attention ou un cadeau ? Pour l'attention et le volume, la simple couche ; pour le cadeau et l'image de marque, la cellulose.", "Avec un budget serré, associer simple couche et parfum Parfum ou VIP améliore l'expérience sans grand surcoût. Les deux acceptent découpe sur mesure (+200 TL), découpe 3D (+75 TL) et parfum intense (+900 TL)."] },
         ],
         faq: [
@@ -287,8 +287,8 @@ export const guides: ContentPage[] = [
         metaDesc: "الفرق بين معطر الطبقة الواحدة ومعطر السليلوز: البنية والثبات والسعر والاستخدام. أيهما يناسب نشاطك؟ مقارنة بالأسعار.",
         lead: "كلا المنتجين يُطبع بشعارك ويُصنع بالروائح الأربعين نفسها. الفرق في السماكة والثبات والانطباع والميزانية، والاختيار الصحيح يعتمد على طريقة التوزيع.",
         blocks: [
-          { h: "الطبقة الواحدة: خيار اقتصادي للتوزيع الواسع", p: ["مصنوع من كرتون بطبقة واحدة وثباته حتى 3 أيام. تكلفته المنخفضة تجعله مثالياً للوصول إلى عدد كبير: كل سيارة في المغسلة وكل زائر في المعرض وكل عميل في الحملة."], list: ["1000 قطعة: عادي 2500 · عطر 2700 · VIP 2900 ليرة", "للتوزيع الواسع والحملات", "للاستخدام الذي يُستبدل بعد كل غسلة أو تأجير"] },
-          { h: "السليلوز: انطباع فاخر لعلامتك", p: ["بنية سليلوز أسمك مع بطاقة عطر داخلية وثبات حتى 6 أيام. يبدو أمتن وأرقى في اليد، ويتألق حيث يهم الانطباع الأول: تسليم السيارات وهدايا الشركات وكبار العملاء وخدمات العناية."], list: ["1000 قطعة: عادي 3500 · عطر 3700 · VIP 3800 ليرة", "ثبات أطول", "للهدايا والخدمات الفاخرة"] },
+          { h: "الطبقة الواحدة: خيار اقتصادي للتوزيع الواسع", p: ["مصنوع من كرتون بطبقة واحدة وثباته 3-4 أيام. تكلفته المنخفضة تجعله مثالياً للوصول إلى عدد كبير: كل سيارة في المغسلة وكل زائر في المعرض وكل عميل في الحملة."], list: ["1000 قطعة: عادي 2500 · عطر 2700 · VIP 2900 ليرة", "للتوزيع الواسع والحملات", "للاستخدام الذي يُستبدل بعد كل غسلة أو تأجير"] },
+          { h: "السليلوز: انطباع فاخر لعلامتك", p: ["بنية سليلوز أسمك مع بطاقة عطر داخلية وثبات حتى 7 أيام. يبدو أمتن وأرقى في اليد، ويتألق حيث يهم الانطباع الأول: تسليم السيارات وهدايا الشركات وكبار العملاء وخدمات العناية."], list: ["1000 قطعة: عادي 3500 · عطر 3700 · VIP 3800 ليرة", "ثبات أطول", "للهدايا والخدمات الفاخرة"] },
           { h: "أيهما أختار؟", p: ["اسأل نفسك: هل أوزعه كضيافة صغيرة أم أقدمه كهدية؟ للضيافة والكميات الطبقة الواحدة، وللهدية وصورة العلامة السليلوز.", "مع ميزانية محدودة، يرفع الجمع بين الطبقة الواحدة ورائحة من مجموعة العطور أو VIP التجربة دون تكلفة كبيرة. ويمكن إضافة القص الخاص (+200) والقص ثلاثي الأبعاد (+75) والرائحة المركزة (+900) للمنتجين."] },
         ],
         faq: [
@@ -342,7 +342,7 @@ export const guides: ContentPage[] = [
         faq: [
           ["Sadece ekran görüntüsü olan bir logom var, olur mu?", "Çoğu zaman olur. Tasarım desteği kapsamında logonuzu baskıya uygun hale getiriyoruz; çok düşük çözünürlükte yeniden çizim gerekebilir."],
           ["Tasarımı baskıdan önce görecek miyim?", "Evet. Onayınıza sunulmadan üretime geçilmez; 12 iş günlük süre de onaydan sonra başlar."],
-          ["Sitede tasarımımı deneyebilir miyim?", "Evet. Ana sayfadaki 'Logonu yükle, kokunu gör' aracıyla logonuzu farklı şekil ve renklerde anında görebilirsiniz."],
+          ["Sitede tasarımımı deneyebilir miyim?", "Evet. Ana sayfadaki 'Logonuzu yükleyin, kokunuzu görün' aracıyla logonuzu farklı şekil ve renklerde anında görebilirsiniz."],
         ],
       },
       en: {
