@@ -2,8 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { Lang } from "@/components/i18n";
-import { prepareLogo, render, type StudioState } from "./studio-render";
-import { H, W } from "./studio-shapes";
+import { layersFor, prepareLogo, type StudioState, type TagLayers } from "./studio-render";
 
 /* One air freshener shared by the whole page: the hero, the preview studio and the price calculator
    all show the same tag, so a logo uploaded in one place appears everywhere. */
@@ -50,21 +49,15 @@ export function useTag() {
   );
 }
 
-/** The drawing itself, rendered once per change and copied into every canvas that shows it. */
-let art: HTMLCanvasElement | null = null;
-let artHole = { x: 500, y: 255 };
-let artKey: { logo: HTMLCanvasElement | null; s: StudioState } | null = null;
-export function tagArt() {
-  if (!art) {
-    art = document.createElement("canvas");
-    art.width = W;
-    art.height = H;
+/** The printed card, made once per change and shared by everything that shows it. */
+let layers: TagLayers | null = null;
+let key: { logo: HTMLCanvasElement | null; s: StudioState } | null = null;
+export function tagLayers() {
+  if (!layers || !key || key.logo !== state.logo || key.s !== state.s) {
+    key = { logo: state.logo, s: state.s };
+    layers = layersFor(state.logo, state.s);
   }
-  if (!artKey || artKey.logo !== state.logo || artKey.s !== state.s) {
-    artKey = { logo: state.logo, s: state.s };
-    artHole = render(art.getContext("2d")!, state.logo, state.s, { background: false, string: false });
-  }
-  return { canvas: art, hole: artHole };
+  return layers;
 }
 
 export const LOGO_TYPES = "image/png,image/jpeg,image/svg+xml,image/webp";
@@ -90,7 +83,7 @@ export function ensureSample(lang: Lang) {
   const word = { tr: "LOGONUZ", en: "YOUR LOGO", de: "IHR LOGO", fr: "VOTRE LOGO", ar: "شعارك" }[lang];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
 <path d="M400 20 556 110v180L400 380 244 290V110Z" fill="none" stroke="#3c09ff" stroke-width="26" stroke-linejoin="round"/>
-<path d="M343 112h47v68l63-68h58l-74 78 78 97h-60l-52-67-13 14v53h-47Z" fill="#0028ed"/>
+<path d="M314 112h47v68l63-68h58l-74 78 78 97h-60l-52-67-13 14v53h-47Z" fill="#0028ed"/>
 <text x="400" y="515" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="92" letter-spacing="6" fill="#14112b">${word}</text>
 </svg>`;
   prepareLogo(new Blob([svg], { type: "image/svg+xml" }), false)

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">):
       : (f.r.kind === "sector" ? sectorsIndex : guidesIndex)[f.lang];
   const title = text.metaTitle;
   const description = text.metaDesc;
-  const image = f.r.type === "page" ? f.r.page.img : "/og-image.jpg";
+  const image = f.r.type === "page" ? f.r.page.img : "/og-kutluk.jpg";
   return {
     title,
     description,

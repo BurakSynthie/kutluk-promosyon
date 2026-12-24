@@ -32,9 +32,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       locale: ogLocale[lang],
       alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
       type: "website",
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: s.title }],
+      images: [{ url: "/og-kutluk.jpg", width: 1200, height: 630, alt: s.title }],
     },
-    twitter: { card: "summary_large_image", title: s.title, description: s.description, images: ["/og-image.jpg"] },
+    twitter: { card: "summary_large_image", title: s.title, description: s.description, images: ["/og-kutluk.jpg"] },
     icons: {
       icon: [
         { url: "/favicon.ico" },

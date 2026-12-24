@@ -26,7 +26,7 @@ export default function SeoJsonLd({ lang = "tr" }: { lang?: Lang }) {
     "@type": "LocalBusiness",
     "@id": "https://kutlukpromosyon.com/#localbusiness",
     name: "Kutluk Promosyon",
-    image: "https://kutlukpromosyon.com/og-image.jpg",
+    image: "https://kutlukpromosyon.com/og-kutluk.jpg",
     url: "https://kutlukpromosyon.com",
     telephone: "+90 531 723 48 01",
     email: "burak.kutluk2@gmail.com",

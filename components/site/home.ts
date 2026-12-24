@@ -9,6 +9,8 @@ type Home = {
   qty: string;
   each: string;
   bigOrder: string;
+  special: string;
+  over: string;
   sampleSet: string;
   yourLogo: string;
   ownLine: string;
@@ -26,7 +28,9 @@ export const home: Record<Lang, Home> = {
     from1000: "Adetten Başlar",
     qty: "Adet",
     each: "Tanesi",
-    bigOrder: "Yüksek adetlerde net teklifi WhatsApp'tan veriyoruz.",
+    bigOrder: "10.000 adedin üzerinde fiyatı size özel veriyoruz, WhatsApp'tan yazmanız yeterli.",
+    special: "Size özel teklif",
+    over: "10.000 üzeri",
     sampleSet: "10.000 adet ve üzeri siparişlerde 40 kokuluk numune seti gönderiyoruz.",
     yourLogo: "Sizin logonuz",
     ownLine: "Logomu sitedeki önizlemede denedim, görseli ayrıca gönderebilirim.",
@@ -42,7 +46,9 @@ export const home: Record<Lang, Home> = {
     from1000: "Pieces to Start",
     qty: "Quantity",
     each: "Each",
-    bigOrder: "For larger quantities we give the exact quote on WhatsApp.",
+    bigOrder: "Above 10,000 pieces we price your order individually; just message us on WhatsApp.",
+    special: "Your own quote",
+    over: "Over 10,000",
     sampleSet: "For orders of 10,000 pieces and above we send a 40-scent sample set.",
     yourLogo: "Your logo",
     ownLine: "I tried my logo in the preview on your website and can send the image.",
@@ -58,7 +64,9 @@ export const home: Record<Lang, Home> = {
     from1000: "Stück Mindestmenge",
     qty: "Menge",
     each: "Pro Stück",
-    bigOrder: "Bei größeren Mengen nennen wir den genauen Preis per WhatsApp.",
+    bigOrder: "Über 10.000 Stück kalkulieren wir individuell; schreiben Sie uns einfach per WhatsApp.",
+    special: "Individuelles Angebot",
+    over: "Über 10.000",
     sampleSet: "Ab 10.000 Stück senden wir ein Musterset mit 40 Düften.",
     yourLogo: "Ihr Logo",
     ownLine: "Ich habe mein Logo in der Vorschau auf Ihrer Website getestet und kann das Bild senden.",
@@ -74,7 +82,9 @@ export const home: Record<Lang, Home> = {
     from1000: "Pièces minimum",
     qty: "Quantité",
     each: "L'unité",
-    bigOrder: "Pour les grandes quantités, nous donnons le devis exact sur WhatsApp.",
+    bigOrder: "Au-delà de 10 000 pièces, le prix est établi sur mesure ; écrivez-nous sur WhatsApp.",
+    special: "Devis sur mesure",
+    over: "Plus de 10 000",
     sampleSet: "Dès 10 000 pièces, nous envoyons un coffret de 40 parfums.",
     yourLogo: "Votre logo",
     ownLine: "J'ai essayé mon logo dans l'aperçu de votre site et je peux envoyer l'image.",
@@ -90,7 +100,9 @@ export const home: Record<Lang, Home> = {
     from1000: "قطعة كحد أدنى",
     qty: "الكمية",
     each: "للقطعة",
-    bigOrder: "للكميات الكبيرة نقدم السعر النهائي عبر واتساب.",
+    bigOrder: "لأكثر من 10000 قطعة نقدم سعراً خاصاً، راسلنا عبر واتساب.",
+    special: "عرض خاص بك",
+    over: "أكثر من 10000",
     sampleSet: "للطلبات من 10000 قطعة فأكثر نرسل طقم عينات من 40 رائحة.",
     yourLogo: "شعارك",
     ownLine: "جربت شعاري في المعاينة على موقعكم ويمكنني إرسال الصورة.",

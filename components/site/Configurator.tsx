@@ -6,14 +6,15 @@ import { prices, scents } from "./ui";
 import { home } from "./home";
 import { gsap } from "./motion";
 import { flick, TagView, useHang } from "./Tag";
-import { setStudio, tagArt, useTag } from "./tag-store";
+import { setStudio, tagLayers, useTag } from "./tag-store";
 import { Arrow, WhatsApp } from "./icons";
 import Head from "./Head";
 
 const PHONE = "905317234801";
 const base = { tek: [2500, 2700, 2900], sel: [3500, 3700, 3800] };
 const extraCost = [200, 75, 900];
-const QTY = [1000, 2000, 3000, 5000, 10000];
+/** 0 stands for "more than 10,000": priced individually on WhatsApp */
+const QTY = [1000, 2000, 3000, 5000, 10000, 0];
 const num: Record<Lang, (n: number) => string> = {
   tr: (n) => n.toLocaleString("tr-TR"),
   de: (n) => n.toLocaleString("de-DE"),
@@ -164,7 +165,7 @@ function Thumb() {
     const x = cv.current?.getContext("2d");
     if (!x) return;
     x.clearRect(0, 0, 120, 150);
-    x.drawImage(tagArt().canvas, 0, 0, 120, 150);
+    x.drawImage(tagLayers().card, 0, 0, 120, 150);
   }, [tag.logo, tag.s]);
   return <canvas ref={cv} width={120} height={150} className="h-14 w-11 shrink-0 scale-125" aria-hidden="true" />;
 }
@@ -196,14 +197,19 @@ export default function Configurator({ lang }: { lang: Lang }) {
   const shown = useRef(0);
 
   const per1000 = base[prod][group] + extras.reduce((s, on, i) => s + (on ? extraCost[i] : 0), 0);
-  const total = (per1000 * qty) / 1000;
+  const over = qty === 0;
+  const total = (per1000 * (qty || 10000)) / 1000;
   const each = `${(per1000 / 1000).toLocaleString(lang === "en" ? "en-US" : "tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 3 })} TL`;
-  const q = num[lang](qty);
+  const q = over ? h.over : num[lang](qty);
 
   // price rolls to its new value
   useEffect(() => {
     const el = totalEl.current;
     if (!el) return;
+    if (over) {
+      el.textContent = h.special;
+      return;
+    }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || shown.current === 0) {
       shown.current = total;
       el.textContent = fmt(total);
@@ -225,7 +231,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
     return () => {
       tw.kill();
     };
-  }, [total]);
+  }, [total, over, h.special]);
 
   // the product turns in when switched
   useEffect(() => {
@@ -239,7 +245,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
   ];
   const p = products.find((x) => x.id === prod)!;
   const chosenExtras = t.extras.filter((_: string, i: number) => extras[i]);
-  const message = withQty(l.msg(p.name, t.scentGroups[group], scents[group][scent], chosenExtras.length ? chosenExtras.join(", ") : l.none, fmt(total)), q) + (tag.own ? `\n• ${h.ownLine}` : "");
+  const message = withQty(l.msg(p.name, t.scentGroups[group], scents[group][scent], chosenExtras.length ? chosenExtras.join(", ") : l.none, over ? h.special : fmt(total)), q) + (tag.own ? `\n• ${h.ownLine}` : "");
   const href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
   const glow = ["rgba(60,9,255,.35)", "rgba(143,130,255,.45)", "rgba(214,190,255,.55)"][group];
 
@@ -252,7 +258,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
         <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           {/* product stage + live summary, sticky on large screens */}
           <div className="lg:sticky lg:top-24 lg:order-2 lg:self-start">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-ink-2 lg:aspect-auto lg:rounded-b-none lg:h-[min(50vh,500px)]" style={{ perspective: 1400 }}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-ink-2 lg:aspect-auto lg:rounded-b-none lg:h-[min(50vh,500px)] short:h-[max(190px,calc(100svh-400px))]" style={{ perspective: 1400 }}>
               <div className="pointer-events-none absolute inset-0 transition-[background] duration-1000" style={{ background: `radial-gradient(closest-side, ${glow}, transparent)` }} aria-hidden="true" />
               <div
                 className="pointer-events-none absolute inset-0 opacity-40"
@@ -264,7 +270,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
               />
               <div ref={stage} className="absolute inset-0 flex items-center justify-center [transform-style:preserve-3d]">
                 {mine ? (
-                  <TagView lang={lang} label={h.yourLogo} string="60px" className="h-[112%] text-[#cfc8ff]" />
+                  <TagView lang={lang} label={h.yourLogo} className="h-[112%]" />
                 ) : (
                   <div ref={photo} className="flex h-full items-center justify-center will-change-transform" style={{ transformOrigin: "50% -22vh" }}>
                 <img
@@ -299,8 +305,8 @@ export default function Configurator({ lang }: { lang: Lang }) {
             </div>
 
             {/* summary (large screens; phones get the sticky bar below) */}
-            <div className="hidden rounded-b-[24px] border-x border-b border-ink-line bg-ink-2/60 p-6 lg:block">
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+            <div className="hidden rounded-b-[24px] border-x border-b border-ink-line bg-ink-2/60 p-6 lg:block short:p-5">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm short:gap-y-2">
                 <div>
                   <dt className="label text-[10px] text-white/40">{l.product}</dt>
                   <dd className="m-0 mt-1 font-medium">{p.name}</dd>
@@ -318,16 +324,16 @@ export default function Configurator({ lang }: { lang: Lang }) {
                   <dd className="m-0 mt-1 font-medium">{chosenExtras.length ? chosenExtras.join(", ") : l.none}</dd>
                 </div>
               </dl>
-              <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-ink-line pt-5">
+              <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-ink-line pt-5 short:mt-4 short:pt-4">
                 <div>
                   <p className="label m-0 text-[10px] text-white/40">
-                    {l.total} · {withQty(l.per, q)}
+                    {over ? h.over : `${l.total} · ${withQty(l.per, q)}`}
                   </p>
-                  <span ref={totalEl} className="display mt-1 block text-[clamp(48px,5vw,72px)] text-white" aria-live="polite">
-                    {fmt(total)}
+                  <span ref={totalEl} className={`display mt-1 block text-white ${over ? "text-[clamp(30px,2.9vw,42px)]" : "text-[clamp(44px,4.4vw,68px)]"}`} aria-live="polite">
+                    {over ? h.special : fmt(total)}
                   </span>
                   <span className="mt-1.5 block text-[14px] text-mute-dark">
-                    {h.each} {each}
+                    {over ? "WhatsApp" : `${h.each} ${each}`}
                   </span>
                 </div>
                 <a href={href} target="_blank" rel="noreferrer" className="btn btn-violet !min-h-[58px] !px-6">
@@ -375,7 +381,7 @@ export default function Configurator({ lang }: { lang: Lang }) {
             </Step>
 
             <Step n={2} title={h.qty}>
-              <div role="radiogroup" aria-label={h.qty} className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+              <div role="radiogroup" aria-label={h.qty} className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
                 {QTY.map((n) => {
                   const on = qty === n;
                   return (
@@ -385,20 +391,20 @@ export default function Configurator({ lang }: { lang: Lang }) {
                       role="radio"
                       aria-checked={on}
                       onClick={() => setQty(n)}
-                      className={`h-14 rounded-xl border text-[17px] font-semibold tabular-nums transition-all duration-300 active:scale-[.97] ${on ? "border-white bg-white text-ink" : "border-ink-line text-white/80 hover:border-white/40 hover:text-white"}`}
+                      className={`h-14 rounded-xl border text-[16px] font-semibold tabular-nums transition-all duration-300 active:scale-[.97] ${on ? "border-white bg-white text-ink" : "border-ink-line text-white/80 hover:border-white/40 hover:text-white"}`}
                     >
-                      {num[lang](n)}
+                      {n ? num[lang](n) : `${num[lang](10000)}+`}
                     </button>
                   );
                 })}
               </div>
               {/* the note only takes room when it applies */}
-              <div className="acc" data-open={qty >= 5000}>
+              <div className="acc" data-open={over || qty >= 10000}>
                 <div className="acc-body">
                   <div>
                     <p className="m-0 pt-3 text-sm leading-relaxed text-mute-dark">
-                      {h.bigOrder}
-                      {qty >= 10000 ? ` ${h.sampleSet}` : ""}
+                      {over ? `${h.bigOrder} ` : ""}
+                      {h.sampleSet}
                     </p>
                   </div>
                 </div>
@@ -480,13 +486,13 @@ export default function Configurator({ lang }: { lang: Lang }) {
 
             {/* phones: the choice and price stay pinned to the bottom while picking */}
             <div className="sticky bottom-3 z-20 mt-6 lg:hidden">
-              <div className="flex items-center gap-3 rounded-2xl border border-violet/60 bg-ink/95 p-3 shadow-[0_20px_50px_rgba(0,0,0,.5)]">
+              <div className="flex items-center gap-3 rounded-2xl border border-violet/60 bg-ink p-3 shadow-[0_20px_50px_rgba(0,0,0,.5)]">
                 {mine ? <Thumb /> : <img src={`${p.img}-hero.webp`} alt="" className="h-14 w-10 shrink-0 object-contain" />}
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate text-[13px] text-white/70">
                     {p.name} · {q} · {scents[group][scent]}
                   </span>
-                  <span className="display mt-0.5 block text-[28px]">{fmt(total)}</span>
+                  <span className={`display mt-0.5 block ${over ? "text-[22px]" : "text-[28px]"}`}>{over ? h.special : fmt(total)}</span>
                 </span>
                 <a href={href} target="_blank" rel="noreferrer" aria-label={l.cta} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#25d366] text-white">
                   <WhatsApp className="h-6 w-6" />

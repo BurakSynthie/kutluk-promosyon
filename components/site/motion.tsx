@@ -94,7 +94,7 @@ export function useSiteMotion(dep: unknown) {
           autoSplit: true,
           onSplit(self) {
             return gsap.from(self.lines, {
-              yPercent: 112,
+              yPercent: 150,
               rotation: 2.5,
               transformOrigin: "0% 100%",
               duration: 1.15,
@@ -119,14 +119,9 @@ export function useSiteMotion(dep: unknown) {
           duration: 0.95,
           ease: "expo.out",
           delay: (Number(el.dataset.rise) || 0) + (inHero ? heroDelay : 0),
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          // the opening screen shows itself on load, however short the window is
+          scrollTrigger: inHero ? undefined : { trigger: el, start: "top 90%", once: true },
         });
-      });
-
-      // the hero tag drops in on its string and settles
-      gsap.utils.toArray<HTMLElement>("[data-drop]").forEach((el) => {
-        if (window.scrollY > 40) return;
-        gsap.fromTo(el, { yPercent: -115 }, { yPercent: 0, duration: 1.4, ease: "expo.out", clearProps: "transform" });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {

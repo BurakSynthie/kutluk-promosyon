@@ -6,7 +6,7 @@ import { instagram, mail, mapsEmbedUrl, mapsOpenUrl, phoneDisplay, ui } from "./
 import { scrollToId } from "./motion";
 import { sectionIds } from "./Header";
 import { guides, guidesIndex, indexPath, pagePath, sectors, sectorsIndex } from "@/components/content";
-import { Arrow, Instagram, Mail, Phone, Pin, Plus, WhatsApp } from "./icons";
+import { Arrow, HEX_PATH, Instagram, K_PATH, Mail, Phone, Pin, Plus, WhatsApp } from "./icons";
 import Flag from "./Flag";
 import Logo from "./Logo";
 
@@ -250,8 +250,8 @@ export function Footer({ lang, paths }: { lang: Lang; paths?: Partial<Record<Lan
             <span key={i} className="brand-word flex shrink-0 items-center gap-[4vw] pe-[4vw] text-[clamp(56px,10vw,170px)] text-ink">
               Kutluk Promosyon
               <svg viewBox="0 0 40 40" className="h-[0.55em] w-[0.55em] shrink-0">
-                <path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="none" stroke="currentColor" strokeWidth="4" />
-                <path d="M14.5 11.5h4.6v6.6l6.1-6.6h5.6l-7.2 7.6 7.6 9.4h-5.8l-5-6.5-1.3 1.4v5.1h-4.6Z" fill="currentColor" />
+                <path d={HEX_PATH} fill="none" stroke="currentColor" strokeWidth="4" />
+                <path d={K_PATH} fill="currentColor" />
               </svg>
             </span>
           ))}

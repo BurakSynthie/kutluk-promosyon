@@ -16,13 +16,13 @@ export function ChatCta({ lang }: { lang: Lang }) {
       <svg data-parallax="0.4" className="pointer-events-none absolute -end-40 -top-20 h-[720px] w-[720px] text-white/[0.07]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.25" aria-hidden="true">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Z" />
       </svg>
-      <div className="wrap relative grid items-center gap-16 py-20 md:py-32 lg:grid-cols-2">
-        <div className="text-center lg:text-start">
+      <div className="wrap relative grid grid-cols-[minmax(0,1fr)] items-center gap-16 py-20 md:py-32 lg:grid-cols-[repeat(2,minmax(0,1fr))]">
+        <div className="min-w-0 text-center lg:text-start">
           <p data-rise className="label inline-flex items-center gap-2 text-white/75">
             <WhatsApp className="h-4 w-4" />
             {u.chatEyebrow}
           </p>
-          <h2 data-split className="display mt-6 text-[clamp(48px,6.5vw,104px)]">{u.chatTitle}</h2>
+          <h2 data-split className="display mt-6 text-[clamp(34px,12vw,48px)] md:text-[clamp(48px,6.5vw,104px)]">{u.chatTitle}</h2>
           <p data-rise className="mx-auto mt-8 max-w-[480px] text-[18px] leading-relaxed text-white/80 lg:mx-0">{u.chatText}</p>
           <div data-rise className="mt-10 flex flex-wrap justify-center gap-3 lg:justify-start">
             <a href={wa(lang)} className="btn btn-white !min-h-[60px] !px-8 !text-[16px]">
@@ -52,7 +52,7 @@ export function WhatsAppFab({ lang }: { lang: Lang }) {
   const [over, setOver] = useState(false);
   useEffect(() => {
     // on phones, step aside over the price calculator and the assistant phone (both have their own buttons)
-    const els = ["fiyatlar", "asistan", "onizleme"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
+    const els = ["fiyatlar", "asistan", "onizleme", "uretim"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
     if (!els.length) return;
     const on = new Set<Element>();
     const io = new IntersectionObserver(
@@ -110,7 +110,7 @@ export function BackToTop({ lang }: { lang: Lang }) {
   const ring = useRef<SVGCircleElement>(null);
   useEffect(() => {
     // on phones, step aside over the price calculator and the assistant phone (both have their own buttons)
-    const els = ["fiyatlar", "asistan", "onizleme"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
+    const els = ["fiyatlar", "asistan", "onizleme", "uretim"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
     if (!els.length) return;
     const on = new Set<Element>();
     const io = new IntersectionObserver(

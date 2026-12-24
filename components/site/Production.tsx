@@ -43,7 +43,7 @@ export function Reel({ lang }: { lang: Lang }) {
     vids.forEach((v) => io.observe(v));
 
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)", () => {
       const rtl = document.documentElement.dir === "rtl" || el.closest("[dir=rtl]") !== null;
       const dist = () => tr.scrollWidth - el.clientWidth + 64;
       const slide = gsap.to(tr, {
@@ -74,7 +74,7 @@ export function Reel({ lang }: { lang: Lang }) {
     // phones: a swipe strip that reports its own progress
     const sc = scroller.current;
     const onSwipe = () => {
-      if (!sc || window.innerWidth >= 1024) return;
+      if (!sc || sc.scrollWidth <= sc.clientWidth + 2 || getComputedStyle(sc).overflowX === "visible") return;
       const p = Math.abs(sc.scrollLeft) / Math.max(1, sc.scrollWidth - sc.clientWidth);
       if (bar.current) gsap.set(bar.current, { scaleX: p });
       setAt(Math.min(clips.length - 1, Math.round(p * (clips.length - 1))));
@@ -88,25 +88,25 @@ export function Reel({ lang }: { lang: Lang }) {
   }, [lang]);
 
   return (
-    <section ref={root} id="uretim" className="overflow-hidden bg-ink text-white lg:h-[100svh]">
-      <div className="flex h-full flex-col pb-24 pt-20 lg:pb-[72px] lg:pt-[104px]">
-        <div className="wrap mb-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <h2 data-split className="display text-[clamp(44px,5vw,76px)]">{t.controlledProduction}</h2>
-            <p data-rise className="mt-4 max-w-[560px] text-[16px] leading-relaxed text-mute-dark">{t.controlledProductionText}</p>
+    <section ref={root} id="uretim" className="overflow-hidden bg-ink text-white reel:h-[100svh]">
+      <div className="flex h-full flex-col pb-24 pt-20 reel:pb-[64px] reel:pt-[clamp(92px,12vh,112px)]">
+        <div className="wrap mb-8 flex shrink-0 flex-wrap items-end justify-between gap-x-12 gap-y-5 reel:mb-[clamp(16px,3vh,32px)] reel:flex-nowrap">
+          <div className="min-w-0">
+            <h2 data-split className="display text-[clamp(44px,5vw,76px)] reel:text-[clamp(34px,min(4.6vw,8vh),76px)]">{t.controlledProduction}</h2>
+            <p data-rise className="mt-4 max-w-[560px] text-[16px] leading-relaxed text-mute-dark reel:mt-[1.6vh] short:hidden">{t.controlledProductionText}</p>
           </div>
           {/* where we are in the process */}
-          <p className="m-0 flex items-baseline gap-4" aria-hidden="true">
-            <span className="display text-[44px] text-violet-hi lg:text-[64px]">{at + 1}</span>
+          <p className="m-0 flex shrink-0 items-baseline gap-4 whitespace-nowrap" aria-hidden="true">
+            <span className="display text-[44px] text-violet-hi reel:text-[clamp(38px,7vh,64px)]">{at + 1}</span>
             <span key={at} className="tick text-[18px] font-semibold">{u.reel[at][0]}</span>
             <span className="text-[15px] text-white/40">/ {clips.length}</span>
           </p>
         </div>
 
-        <div ref={scroller} className="min-h-0 flex-1 snap-x snap-mandatory scroll-px-5 overflow-x-auto [scrollbar-width:none] lg:snap-none lg:overflow-visible">
+        <div ref={scroller} className="min-h-0 flex-1 snap-x snap-mandatory scroll-px-5 overflow-x-auto [scrollbar-width:none] reel:snap-none reel:overflow-visible">
           <div ref={track} className="flex h-full gap-5 px-5 md:px-8 lg:ps-[max(32px,calc((100vw-1280px)/2))] will-change-transform">
             {clips.map((c, i) => (
-              <figure key={c.src} className={`relative m-0 h-[56svh] shrink-0 snap-start overflow-hidden rounded-[18px] bg-ink-2 lg:rounded-[24px] lg:h-full lg:max-h-[620px] ${c.wide ? "aspect-[4/5] lg:aspect-video" : "aspect-[9/16] lg:min-w-[230px]"}`}>
+              <figure key={c.src} className={`relative m-0 h-[clamp(300px,56svh,560px)] shrink-0 snap-start overflow-hidden rounded-[18px] bg-ink-2 lg:rounded-[24px] reel:h-full reel:max-h-[620px] ${c.wide ? "aspect-[4/5] reel:aspect-video" : "aspect-[9/16] reel:min-w-[210px]"}`}>
                 <div data-drift className="absolute inset-y-0 -inset-x-[8%]">
                 <video
                   src={`/videos/${c.src}.mp4`}
@@ -125,10 +125,10 @@ export function Reel({ lang }: { lang: Lang }) {
                 </figcaption>
               </figure>
             ))}
-            <div className="flex w-[min(480px,82vw)] shrink-0 snap-start flex-col justify-center ps-4 lg:ps-12">
-              <p className="display text-[clamp(60px,6vw,96px)] text-violet-hi">{t.businessDay12}</p>
-              <p className="mt-4 max-w-[380px] text-mute-dark">{t.aboutProductionTimeText}</p>
-              <dl className="mt-8 grid gap-5 border-t border-ink-line pt-6">
+            <div className="flex w-[min(860px,88vw)] shrink-0 snap-start flex-col justify-center pe-16 ps-4 reel:max-h-[620px] reel:pe-24 reel:ps-12">
+              <p className="display text-[clamp(54px,6vw,104px)] text-violet-hi reel:whitespace-nowrap reel:text-[clamp(44px,min(5vw,14vh),96px)]">{t.businessDay12}</p>
+              <p className="mt-3 max-w-[420px] text-mute-dark">{t.aboutProductionTimeText}</p>
+              <dl className="mt-[clamp(18px,4vh,36px)] grid gap-5 border-t border-ink-line pt-[clamp(16px,3vh,28px)] md:grid-cols-3 md:gap-8">
                 {[
                   [t.monthlyProduction, t.monthlyProductionText],
                   [t.manufacturerGuarantee, t.manufacturerGuaranteeText],
@@ -144,7 +144,7 @@ export function Reel({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <div className="wrap mt-8 h-[2px] bg-ink-line">
+        <div className="wrap mt-[clamp(16px,3vh,32px)] h-[2px] shrink-0 bg-ink-line">
           <div ref={bar} className="h-[2px] origin-left rtl:origin-right scale-x-0 bg-violet-hi" />
         </div>
       </div>

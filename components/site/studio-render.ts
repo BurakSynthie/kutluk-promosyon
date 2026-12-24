@@ -1,3 +1,4 @@
+import { paintTag } from "./tag-paint";
 import { W, H, fit, shapeFor, type Box, type ShapeId } from "./studio-shapes";
 
 export type Ink = "original" | "white" | "black";
@@ -235,101 +236,82 @@ function paintBackground(ctx: CanvasRenderingContext2D) {
 
 }
 
-/** Renders the whole scene to ctx. */
-export function render(ctx: CanvasRenderingContext2D, logo: HTMLCanvasElement | null, s: StudioState, opt: { background?: boolean; string?: boolean } = {}) {
-  const { background = true, string = true } = opt;
+export type TagLayers = { card: HTMLCanvasElement; shadow: HTMLCanvasElement; edge: HTMLCanvasElement; small: { card: HTMLCanvasElement; edge: HTMLCanvasElement }; hole: { x: number; y: number }; lip: number; thick: number };
+
+/** Prints the card once and keeps it in layers, so the live tag only has to move them. */
+export function layersFor(logo: HTMLCanvasElement | null, s: StudioState): TagLayers {
   const { mask, hole, box } = buildMask(logo, s);
   const light = luminance(s.color) > 0.45;
+  const fill = (col: string) => {
+    const c = canvas();
+    const x = c.getContext("2d")!;
+    x.drawImage(mask, 0, 0);
+    x.globalCompositeOperation = "source-in";
+    x.fillStyle = col;
+    x.fillRect(0, 0, W, H);
+    return c;
+  };
+  const punch = (c: HTMLCanvasElement) => {
+    const x = c.getContext("2d")!;
+    x.globalCompositeOperation = "destination-out";
+    x.beginPath();
+    x.arc(hole.x, hole.y, 19, 0, Math.PI * 2);
+    x.fill();
+    return c;
+  };
 
-  ctx.clearRect(0, 0, W, H);
-  if (background) paintBackground(ctx);
+  // shadow: blurred at quarter size, it is soft anyway
+  const shadow = canvas(W / 4, H / 4);
+  const sx = shadow.getContext("2d")!;
+  sx.filter = "blur(7px)";
+  sx.drawImage(fill("rgb(14,6,52)"), 0, 0, W / 4, H / 4);
 
-  // string
-  if (string) {
-    ctx.strokeStyle = "#1c1640";
-    ctx.lineWidth = 5;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(hole.x - 10, -10);
-    ctx.quadraticCurveTo(hole.x - 4, hole.y * 0.5, hole.x - 8, hole.y - 4);
-    ctx.moveTo(hole.x + 10, -10);
-    ctx.quadraticCurveTo(hole.x + 4, hole.y * 0.5, hole.x + 8, hole.y - 4);
-    ctx.stroke();
-  }
-
-  // drop shadow
-  const sh = canvas();
-  const sx = sh.getContext("2d")!;
-  sx.drawImage(mask, 0, 0);
-  sx.globalCompositeOperation = "source-in";
-  sx.fillStyle = "rgba(20,10,70,.38)";
-  sx.fillRect(0, 0, W, H);
-  ctx.save();
-  ctx.filter = "blur(28px)";
-  ctx.drawImage(sh, 18, 46);
-  ctx.filter = "none";
-  ctx.restore();
-
-  // edge thickness (cellulose is thicker)
-  const depth = s.thick ? 12 : 5;
-  const edge = canvas();
-  const ex = edge.getContext("2d")!;
-  ex.drawImage(mask, 0, 0);
-  ex.globalCompositeOperation = "source-in";
-  ex.fillStyle = shade(s.color, light ? -0.28 : -0.45);
-  ex.fillRect(0, 0, W, H);
-  for (let i = depth; i > 0; i -= 2) ctx.drawImage(edge, i * 0.5, i);
-
-  // the card
-  const card = canvas();
+  const card = fill(s.color);
   const cx = card.getContext("2d")!;
-  cx.drawImage(mask, 0, 0);
-  cx.globalCompositeOperation = "source-in";
-  cx.fillStyle = s.color;
-  cx.fillRect(0, 0, W, H);
   cx.globalCompositeOperation = "source-atop";
-  // print: logo + caption
   drawContent(cx, logo, box, s, light ? "#14112b" : "#ffffff");
-  // paper grain and soft light
   cx.fillStyle = cx.createPattern(noiseTile(), "repeat")!;
   cx.fillRect(0, 0, W, H);
-  const sheen = cx.createLinearGradient(150, 150, 850, 1050);
-  sheen.addColorStop(0, "rgba(255,255,255,.28)");
-  sheen.addColorStop(0.45, "rgba(255,255,255,0)");
-  sheen.addColorStop(1, "rgba(0,0,0,.12)");
-  cx.fillStyle = sheen;
-  cx.fillRect(0, 0, W, H);
   // the cut edge catches light on the upper left and falls into shade on the lower right
-  for (const [dx, dy, col] of [[-3, -3, "rgba(255,255,255,.55)"], [3, 4, "rgba(10,4,50,.22)"]] as const) {
-    const rim = canvas();
+  for (const [dx, dy, col] of [
+    [-3, -3, "rgba(255,255,255,.55)"],
+    [3, 4, "rgba(10,4,50,.22)"],
+  ] as const) {
+    const rim = fill(col);
     const rx = rim.getContext("2d")!;
-    rx.drawImage(mask, 0, 0);
-    rx.globalCompositeOperation = "source-in";
-    rx.fillStyle = col;
-    rx.fillRect(0, 0, W, H);
     rx.globalCompositeOperation = "destination-out";
     rx.drawImage(mask, -dx, -dy);
     cx.drawImage(rim, 0, 0);
   }
-  // punch the hole
-  cx.globalCompositeOperation = "destination-out";
+  punch(card);
+  // the inside wall of the hole
+  cx.globalCompositeOperation = "source-over";
+  cx.strokeStyle = light ? "rgba(20,10,60,.28)" : "rgba(255,255,255,.22)";
+  cx.lineWidth = 3;
   cx.beginPath();
-  cx.arc(hole.x, hole.y, 17, 0, Math.PI * 2);
-  cx.fill();
-  ctx.drawImage(card, 0, 0);
+  cx.arc(hole.x, hole.y, 20, 0, Math.PI * 2);
+  cx.stroke();
 
-  // hole rim and the string loop going through it
-  ctx.strokeStyle = "rgba(0,0,0,.18)";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(hole.x, hole.y, 18, 0, Math.PI * 2);
-  ctx.stroke();
-  if (string) {
-    ctx.strokeStyle = "#1c1640";
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.ellipse(hole.x, hole.y - 4, 12, 15, 0, Math.PI * 0.95, Math.PI * 2.05);
-    ctx.stroke();
-  }
-  return hole;
+  // how far the card's top edge is above the hole
+  const col = mask.getContext("2d")!.getImageData(Math.round(hole.x), 0, 1, Math.max(1, Math.round(hole.y))).data;
+  let top = 0;
+  while (top < hole.y - 1 && col[top * 4 + 3] < 128) top++;
+
+  const edge = punch(fill(shade(s.color, light ? -0.28 : -0.45)));
+  // a half-size copy: tags drawn below that size cost a quarter of the pixels and shrink more cleanly
+  const half = (c: HTMLCanvasElement) => {
+    const o = canvas(W / 2, H / 2);
+    const x = o.getContext("2d")!;
+    x.imageSmoothingQuality = "high";
+    x.drawImage(c, 0, 0, W / 2, H / 2);
+    return o;
+  };
+  return { card, shadow, edge, small: { card: half(card), edge: half(edge) }, hole, lip: hole.y - top, thick: s.thick ? 13 : 6 };
+}
+
+/** The finished picture for downloading and sharing. */
+export function renderPicture(ctx: CanvasRenderingContext2D, logo: HTMLCanvasElement | null, s: StudioState) {
+  paintBackground(ctx);
+  const l = layersFor(logo, s);
+  paintTag(ctx, l, { x: l.hole.x, y: l.hole.y, w: W, swing: 0, tilt: 0, bow: 0, spin: 0.1, reach: 1 });
 }

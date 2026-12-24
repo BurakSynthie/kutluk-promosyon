@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { Lang } from "@/components/i18n";
 import Head from "./Head";
 import { W, H, type ShapeId } from "./studio-shapes";
-import { render, type Ink, type StudioState } from "./studio-render";
+import { renderPicture, type Ink, type StudioState } from "./studio-render";
 import { flick, TagView } from "./Tag";
 import { loadLogo, LOGO_TYPES, setStudio, useTag } from "./tag-store";
 import { WhatsApp } from "./icons";
@@ -252,7 +252,7 @@ export default function LogoStudio({ lang }: { lang: Lang }) {
       c.height = H;
       const ctx = c.getContext("2d");
       if (!ctx) return res(null);
-      render(ctx, logo, s);
+      renderPicture(ctx, logo, s);
       c.toBlob(res, "image/png");
     });
 
@@ -309,7 +309,7 @@ export default function LogoStudio({ lang }: { lang: Lang }) {
                 pick(e.dataTransfer.files?.[0]);
               }}
             >
-              <TagView lang={lang} slot="studio" label={t.title} string="40px" className="h-[112%] text-[#1c1640] lg:h-[108%]" />
+              <TagView lang={lang} slot="studio" label={t.title} className="h-[112%] lg:h-[108%]" />
               {isSample && <span className="label absolute start-4 top-4 rounded-full bg-ink/80 px-3 py-1.5 text-[10px] text-white">{t.sample}</span>}
               {busy && <div className="absolute inset-0 animate-pulse bg-white/50" />}
             </div>

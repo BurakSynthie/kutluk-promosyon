@@ -112,25 +112,25 @@ export default function Hero({ lang }: { lang: Lang }) {
           <div className="pointer-events-none absolute -inset-x-[12%] -top-[6%] bottom-0 opacity-70">
             <ScentLines />
           </div>
-          <div data-drop>
-            <TagView lang={lang} slot="hero" label="Kutluk Promosyon" string="8px" className="text-[#cfc8ff]" />
+          <div>
+            <TagView lang={lang} slot="hero" label="Kutluk Promosyon" up={0.45} fade dark />
           </div>
           <TryLogo lang={lang} />
         </div>
 
-        <div className="relative z-10 flex flex-col text-center lg:block lg:text-start">
-          <p data-rise="0.1" className="label mb-6 hidden text-violet-hi lg:block">{t.heroEyebrow}</p>
+        <div className="relative z-10 flex flex-col text-center lg:block lg:text-start short:pt-5">
+          <p data-rise="0.1" className="label mb-6 hidden text-violet-hi lg:block short:hidden">{t.heroEyebrow}</p>
           <h1 data-split="now" className="display mt-6 text-[clamp(46px,min(7.6vw,11.8vh),124px)] lg:mt-0">
             {t.heroTitle1} <span className="text-violet-hi">{t.heroTitle2}</span>{t.heroTitle3.trim().length > 1 ? " " : ""}{t.heroTitle3}
           </h1>
-          <p data-rise="0.35" className="order-last mx-auto mt-7 max-w-[500px] text-[16px] leading-relaxed text-mute-dark lg:mx-0 lg:mt-7 lg:text-[17px]">
+          <p data-rise="0.35" className="order-last mx-auto mt-7 max-w-[500px] text-[16px] leading-relaxed text-mute-dark lg:mx-0 lg:mt-7 lg:text-[17px] short:mt-5">
             {t.heroText}
           </p>
-          <p data-rise="0.45" className="mt-4 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 lg:mt-7 lg:justify-start">
+          <p data-rise="0.45" className="mt-4 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 lg:mt-7 lg:justify-start short:mt-4">
             <span className="text-[20px] font-semibold text-white lg:text-[22px]">{h.price}</span>
             <span className="text-[14px] text-mute-dark">{h.priceNote}</span>
           </p>
-          <div data-rise="0.55" className="mt-5 flex flex-col justify-center gap-3 sm:flex-row lg:mt-8 lg:justify-start">
+          <div data-rise="0.55" className="mt-5 flex flex-col justify-center gap-3 sm:flex-row lg:mt-8 short:mt-5 lg:justify-start">
             <a href={wa(lang)} className="btn btn-white !min-h-[58px] !px-7">
               <WhatsApp />
               {t.heroWhatsapp}
