@@ -125,7 +125,7 @@ export function Reel({ lang }: { lang: Lang }) {
                 </figcaption>
               </figure>
             ))}
-            <div className="flex w-[min(860px,88vw)] shrink-0 snap-start flex-col justify-center pe-16 ps-4 reel:max-h-[620px] reel:pe-24 reel:ps-12">
+            <div className="flex w-[min(860px,88vw)] shrink-0 snap-start flex-col justify-center pe-16 ps-4 pt-3 reel:pt-0 reel:max-h-[620px] reel:pe-24 reel:ps-12">
               <p className="display text-[clamp(54px,6vw,104px)] text-violet-hi reel:whitespace-nowrap reel:text-[clamp(44px,min(5vw,14vh),96px)]">{t.businessDay12}</p>
               <p className="mt-3 max-w-[420px] text-mute-dark">{t.aboutProductionTimeText}</p>
               <dl className="mt-[clamp(18px,4vh,36px)] grid gap-5 border-t border-ink-line pt-[clamp(16px,3vh,28px)] md:grid-cols-3 md:gap-8">

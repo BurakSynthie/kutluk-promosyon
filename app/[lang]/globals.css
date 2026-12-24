@@ -114,10 +114,18 @@ body {
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
+/* the dot on İ needs a little more air between lines */
+:lang(tr) .display {
+  line-height: 1;
+}
 /* room above each masked line so accents (Ü, İ, É) are not clipped or pushed into the line above */
 .split-line-mask {
   padding-block: 0.2em;
   margin-block: -0.2em;
+}
+/* neighbouring negative margins collapse into one, so following lines need both */
+[dir="ltr"] .split-line-mask + .split-line-mask {
+  margin-top: -0.4em;
 }
 [dir="rtl"] .split-line-mask {
   padding-block: 0.2em;
