@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { dict, languages, wa, type Lang } from "@/components/i18n";
 import { ui } from "./ui";
-import { gsap, ScrollTrigger, scrollToId, stopScroll } from "./motion";
+import { gsap, scrollToId, stopScroll } from "./motion";
 import { Arrow } from "./icons";
 import Flag from "./Flag";
 import Logo from "./Logo";
@@ -33,22 +33,28 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
 
   // Hide on scroll down, show on scroll up; turn solid after the hero.
   useEffect(() => {
-    const st = ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate(self) {
-        const y = self.scroll();
-        setSolid(y > 40);
-        if (!bar.current || open) return;
-        gsap.to(bar.current, {
-          yPercent: self.direction === 1 && y > 400 ? -100 : 0,
-          duration: 0.5,
-          ease: "expo.out",
-          overwrite: "auto",
-        });
-      },
-    });
-    return () => st.kill();
+    // read the real scroll position a frame later: ScrollTrigger briefly reports 0 while it re-measures the page
+    let last = window.scrollY;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      setSolid(y > 40);
+      if (bar.current && !open && Math.abs(y - last) > 2)
+        gsap.to(bar.current, { yPercent: y > last && y > 400 ? -100 : 0, duration: 0.5, ease: "expo.out", overwrite: "auto" });
+      last = y;
+    };
+    const on = () => {
+      raf ||= requestAnimationFrame(update);
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      cancelAnimationFrame(raf);
+    };
   }, [open]);
 
   // Full-screen menu: panel slides down, links rise in.
