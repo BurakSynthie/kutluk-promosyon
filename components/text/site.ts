@@ -68,7 +68,7 @@ export const site: Record<Lang, Site> = {
     show: {
       title: "Her şekil. Her logo.",
       text: "Kare, altıgen, araba ya da logonuzun kendi silüeti. Burada asılı duranların hepsi gerçek müşteri siparişi.",
-      hint: "Dokunun, sallansın",
+      hint: "Yana kaydırın, dokunun, sallansın",
       names: { araba: "Araba silüeti", elmas: "Elmas", altigen: "Altıgen arma", tir: "Tır silüeti", stefano: "Kare", teknik: "Kare" },
       packTitle: "Elinize böyle ulaşır",
       pack: [
@@ -167,7 +167,7 @@ export const site: Record<Lang, Site> = {
     show: {
       title: "Any shape. Any logo.",
       text: "A square, a hexagon, a car, or the outline of your own logo. Everything hanging here is a real customer order.",
-      hint: "Touch one to swing it",
+      hint: "Swipe sideways, tap to swing",
       names: { araba: "Car shape", elmas: "Diamond", altigen: "Hexagon badge", tir: "Truck shape", stefano: "Square", teknik: "Square" },
       packTitle: "How they reach you",
       pack: [
@@ -266,7 +266,7 @@ export const site: Record<Lang, Site> = {
     show: {
       title: "Jede Form. Jedes Logo.",
       text: "Quadrat, Sechseck, Auto oder die Umrisse Ihres eigenen Logos. Alles, was hier hängt, sind echte Kundenaufträge.",
-      hint: "Antippen, dann schwingt es",
+      hint: "Zur Seite wischen, antippen, schwingen lassen",
       names: { araba: "Autoform", elmas: "Raute", altigen: "Sechseck", tir: "Lkw-Form", stefano: "Quadrat", teknik: "Quadrat" },
       packTitle: "So kommt es bei Ihnen an",
       pack: [
@@ -365,7 +365,7 @@ export const site: Record<Lang, Site> = {
     show: {
       title: "Toutes les formes. Tous les logos.",
       text: "Carré, hexagone, voiture ou contour de votre propre logo. Tout ce qui est suspendu ici est une vraie commande client.",
-      hint: "Touchez-en un pour le balancer",
+      hint: "Faites glisser, touchez pour balancer",
       names: { araba: "Forme voiture", elmas: "Losange", altigen: "Hexagone", tir: "Forme camion", stefano: "Carré", teknik: "Carré" },
       packTitle: "Comment vous les recevez",
       pack: [
@@ -464,7 +464,7 @@ export const site: Record<Lang, Site> = {
     show: {
       title: "كل شكل. كل شعار.",
       text: "مربع أو سداسي أو سيارة أو حدود شعارك نفسه. كل ما هو معلّق هنا طلبات حقيقية لعملائنا.",
-      hint: "المسها لتتأرجح",
+      hint: "مرّر جانبًا والمسها لتتأرجح",
       names: { araba: "شكل سيارة", elmas: "معيّن", altigen: "شارة سداسية", tir: "شكل شاحنة", stefano: "مربع", teknik: "مربع" },
       packTitle: "هكذا تصل إليك",
       pack: [

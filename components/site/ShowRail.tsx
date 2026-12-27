@@ -9,11 +9,12 @@ import { addTick, clamp, idle, reduced, removeTick } from "./ticker";
 /**
  * Real orders, cut out of their photos, hanging on one rail. They swing with the page, with the rail as it slides,
  * and when somebody touches them.
+ * The first one is narrow, so phones show that there is more to come.
  * All lengths are fractions of the unit `--u`, the width of a tag's own 1000-unit canvas.
  */
 const ORDERS = [
-  { id: "araba", hole: [500, 470], lip: 40, edge: "#0b0b0b", size: 1.36, cell: 1.32, off: 0.094, cord: 0.6 },
   { id: "elmas", hole: [502, 281], lip: 64, edge: "#24457d", size: 1, cell: 0.93, off: 0.004, cord: 0.4 },
+  { id: "araba", hole: [500, 470], lip: 40, edge: "#0b0b0b", size: 1.36, cell: 1.32, off: 0.094, cord: 0.6 },
   { id: "tir", hole: [500, 330], lip: 85, edge: "#b9bcc6", size: 1, cell: 1, off: -0.025, cord: 0.66 },
   { id: "stefano", hole: [500, 280], lip: 45, edge: "#050507", size: 1, cell: 0.84, off: 0, cord: 0.44 },
   { id: "altigen", hole: [500, 300], lip: 56, edge: "#1d1d1b", size: 0.98, cell: 1.02, off: 0.01, cord: 0.72 },
