@@ -41,7 +41,7 @@ export default function Footer({ lang, paths }: { lang: Lang; paths?: Partial<Re
       <div className="wrap pt-20 md:pt-28">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 rounded-[24px] bg-ink p-6 text-[15px] md:rounded-[32px] md:p-12 lg:grid-cols-[1.5fr_1.1fr_.9fr_1.3fr] lg:gap-12">
           <div className="col-span-2 lg:col-span-1">
-            <a href={paths ? `/${lang}` : "#home"} className="inline-flex" aria-label="Kutluk Promosyon">
+            <a href={paths ? `/${lang}` : "#home"} className="inline-flex">
               <Logo size="lg" />
             </a>
             <p className="mb-0 mt-6 max-w-[340px] leading-relaxed text-mute-dark">{f.about}</p>
@@ -162,7 +162,7 @@ export default function Footer({ lang, paths }: { lang: Lang; paths?: Partial<Re
           </nav>
           <nav aria-label={n.language} className="flex w-full items-center justify-between gap-1 sm:w-auto">
             {languages.map((l) => (
-              <a key={l.code} href={paths?.[l.code] ?? `/${l.code}`} hrefLang={l.code} aria-label={l.label} aria-current={lang === l.code ? "true" : undefined} className={`flex h-11 items-center gap-2 font-medium uppercase sm:px-2.5 ${lang === l.code ? "text-white" : "hover:text-white"}`}>
+              <a key={l.code} href={paths?.[l.code] ?? `/${l.code}`} hrefLang={l.code} aria-label={`${l.code.toUpperCase()}, ${l.label}`} aria-current={lang === l.code ? "true" : undefined} className={`flex h-11 items-center gap-2 font-medium uppercase sm:px-2.5 ${lang === l.code ? "text-white" : "hover:text-white"}`}>
                 <Flag lang={l.code} />
                 {l.code}
               </a>

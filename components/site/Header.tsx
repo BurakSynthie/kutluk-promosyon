@@ -21,7 +21,7 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
       </a>
       <header id="bar" className="bar fixed inset-x-0 top-0 z-50 text-white">
         <div className="bar-in wrap flex h-[84px] items-center justify-between gap-6 border-b border-white/10 transition-colors duration-500">
-          <a href={home} className="flex shrink-0 items-center gap-3" aria-label="Kutluk Promosyon">
+          <a href={home} className="flex shrink-0 items-center gap-3">
             <Logo />
           </a>
 
@@ -147,7 +147,7 @@ export default function Header({ lang, paths }: { lang: Lang; paths?: Partial<Re
         <div className="wrap flex flex-wrap items-center justify-between gap-4 border-t border-ink-line pb-[max(20px,env(safe-area-inset-bottom))] pt-4">
           <div className="flex w-full justify-between gap-1 sm:w-auto">
             {languages.map((l) => (
-              <a key={l.code} href={to(l.code)} hrefLang={l.code} data-lang-link aria-label={l.label} aria-current={lang === l.code ? "true" : undefined} className={`flex h-11 items-center gap-2 text-[14px] font-medium uppercase sm:px-3 ${lang === l.code ? "text-violet-hi" : "text-white/70"}`}>
+              <a key={l.code} href={to(l.code)} hrefLang={l.code} data-lang-link aria-label={`${l.code.toUpperCase()}, ${l.label}`} aria-current={lang === l.code ? "true" : undefined} className={`flex h-11 items-center gap-2 text-[14px] font-medium uppercase sm:px-3 ${lang === l.code ? "text-violet-hi" : "text-white/70"}`}>
                 <Flag lang={l.code} />
                 {l.code}
               </a>

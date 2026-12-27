@@ -234,7 +234,7 @@ export function ArticleView({ lang, page }: { lang: Lang; page: ContentPage }) {
         note={kind === "guide" && page.read ? fill(u.read, { n: String(page.read) }) : undefined}
         picture={
           <div data-now className="relative overflow-hidden rounded-[20px] lg:rounded-[28px]">
-            <Pic name={page.img} alt={x.title} eager="auto" sizes="(min-width: 1024px) 460px, 92vw" className={`aspect-[5/4] w-full lg:aspect-[4/5] ${free(page.img) ? "bg-white/[0.06] object-contain p-8" : "object-cover"}`} />
+            <Pic name={page.img} alt={x.title} eager sizes="(min-width: 1024px) 460px, 92vw" className={`aspect-[5/4] w-full lg:aspect-[4/5] ${free(page.img) ? "bg-white/[0.06] object-contain p-8" : "object-cover"}`} />
           </div>
         }
       >

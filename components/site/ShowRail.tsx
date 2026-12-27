@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import type { TagLayers } from "./studio-render";
 import { join, quality, redraw, Sim } from "./tag-sim";
 import { paintTag } from "./tag-paint";
-import { fineness } from "./tag-store";
 import { addTick, clamp, idle, reduced, removeTick } from "./ticker";
 
 /**
@@ -51,7 +50,9 @@ export default function ShowRail({ names, alt }: { names: Record<OrderId, string
       await idle(400);
       if (gone) return;
       const { layersFromPhoto } = await import("./studio-render");
-      const layers: TagLayers = layersFromPhoto(img, { hole: { x: o.hole[0], y: o.hole[1] }, lip: o.lip, edge: o.edge }, fineness() === 1 ? 1 : Math.min(1, 0.72 * o.size));
+      // printed only as finely as this screen shows it
+      const fine = clamp(((li.offsetHeight / HIGH) * o.size * Math.min(window.devicePixelRatio || 1, quality.dpr) * 1.1) / 1000, 0.4, 1);
+      const layers: TagLayers = layersFromPhoto(img, { hole: { x: o.hole[0], y: o.hole[1] }, lip: o.lip, edge: o.edge }, fine);
       const x = cv.getContext("2d");
       if (!x || gone) return;
       const sim = sims.current[o.id];

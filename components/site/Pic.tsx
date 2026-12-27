@@ -16,15 +16,14 @@ export default function Pic({
   sizes: string;
   className?: string;
   style?: CSSProperties;
-  /** first screen: load at once; "auto" = without pushing ahead of the rest */
-  eager?: boolean | "auto";
+  /** first screen: load at once and ahead of the rest */
+  eager?: boolean;
 }) {
   const p = pics[name];
   const set = (ext: string) => p.widths.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(", ");
   return (
     <picture className="contents">
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
-      { }
       <img
         src={`/img/${name}-${p.widths[p.widths.length - 1]}.webp`}
         srcSet={set("webp")}
@@ -33,7 +32,7 @@ export default function Pic({
         height={p.h}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager === true ? "high" : undefined}
+        fetchPriority={eager ? "high" : undefined}
         decoding="async"
         className={className}
         style={style}

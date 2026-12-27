@@ -565,8 +565,8 @@ picture > source {
   [data-marquee] {
     animation: band var(--band, 40s) linear infinite;
   }
-  .scent-line {
-    animation: scent 4s linear infinite;
+  .wisp {
+    animation: scent 7s linear infinite both;
   }
   .floaty {
     animation: floaty 6s ease-in-out infinite;
@@ -632,10 +632,15 @@ picture > source {
 }
 @keyframes scent {
   from {
-    stroke-dashoffset: 1;
+    opacity: 0;
+    transform: translateY(16%) scaleX(0.7);
+  }
+  35% {
+    opacity: 1;
   }
   to {
-    stroke-dashoffset: -1;
+    opacity: 0;
+    transform: translateY(-26%) scaleX(1.5);
   }
 }
 @keyframes let-down {

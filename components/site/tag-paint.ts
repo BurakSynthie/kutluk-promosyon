@@ -140,7 +140,8 @@ export function paintTag(x: CanvasRenderingContext2D, l: TagLayers, p: Pose) {
     x.translate(p.x + (0.03 - p.tilt * 0.12) * w, p.y + 0.052 * w);
     x.rotate(p.tilt);
     x.scale(turn, 1);
-    x.drawImage(l.shadow, -l.hole.x * k, -l.hole.y * k, 1000 * k, 1250 * k);
+    const room = l.shadow.width * 2 - 500; // it is a quarter of the size and has room for its soft edge on every side
+    x.drawImage(l.shadow, -(l.hole.x + room) * k, -(l.hole.y + room) * k, l.shadow.width * 4 * k, l.shadow.height * 4 * k);
     x.restore();
     x.save();
     x.translate(0.024 * w, 0.03 * w);

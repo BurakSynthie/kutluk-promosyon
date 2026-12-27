@@ -108,14 +108,14 @@ export async function prepareLogo(file: Blob, removeWhite: boolean | "auto") {
 }
 
 /** Draws the outline of `img` in one colour with soft edges. Safari's canvas has no filters, so the shadow of a
-    picture drawn outside the canvas does the work, in every browser alike. `r`: radius in pixels. */
-function blurred(x: CanvasRenderingContext2D, img: CanvasImageSource, w: number, h: number, r: number, color: string) {
+    picture drawn outside the canvas does the work, in every browser alike. `r`: radius in pixels, `pad`: room around it. */
+function blurred(x: CanvasRenderingContext2D, img: CanvasImageSource, w: number, h: number, r: number, color: string, pad = 0) {
   const away = x.canvas.width * 2;
   x.save();
   x.shadowColor = color;
   x.shadowBlur = r * 2;
   x.shadowOffsetX = away;
-  x.drawImage(img, -away / x.getTransform().a, 0, w, h);
+  x.drawImage(img, pad - away / x.getTransform().a, pad, w, h);
   x.restore();
 }
 
@@ -304,10 +304,12 @@ function half(c: HTMLCanvasElement) {
   return o;
 }
 
-/** shadow: blurred at quarter size, it is soft anyway */
+/** shadow: blurred at quarter size, it is soft anyway. A card that fills its sheet needs room around it, or the soft
+    edge is cut off (tag-paint.ts works the room out from the width). */
 function shadowOf(mask: CanvasImageSource) {
-  const shadow = canvas(W / 4, H / 4);
-  blurred(shadow.getContext("2d")!, mask, W / 4, H / 4, 7, "rgb(14,6,52)");
+  const pad = 25;
+  const shadow = canvas(W / 4 + pad * 2, Math.ceil(H / 4) + pad * 2);
+  blurred(shadow.getContext("2d")!, mask, W / 4, H / 4, 7, "rgb(14,6,52)", pad);
   return shadow;
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { addTick, removeTick } from "./ticker";
+import { addTick, idle, removeTick } from "./ticker";
 
 const IST: [number, number] = [41.0082, 28.9784];
 // Illustrative destinations: lines fan out from Istanbul across every continent.
@@ -56,6 +56,8 @@ export default function Globe() {
         import("topojson-client"),
         import("world-atlas/countries-110m.json"),
       ]);
+      // in small helpings, so the page keeps scrolling smoothly meanwhile
+      await idle(400);
       if (cancelled) return;
       type Topo = import("topojson-specification").Topology<{ countries: import("topojson-specification").GeometryCollection }>;
       const world = (topo as unknown as { default?: Topo }).default ?? (topo as unknown as Topo);
@@ -63,6 +65,8 @@ export default function Globe() {
       const borders = mesh(world, world.objects.countries, (a, b) => a !== b);
       const turkey = countries.features.find((f) => String(f.id) === "792");
       const graticule = geoGraticule10();
+      await idle(400);
+      if (cancelled) return;
 
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
