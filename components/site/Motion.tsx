@@ -70,7 +70,7 @@ export default function Motion() {
       const v = Math.abs(window.scrollY - y) / Math.max(1, dt);
       y = window.scrollY;
       const goal = 1 + Math.min(v * 2.2, 3);
-      rate += (goal - rate) * (goal > rate ? 0.25 : 0.05);
+      rate += (goal - rate) * (1 - Math.exp(-dt / (goal > rate ? 58 : 325)));
       if (rate < 1.01) {
         rate = 1;
         removeTick(hurry);

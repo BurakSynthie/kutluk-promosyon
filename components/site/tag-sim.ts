@@ -93,7 +93,7 @@ let lastV = 0;
 let lastInput = 0;
 let touch = false;
 let still = false;
-let odd = false;
+let drawn = 0;
 let slow = 0;
 /** drawing resolution; steps down for good on devices that cannot keep up */
 export const quality = { dpr: 2 };
@@ -126,9 +126,9 @@ function tick(now: number, delta: number) {
   }
   lastV = v;
   if (still || (air === 0 && seen.every((l) => l.sim.calm))) removeTick(tick);
-  // left alone, every other frame is enough for such slow movement
-  odd = !odd;
-  if (idle > 7000 && odd) return;
+  // left alone, 30 pictures a second are enough for such slow movement, however fast the screen is
+  if (idle > 7000 && now - drawn < 28) return;
+  drawn = now;
   seen.forEach((l) => l.draw());
 }
 

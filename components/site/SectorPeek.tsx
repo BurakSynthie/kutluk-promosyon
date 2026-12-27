@@ -15,7 +15,7 @@ export default function SectorPeek({ children }: { children: ReactNode }) {
     const goal = { x: 0, y: 0, r: 0, s: 0 };
     const follow = (_: number, dt: number) => {
       const k = 1 - Math.exp(-dt / 110);
-      goal.r *= 0.94;
+      goal.r *= Math.exp(-dt / 270);
       now.x += (goal.x - now.x) * k;
       now.y += (goal.y - now.y) * k;
       now.r += (goal.r - now.r) * k;

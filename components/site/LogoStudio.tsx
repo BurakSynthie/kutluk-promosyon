@@ -461,7 +461,7 @@ function CarView({ lang, label, hint }: { lang: Lang; label: string; hint: strin
       const s = (scene.current = new CarScene());
       let w = 0;
       let h = 0;
-      let skip = false;
+      let painted = 0;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const paint = () => {
         s.back(b, back.current!.width, back.current!.height);
@@ -483,11 +483,12 @@ function CarView({ lang, label, hint }: { lang: Lang; label: string; hint: strin
       const ro = new ResizeObserver(size);
       ro.observe(el);
       const still = reduced();
-      const drive = (_: number, dt: number) => {
+      const drive = (now: number, dt: number) => {
         mine.push = s.step(Math.min(0.05, dt / 1000));
-        skip = !skip;
-        // everything out there is soft and far away: half the frames are plenty
-        if (skip || dt > 30) paint();
+        // everything out there is soft and far away: 30 pictures a second are plenty, however fast the screen is
+        if (now - painted < 28) return;
+        painted = now;
+        paint();
       };
       const io = new IntersectionObserver((es) => {
         if (still) return;
