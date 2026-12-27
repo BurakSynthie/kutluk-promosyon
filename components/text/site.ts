@@ -1,0 +1,548 @@
+import "server-only";
+import type { Lang } from "@/components/i18n";
+
+/** Everything the shell and the home page say, in five languages. Server only: a page sends just the language it shows. */
+export type Site = {
+  /** first line of the H1: what people search for */
+  h1: string;
+  /** the claim: before, highlighted, after */
+  hero: [string, string, string];
+  heroText: string;
+  price: string;
+  priceNote: string;
+  ctaWa: string;
+  ctaPrices: string;
+  cta: string;
+  tryLogo: string;
+  editLogo: string;
+  stats: [string, string][];
+  band: string[];
+  bandLabel: string;
+  nav: {
+    home: string;
+    products: string;
+    prices: string;
+    production: string;
+    sectors: string;
+    blog: string;
+    questions: string;
+    contact: string;
+    all: string;
+    menu: string;
+    close: string;
+    language: string;
+    skip: string;
+    top: string;
+  };
+  show: { title: string; text: string; hint: string; names: Record<ShowId, string>; packTitle: string; pack: [string, string][] };
+  sectorsTitle: string;
+  sectorsText: string;
+  reel: { title: string; text: string; steps: [string, string][]; days: string; daysText: string; facts: [string, string][] };
+  world: { title: string; text: string; stats: [string, string][]; drag: string };
+  faq: { title: string; text: string; missing: string; ask: string; items: [string, string][] };
+  chat: { title: string; text: string; write: string; bubble: string; fab: string };
+  about: { title: string; text: string; photo: string };
+  contact: { title: string; text: string; phone: string; mail: string; address: string; addressText: string; shipping: string; directions: string; map: string; mapNote: string };
+  footer: { about: string; pages: string; products: string; contact: string; legal: string; privacy: string; cookies: string; rights: string };
+};
+
+/** the real orders hanging in the showcase */
+export type ShowId = "araba" | "elmas" | "altigen" | "tir" | "stefano" | "teknik";
+
+export const site: Record<Lang, Site> = {
+  tr: {
+    h1: "Logolu promosyon oto kokusu üreticisi",
+    hero: ["Markanızı", "her yolculukta", "hatırlatın."],
+    heroText: "Logonuzu gönderin, tasarımını ücretsiz hazırlayalım. Siz onayladıktan 12 iş günü sonra siparişiniz kargoda.",
+    price: "Tanesi 2,50 TL'den başlıyor",
+    priceNote: "1.000 adetten, KDV hariç",
+    ctaWa: "WhatsApp'tan fiyat al",
+    ctaPrices: "Fiyatını hesapla",
+    cta: "Teklif al",
+    tryLogo: "Logonuzu deneyin",
+    editLogo: "Şeklini ve rengini seçin",
+    stats: [["12 yıl", "kendi atölyemizde üretim"], ["3-4 milyon", "aylık üretim kapasitesi"], ["1.000 adet", "en küçük sipariş"], ["12 iş günü", "onaydan kargoya"], ["81 il", "ve yurt dışına gönderim"]],
+    band: ["Oto yıkama", "Galeri", "Rent a car", "Oto servis", "Ekspertiz", "Detailing", "Lastikçi", "Kurumsal", "Ajans"],
+    bandLabel: "Üretim yaptığımız sektörler",
+    nav: { home: "Ana sayfa", products: "Ürünler", prices: "Fiyatlar", production: "Üretim", sectors: "Sektörler", blog: "Blog", questions: "Sorular", contact: "İletişim", all: "Tümünü gör", menu: "Menü", close: "Kapat", language: "Dil", skip: "İçeriğe geç", top: "Yukarı çık" },
+    show: {
+      title: "Her şekil. Her logo.",
+      text: "Kare, altıgen, araba ya da logonuzun kendi silüeti. Burada asılı duranların hepsi gerçek müşteri siparişi.",
+      hint: "Dokunun, sallansın",
+      names: { araba: "Araba silüeti", elmas: "Elmas", altigen: "Altıgen arma", tir: "Tır silüeti", stefano: "Kare", teknik: "Kare" },
+      packTitle: "Elinize böyle ulaşır",
+      pack: [
+        ["Tek tek poşetli", "Her ürün ipiyle birlikte ayrı poşette gelir, dağıtmaya hazırdır."],
+        ["Askı kartlı ambalaj", "Kendi markanızla satacaksanız baskılı askı kartıyla da paketliyoruz."],
+        ["Aynı atölye, farklı şekiller", "Arma, tır, araba, kare: hepsi bizim elimizden çıktı."],
+      ],
+    },
+    sectorsTitle: "Hangi işi yapıyorsunuz?",
+    sectorsText: "Her sektör araç kokusunu farklı kullanıyor. Sizinkini seçin; hangi ürünün, kaç adedin ve hangi tasarımın uyduğunu görün.",
+    reel: {
+      title: "Siparişiniz bu atölyeden çıkıyor.",
+      text: "Baskı, kesim, ip takma, esans ve paketleme. Hepsi Zeytinburnu'ndaki kendi imalatımızda.",
+      steps: [["Baskı", "Onayladığınız tasarım tabakaya basılır."], ["Kesim", "Ürün, seçtiğiniz şekle göre kesilir."], ["İp takma", "Askı ipi makinede takılır."], ["Esans", "Seçtiğiniz koku ürüne uygulanır."], ["Paketleme", "Ürünler banttan geçip tek tek poşetlenir."], ["Sevkiyat", "Koliler kargoya hazır bekler."]],
+      days: "12 iş günü",
+      daysText: "Tasarım onayından sonra, yaklaşık 2 hafta.",
+      facts: [["Ayda 3-4 milyon adet", "Yüksek adetli siparişler için hazır kapasite."], ["Aracı yok", "Doğrudan üreticiyle konuşursunuz."], ["Tasarım ücretsiz", "Logonuzu gönderin, baskıya hazırlayalım."]],
+    },
+    world: {
+      title: "İstanbul'dan dünyanın her yerine.",
+      text: "Türkiye'nin 81 iline ve yurt dışına gönderiyoruz. Siparişiniz atölyemizde üretilir, kolilenir ve kapınıza kadar gelir.",
+      stats: [["81 il", "Türkiye geneli"], ["Dünya", "yurt dışı gönderim"], ["12 iş günü", "üretim süresi"]],
+      drag: "Küreyi çevirmek için sürükleyin",
+    },
+    faq: {
+      title: "Merak ettikleriniz",
+      text: "Sipariş vermeden önce en çok sorulanlar.",
+      missing: "Sorunuz burada yok mu?",
+      ask: "WhatsApp'tan sorun",
+      items: [
+        ["En az kaç adet sipariş verebilirim?", "1.000 adet. Bunun altında, örneğin 500 adet, üretim yapmıyoruz."],
+        ["Fiyat neye göre belirleniyor?", "Ürüne (Tek Kat veya Selüloz), esans grubuna ve seçtiğiniz ekstralara göre. 1.000 adet Tek Kat 2.500 TL'den, Selüloz 3.500 TL'den başlar; KDV dahil değildir. 10.000 adede kadar birim fiyat aynıdır, daha yüksek adetlerde size özel teklif veririz."],
+        ["Ürünlerin ölçüsü nedir?", "Standart ölçümüz 50 cm². Örneğin 7x7, 8x6 veya 10x5 cm. Özel kesimde ölçüyü tasarımınıza göre birlikte netleştiririz."],
+        ["Üretim ne kadar sürüyor?", "Tasarımı onayladıktan sonra 12 iş günü, yani yaklaşık 2 hafta. Ardından kargoya veriyoruz."],
+        ["Koku ne kadar kalıcı?", "Tek Kat 3-4 gün, Selüloz 7 güne kadar. Daha güçlü koku isterseniz Yoğun / SAF Koku seçeneğini ekleyebilirsiniz."],
+        ["Tek Kat ile Selüloz arasındaki fark ne?", "Tek Kat ekonomiktir, çok kişiye dağıtmak için uygundur. Selüloz daha kalındır, kokusu daha uzun sürer ve elde daha dolgun hissettirir."],
+        ["Tasarımı benim mi hazırlamam gerekiyor?", "Hayır. Logonuzu ya da sadece firma adınızı gönderin, baskıya uygun tasarımı ücretsiz hazırlayalım. Siz onaylamadan baskıya geçmiyoruz."],
+        ["Ön ve arka yüz farklı olabilir mi?", "Evet, iki yüz ayrı ayrı tasarlanabilir. Arka yüze telefon, adres veya karekod koyabilirsiniz."],
+        ["Logomun şeklinde kesim yapıyor musunuz?", "Evet. Araba, tır, arma ya da logonuzun dış hattı olabilir. Özel kesim 1.000 adette 200 TL ekler."],
+        ["Ödeme nasıl yapılıyor?", "Havale ile. Ürünler firmanıza özel üretildiği için kapıda ödeme seçeneğimiz yok."],
+        ["Fatura kesiyor musunuz?", "Evet. Faturalı siparişlerde fiyata %20 KDV eklenir."],
+        ["Kargo ücreti ne kadar, nerelere gönderiyorsunuz?", "Türkiye'nin 81 iline ve yurt dışına gönderiyoruz. Kargo alıcıya aittir, Türkiye içinde genelde 250 TL civarında tutar. Yurt dışı ücretini adresinize göre bildiriyoruz."],
+        ["Numune gönderiyor musunuz?", "10.000 adet ve üzeri siparişlerde 40 kokuluk numune seti gönderiyoruz."],
+      ],
+    },
+    chat: {
+      title: "Logonuzu gönderin, fiyatı hemen öğrenin.",
+      text: "Aklınıza takılanı asistanımıza sorun, hemen cevap alın. Teklif ve tasarım için doğrudan WhatsApp'tan yazın.",
+      write: "WhatsApp'tan yaz",
+      bubble: "Aklınıza takılanı WhatsApp'tan sorabilirsiniz.",
+      fab: "WhatsApp'tan yazın",
+    },
+    about: {
+      title: "12 yıldır kendi atölyemizde üretiyoruz.",
+      text: "Kutluk Promosyon, Zeytinburnu'nda logo baskılı araç kokusu üretiyor. Aracı değiliz: tasarımdan kolilemeye her adım kendi imalatımızda yapılıyor ve ayda 3-4 milyon adet üretebiliyoruz. Mahalledeki oto yıkamadan kurumsal firmalara, Türkiye'nin her yerinden ve yurt dışından sipariş alıyoruz.",
+      photo: "Atölyemizde sevkiyatı bekleyen siparişler, Zeytinburnu",
+    },
+    contact: {
+      title: "İletişim",
+      text: "En hızlı cevabı WhatsApp'tan alırsınız.",
+      phone: "Telefon",
+      mail: "E-posta",
+      address: "Adres",
+      addressText: "Maltepe, Davutpaşa Cd. Güven İş Merkezi No:83 C Blok No:251, 34010 Zeytinburnu / İstanbul",
+      shipping: "Türkiye'nin 81 iline ve yurt dışına gönderim yapılır.",
+      directions: "Yol tarifi al",
+      map: "Haritayı göster",
+      mapNote: "Harita Google'dan yüklenir.",
+    },
+    footer: {
+      about: "12 yıldır logo baskılı araç kokusu üretiyoruz. Kendi imalatımızda, ayda 3-4 milyon adet kapasiteyle.",
+      pages: "Sayfalar",
+      products: "Ürünler",
+      contact: "İletişim",
+      legal: "Yasal",
+      privacy: "KVKK ve gizlilik",
+      cookies: "Çerez tercihleri",
+      rights: "Tüm hakları saklıdır.",
+    },
+  },
+  en: {
+    h1: "Custom car air fresheners with your logo",
+    hero: ["Keep your brand", "on every", "journey."],
+    heroText: "Send us your logo and we prepare the artwork free of charge. 12 business days after you approve it, your order is on its way.",
+    price: "From 2.50 TL each",
+    priceNote: "from 1,000 pcs, VAT excluded",
+    ctaWa: "Get a price on WhatsApp",
+    ctaPrices: "Calculate your price",
+    cta: "Get a quote",
+    tryLogo: "Try your logo",
+    editLogo: "Choose shape and colour",
+    stats: [["12 years", "making them in our own workshop"], ["3-4 million", "pieces a month capacity"], ["1,000 pcs", "minimum order"], ["12 days", "business days from approval to dispatch"], ["Worldwide", "shipping from Istanbul"]],
+    band: ["Car washes", "Dealerships", "Car rental", "Garages", "Inspection", "Detailing", "Tyre shops", "Corporate", "Agencies"],
+    bandLabel: "Industries we produce for",
+    nav: { home: "Home", products: "Products", prices: "Prices", production: "Production", sectors: "Industries", blog: "Blog", questions: "Questions", contact: "Contact", all: "See all", menu: "Menu", close: "Close", language: "Language", skip: "Skip to content", top: "Back to top" },
+    show: {
+      title: "Any shape. Any logo.",
+      text: "A square, a hexagon, a car, or the outline of your own logo. Everything hanging here is a real customer order.",
+      hint: "Touch one to swing it",
+      names: { araba: "Car shape", elmas: "Diamond", altigen: "Hexagon badge", tir: "Truck shape", stefano: "Square", teknik: "Square" },
+      packTitle: "How they reach you",
+      pack: [
+        ["Bagged one by one", "Each piece comes in its own bag with its cord, ready to hand out."],
+        ["With a header card", "Selling under your own brand? We also pack with a printed header card."],
+        ["One workshop, many shapes", "A badge, a truck, a car, a square: all of them were made here."],
+      ],
+    },
+    sectorsTitle: "What business are you in?",
+    sectorsText: "Every industry uses air fresheners differently. Pick yours to see which product, quantity and design fit.",
+    reel: {
+      title: "Your order leaves from this workshop.",
+      text: "Printing, cutting, cords, scent and packing. All of it in our own workshop in Zeytinburnu, Istanbul.",
+      steps: [["Printing", "The design you approved is printed on the sheet."], ["Cutting", "Each piece is cut to the shape you chose."], ["Cords", "The hanging cord is fitted by machine."], ["Scent", "The scent you picked is applied."], ["Packing", "Pieces run along the belt and are bagged one by one."], ["Dispatch", "Boxes wait for the carrier."]],
+      days: "12 business days",
+      daysText: "From design approval, about two weeks.",
+      facts: [["3-4 million a month", "Capacity that is ready for large orders."], ["No middleman", "You talk to the manufacturer."], ["Free artwork", "Send your logo, we make it print-ready."]],
+    },
+    world: {
+      title: "From Istanbul to anywhere in the world.",
+      text: "We ship across Turkey and abroad. Your order is made and boxed in our workshop and delivered to your door.",
+      stats: [["81", "provinces in Turkey"], ["World", "international shipping"], ["12 days", "business days to produce"]],
+      drag: "Drag to turn the globe",
+    },
+    faq: {
+      title: "Good to know",
+      text: "What people ask most before ordering.",
+      missing: "Is your question missing?",
+      ask: "Ask on WhatsApp",
+      items: [
+        ["What is the minimum order?", "1,000 pieces. We do not produce smaller runs, such as 500."],
+        ["What does the price depend on?", "On the product (Single Layer or Cellulose), the scent group and the extras you pick. 1,000 Single Layer pieces start at 2,500 TL, Cellulose at 3,500 TL, VAT excluded. The unit price stays the same up to 10,000 pieces; above that we quote individually."],
+        ["What size are they?", "Our standard is 50 cm², for example 7x7, 8x6 or 10x5 cm. For custom shapes we settle the size with you."],
+        ["How long does production take?", "12 business days after you approve the design, about two weeks. Then we ship."],
+        ["How long does the scent last?", "Single Layer 3-4 days, Cellulose up to 7 days. For a stronger scent you can add Intense / Pure Scent."],
+        ["What is the difference between Single Layer and Cellulose?", "Single Layer is economical and suits wide hand-outs. Cellulose is thicker, its scent lasts longer and it feels more substantial in the hand."],
+        ["Do I have to prepare the design?", "No. Send your logo, or just your company name, and we prepare the print-ready artwork free of charge. Nothing is printed before you approve it."],
+        ["Can the front and back be different?", "Yes, both sides can be designed separately. The back is a good place for a phone number, an address or a QR code."],
+        ["Can you cut them in the shape of my logo?", "Yes: a car, a truck, a badge or the outline of your logo. Custom cutting adds 200 TL per 1,000 pieces."],
+        ["How do I pay?", "By bank transfer. Because every order is made for one company, cash on delivery is not available."],
+        ["Do you issue an invoice?", "Yes. Prices on this site exclude VAT; in Turkey 20% is added. Ask us how it works for deliveries abroad."],
+        ["Do you ship abroad?", "Yes, to Europe and worldwide. Shipping is paid by the buyer; tell us your address and we give you the exact cost."],
+        ["Can I get samples?", "For orders of 10,000 pieces and above we send a sample set with 40 scents."],
+      ],
+    },
+    chat: {
+      title: "Send your logo, get your price right away.",
+      text: "Ask our assistant anything and get an answer on the spot. For quotes and artwork, write to us on WhatsApp.",
+      write: "Write on WhatsApp",
+      bubble: "You can ask us anything on WhatsApp.",
+      fab: "Message us on WhatsApp",
+    },
+    about: {
+      title: "Made in our own workshop for 12 years.",
+      text: "Kutluk Promosyon makes logo-printed car air fresheners in Zeytinburnu, Istanbul. We are not a reseller: every step from artwork to boxing happens in our own production, and we can make 3-4 million pieces a month. Orders come from neighbourhood car washes and large companies, from all over Turkey and from abroad.",
+      photo: "Orders waiting for dispatch in our workshop, Zeytinburnu",
+    },
+    contact: {
+      title: "Contact",
+      text: "WhatsApp is the fastest way to reach us.",
+      phone: "Phone",
+      mail: "Email",
+      address: "Address",
+      addressText: "Maltepe, Davutpaşa Cd. Güven İş Merkezi No:83 C Blok No:251, 34010 Zeytinburnu / Istanbul, Turkey",
+      shipping: "We ship to all 81 provinces of Turkey and abroad.",
+      directions: "Get directions",
+      map: "Show the map",
+      mapNote: "The map loads from Google.",
+    },
+    footer: {
+      about: "Making logo-printed car air fresheners for 12 years, in our own workshop, with a capacity of 3-4 million pieces a month.",
+      pages: "Pages",
+      products: "Products",
+      contact: "Contact",
+      legal: "Legal",
+      privacy: "Privacy",
+      cookies: "Cookie settings",
+      rights: "All rights reserved.",
+    },
+  },
+  de: {
+    h1: "Auto-Lufterfrischer mit Ihrem Logo, direkt vom Hersteller",
+    hero: ["Ihre Marke fährt", "auf jeder Fahrt", "mit."],
+    heroText: "Schicken Sie uns Ihr Logo, wir gestalten die Druckvorlage kostenlos. 12 Werktage nach Ihrer Freigabe ist die Bestellung unterwegs.",
+    price: "Ab 2,50 TL pro Stück",
+    priceNote: "ab 1.000 Stück, zzgl. MwSt.",
+    ctaWa: "Preis per WhatsApp",
+    ctaPrices: "Preis berechnen",
+    cta: "Angebot anfragen",
+    tryLogo: "Logo ausprobieren",
+    editLogo: "Form und Farbe wählen",
+    stats: [["12 Jahre", "eigene Produktion"], ["3-4 Millionen", "Stück Kapazität pro Monat"], ["1.000 Stück", "Mindestmenge"], ["12 Werktage", "von der Freigabe bis zum Versand"], ["Weltweit", "Versand ab Istanbul"]],
+    band: ["Waschanlagen", "Autohäuser", "Autovermietung", "Werkstätten", "Gutachter", "Aufbereitung", "Reifenservice", "Unternehmen", "Agenturen"],
+    bandLabel: "Branchen, für die wir produzieren",
+    nav: { home: "Startseite", products: "Produkte", prices: "Preise", production: "Produktion", sectors: "Branchen", blog: "Blog", questions: "Fragen", contact: "Kontakt", all: "Alle ansehen", menu: "Menü", close: "Schließen", language: "Sprache", skip: "Zum Inhalt springen", top: "Nach oben" },
+    show: {
+      title: "Jede Form. Jedes Logo.",
+      text: "Quadrat, Sechseck, Auto oder die Umrisse Ihres eigenen Logos. Alles, was hier hängt, sind echte Kundenaufträge.",
+      hint: "Antippen, dann schwingt es",
+      names: { araba: "Autoform", elmas: "Raute", altigen: "Sechseck", tir: "Lkw-Form", stefano: "Quadrat", teknik: "Quadrat" },
+      packTitle: "So kommt es bei Ihnen an",
+      pack: [
+        ["Einzeln verpackt", "Jedes Stück steckt mit seiner Kordel in einem eigenen Beutel, fertig zum Verteilen."],
+        ["Mit Aufhängekarte", "Sie verkaufen unter eigener Marke? Wir verpacken auch mit bedruckter Aufhängekarte."],
+        ["Eine Werkstatt, viele Formen", "Wappen, Lkw, Auto, Quadrat: alles hier gefertigt."],
+      ],
+    },
+    sectorsTitle: "In welcher Branche sind Sie?",
+    sectorsText: "Jede Branche nutzt Duftanhänger anders. Wählen Sie Ihre und sehen Sie, welches Produkt, welche Menge und welches Design passen.",
+    reel: {
+      title: "Ihre Bestellung kommt aus dieser Werkstatt.",
+      text: "Druck, Schnitt, Kordel, Duft und Verpackung. Alles in unserer eigenen Fertigung in Zeytinburnu, Istanbul.",
+      steps: [["Druck", "Das freigegebene Design wird auf den Bogen gedruckt."], ["Schnitt", "Jedes Stück wird in Ihrer Form geschnitten."], ["Kordel", "Die Kordel wird maschinell angebracht."], ["Duft", "Der gewählte Duft wird aufgetragen."], ["Verpackung", "Die Stücke laufen übers Band und werden einzeln verpackt."], ["Versand", "Die Kartons warten auf den Spediteur."]],
+      days: "12 Werktage",
+      daysText: "Ab Freigabe des Designs, rund zwei Wochen.",
+      facts: [["3-4 Millionen im Monat", "Kapazität, die auch für große Mengen reicht."], ["Kein Zwischenhändler", "Sie sprechen mit dem Hersteller."], ["Gestaltung kostenlos", "Logo schicken, wir machen es druckfertig."]],
+    },
+    world: {
+      title: "Von Istanbul in die ganze Welt.",
+      text: "Wir liefern in die ganze Türkei und ins Ausland. Ihre Bestellung wird in unserer Werkstatt gefertigt, verpackt und bis zu Ihnen gebracht.",
+      stats: [["81", "Provinzen in der Türkei"], ["Welt", "internationaler Versand"], ["12 Werktage", "Produktionszeit"]],
+      drag: "Ziehen, um den Globus zu drehen",
+    },
+    faq: {
+      title: "Gut zu wissen",
+      text: "Was vor einer Bestellung am häufigsten gefragt wird.",
+      missing: "Ihre Frage ist nicht dabei?",
+      ask: "Per WhatsApp fragen",
+      items: [
+        ["Wie hoch ist die Mindestmenge?", "1.000 Stück. Kleinere Auflagen, etwa 500 Stück, produzieren wir nicht."],
+        ["Wovon hängt der Preis ab?", "Vom Produkt (Einlagig oder Zellulose), von der Duftgruppe und den gewählten Extras. 1.000 Stück Einlagig beginnen bei 2.500 TL, Zellulose bei 3.500 TL, jeweils zzgl. MwSt. Bis 10.000 Stück bleibt der Stückpreis gleich, darüber kalkulieren wir individuell."],
+        ["Wie groß sind die Lufterfrischer?", "Unser Standard sind 50 cm², zum Beispiel 7x7, 8x6 oder 10x5 cm. Bei Sonderformen legen wir die Größe gemeinsam fest."],
+        ["Wie lange dauert die Produktion?", "12 Werktage nach Ihrer Freigabe, also rund zwei Wochen. Danach versenden wir."],
+        ["Wie lange hält der Duft?", "Einlagig 3-4 Tage, Zellulose bis zu 7 Tage. Für einen stärkeren Duft gibt es die Option Intensiver / Reiner Duft."],
+        ["Was ist der Unterschied zwischen Einlagig und Zellulose?", "Einlagig ist wirtschaftlich und passt für die breite Verteilung. Zellulose ist dicker, duftet länger und liegt wertiger in der Hand."],
+        ["Muss ich das Design selbst erstellen?", "Nein. Schicken Sie Ihr Logo oder nur den Firmennamen, wir erstellen die Druckvorlage kostenlos. Ohne Ihre Freigabe wird nichts gedruckt."],
+        ["Können Vorder- und Rückseite unterschiedlich sein?", "Ja, beide Seiten lassen sich getrennt gestalten. Auf die Rückseite passen Telefonnummer, Adresse oder QR-Code."],
+        ["Schneiden Sie auch in der Form meines Logos?", "Ja: Auto, Lkw, Wappen oder die Umrisse Ihres Logos. Die Sonderform kostet 200 TL pro 1.000 Stück."],
+        ["Wie bezahle ich?", "Per Banküberweisung. Weil jede Bestellung für ein Unternehmen gefertigt wird, gibt es keine Nachnahme."],
+        ["Bekomme ich eine Rechnung?", "Ja. Die Preise auf dieser Seite sind ohne MwSt.; in der Türkei kommen 20 % hinzu. Wie es bei Lieferungen ins Ausland aussieht, klären wir gern mit Ihnen."],
+        ["Liefern Sie ins Ausland?", "Ja, nach Europa und weltweit. Die Versandkosten trägt der Käufer; nennen Sie uns Ihre Adresse, dann erhalten Sie den genauen Betrag."],
+        ["Kann ich Muster bekommen?", "Ab 10.000 Stück senden wir ein Musterset mit 40 Düften."],
+      ],
+    },
+    chat: {
+      title: "Logo senden, Preis sofort erfahren.",
+      text: "Fragen Sie unseren Assistenten, die Antwort kommt sofort. Für Angebot und Gestaltung schreiben Sie uns per WhatsApp.",
+      write: "Per WhatsApp schreiben",
+      bubble: "Ihre Fragen beantworten wir gern per WhatsApp.",
+      fab: "Per WhatsApp schreiben",
+    },
+    about: {
+      title: "Seit 12 Jahren in eigener Fertigung.",
+      text: "Kutluk Promosyon fertigt Auto-Lufterfrischer mit Logo in Zeytinburnu, Istanbul. Wir sind kein Zwischenhändler: Von der Druckvorlage bis zum Karton entsteht alles in unserer eigenen Produktion, mit einer Kapazität von 3-4 Millionen Stück im Monat. Bestellt wird aus der ganzen Türkei und aus dem Ausland, von der Waschanlage um die Ecke bis zum großen Unternehmen.",
+      photo: "Versandfertige Bestellungen in unserer Werkstatt, Zeytinburnu",
+    },
+    contact: {
+      title: "Kontakt",
+      text: "Am schnellsten erreichen Sie uns per WhatsApp.",
+      phone: "Telefon",
+      mail: "E-Mail",
+      address: "Adresse",
+      addressText: "Maltepe, Davutpaşa Cd. Güven İş Merkezi No:83 C Blok No:251, 34010 Zeytinburnu / Istanbul, Türkei",
+      shipping: "Versand in alle 81 Provinzen der Türkei und ins Ausland.",
+      directions: "Route anzeigen",
+      map: "Karte anzeigen",
+      mapNote: "Die Karte wird von Google geladen.",
+    },
+    footer: {
+      about: "Seit 12 Jahren fertigen wir Auto-Lufterfrischer mit Logo, in eigener Produktion und mit einer Kapazität von 3-4 Millionen Stück im Monat.",
+      pages: "Seiten",
+      products: "Produkte",
+      contact: "Kontakt",
+      legal: "Rechtliches",
+      privacy: "Datenschutz",
+      cookies: "Cookie-Einstellungen",
+      rights: "Alle Rechte vorbehalten.",
+    },
+  },
+  fr: {
+    h1: "Désodorisants voiture personnalisés avec votre logo",
+    hero: ["Votre marque,", "à chaque", "trajet."],
+    heroText: "Envoyez-nous votre logo, nous préparons la maquette gratuitement. 12 jours ouvrés après votre accord, votre commande est expédiée.",
+    price: "À partir de 2,50 TL pièce",
+    priceNote: "dès 1 000 pièces, hors TVA",
+    ctaWa: "Prix sur WhatsApp",
+    ctaPrices: "Calculer votre prix",
+    cta: "Demander un devis",
+    tryLogo: "Essayer votre logo",
+    editLogo: "Choisir forme et couleur",
+    stats: [["12 ans", "de fabrication dans notre atelier"], ["3-4 millions", "de pièces par mois de capacité"], ["1 000 pièces", "commande minimum"], ["12 jours", "ouvrés, de l'accord à l'envoi"], ["Monde entier", "expédition depuis Istanbul"]],
+    band: ["Stations de lavage", "Concessions", "Location", "Garages", "Expertise", "Detailing", "Pneus", "Entreprises", "Agences"],
+    bandLabel: "Les secteurs pour lesquels nous produisons",
+    nav: { home: "Accueil", products: "Produits", prices: "Prix", production: "Production", sectors: "Secteurs", blog: "Blog", questions: "Questions", contact: "Contact", all: "Tout voir", menu: "Menu", close: "Fermer", language: "Langue", skip: "Aller au contenu", top: "Haut de page" },
+    show: {
+      title: "Toutes les formes. Tous les logos.",
+      text: "Carré, hexagone, voiture ou contour de votre propre logo. Tout ce qui est suspendu ici est une vraie commande client.",
+      hint: "Touchez-en un pour le balancer",
+      names: { araba: "Forme voiture", elmas: "Losange", altigen: "Hexagone", tir: "Forme camion", stefano: "Carré", teknik: "Carré" },
+      packTitle: "Comment vous les recevez",
+      pack: [
+        ["Emballés un par un", "Chaque pièce arrive dans son sachet avec son cordon, prête à être distribuée."],
+        ["Avec carte de présentation", "Vous vendez sous votre marque ? Nous emballons aussi avec une carte imprimée."],
+        ["Un atelier, mille formes", "Blason, camion, voiture, carré : tout est fabriqué ici."],
+      ],
+    },
+    sectorsTitle: "Quel est votre métier ?",
+    sectorsText: "Chaque secteur utilise les désodorisants à sa façon. Choisissez le vôtre pour voir le produit, la quantité et le design adaptés.",
+    reel: {
+      title: "Votre commande sort de cet atelier.",
+      text: "Impression, découpe, cordon, parfum et emballage. Tout se fait dans notre atelier de Zeytinburnu, à Istanbul.",
+      steps: [["Impression", "La maquette validée est imprimée sur la planche."], ["Découpe", "Chaque pièce est découpée à la forme choisie."], ["Cordon", "Le cordon est posé à la machine."], ["Parfum", "Le parfum choisi est appliqué."], ["Emballage", "Les pièces passent sur le tapis et sont ensachées une par une."], ["Expédition", "Les cartons attendent le transporteur."]],
+      days: "12 jours ouvrés",
+      daysText: "Après validation de la maquette, environ deux semaines.",
+      facts: [["3-4 millions par mois", "Une capacité prête pour les grandes commandes."], ["Sans intermédiaire", "Vous parlez au fabricant."], ["Maquette gratuite", "Envoyez votre logo, nous le préparons pour l'impression."]],
+    },
+    world: {
+      title: "D'Istanbul vers le monde entier.",
+      text: "Nous livrons dans toute la Turquie et à l'étranger. Votre commande est fabriquée et mise en carton dans notre atelier, puis livrée chez vous.",
+      stats: [["81", "provinces en Turquie"], ["Monde", "expédition internationale"], ["12 jours", "ouvrés de production"]],
+      drag: "Faites glisser pour tourner le globe",
+    },
+    faq: {
+      title: "Bon à savoir",
+      text: "Les questions les plus fréquentes avant de commander.",
+      missing: "Votre question n'y est pas ?",
+      ask: "Demander sur WhatsApp",
+      items: [
+        ["Quelle est la commande minimum ?", "1 000 pièces. Nous ne produisons pas de plus petites séries, comme 500 pièces."],
+        ["De quoi dépend le prix ?", "Du produit (Simple couche ou Cellulose), de la famille de parfum et des options. 1 000 pièces Simple couche commencent à 2 500 TL, Cellulose à 3 500 TL, hors TVA. Le prix unitaire reste le même jusqu'à 10 000 pièces ; au-delà, nous faisons un devis sur mesure."],
+        ["Quelle est la taille ?", "Notre format standard est de 50 cm², par exemple 7x7, 8x6 ou 10x5 cm. Pour une découpe spéciale, nous fixons la taille avec vous."],
+        ["Combien de temps dure la production ?", "12 jours ouvrés après votre validation, soit environ deux semaines. Ensuite nous expédions."],
+        ["Combien de temps dure le parfum ?", "Simple couche 3-4 jours, Cellulose jusqu'à 7 jours. Pour un parfum plus fort, ajoutez l'option Parfum intense / pur."],
+        ["Quelle différence entre Simple couche et Cellulose ?", "Simple couche est économique, idéal pour distribuer largement. Cellulose est plus épais, son parfum dure plus longtemps et il est plus agréable en main."],
+        ["Dois-je préparer la maquette ?", "Non. Envoyez votre logo, ou simplement le nom de votre entreprise, et nous préparons gratuitement le fichier d'impression. Rien n'est imprimé sans votre accord."],
+        ["Le recto et le verso peuvent-ils être différents ?", "Oui, les deux faces se conçoivent séparément. Le verso convient bien à un téléphone, une adresse ou un QR code."],
+        ["Pouvez-vous découper à la forme de mon logo ?", "Oui : voiture, camion, blason ou contour de votre logo. La découpe spéciale ajoute 200 TL pour 1 000 pièces."],
+        ["Comment se passe le paiement ?", "Par virement bancaire. Chaque commande étant fabriquée pour une seule entreprise, le paiement à la livraison n'est pas possible."],
+        ["Fournissez-vous une facture ?", "Oui. Les prix du site sont hors TVA ; en Turquie, 20 % s'ajoutent. Pour une livraison à l'étranger, nous vous précisons les conditions."],
+        ["Livrez-vous à l'étranger ?", "Oui, en Europe et dans le monde entier. Les frais sont à la charge de l'acheteur ; indiquez-nous votre adresse pour connaître le montant exact."],
+        ["Puis-je recevoir des échantillons ?", "Dès 10 000 pièces, nous envoyons un coffret de 40 parfums."],
+      ],
+    },
+    chat: {
+      title: "Envoyez votre logo, recevez votre prix aussitôt.",
+      text: "Posez vos questions à notre assistant, il répond tout de suite. Pour un devis ou une maquette, écrivez-nous sur WhatsApp.",
+      write: "Écrire sur WhatsApp",
+      bubble: "Posez-nous vos questions sur WhatsApp.",
+      fab: "Écrivez-nous sur WhatsApp",
+    },
+    about: {
+      title: "12 ans de fabrication dans notre atelier.",
+      text: "Kutluk Promosyon fabrique des désodorisants auto avec logo à Zeytinburnu, Istanbul. Nous ne sommes pas un intermédiaire : de la maquette à la mise en carton, tout se fait chez nous, avec une capacité de 3-4 millions de pièces par mois. Les commandes viennent de toute la Turquie et de l'étranger, de la petite station de lavage à la grande entreprise.",
+      photo: "Commandes prêtes à partir dans notre atelier, Zeytinburnu",
+    },
+    contact: {
+      title: "Contact",
+      text: "Le plus rapide, c'est WhatsApp.",
+      phone: "Téléphone",
+      mail: "E-mail",
+      address: "Adresse",
+      addressText: "Maltepe, Davutpaşa Cd. Güven İş Merkezi No:83 C Blok No:251, 34010 Zeytinburnu / Istanbul, Turquie",
+      shipping: "Expédition dans les 81 provinces de Turquie et à l'étranger.",
+      directions: "Itinéraire",
+      map: "Afficher la carte",
+      mapNote: "La carte est chargée depuis Google.",
+    },
+    footer: {
+      about: "Depuis 12 ans, nous fabriquons des désodorisants auto avec logo dans notre propre atelier, avec une capacité de 3-4 millions de pièces par mois.",
+      pages: "Pages",
+      products: "Produits",
+      contact: "Contact",
+      legal: "Mentions",
+      privacy: "Confidentialité",
+      cookies: "Préférences cookies",
+      rights: "Tous droits réservés.",
+    },
+  },
+  ar: {
+    h1: "معطرات سيارات مطبوعة بشعارك من المصنع مباشرة",
+    hero: ["علامتك", "حاضرة", "في كل رحلة."],
+    heroText: "أرسل لنا شعارك ونجهّز التصميم مجاناً. بعد 12 يوم عمل من موافقتك يكون طلبك في طريقه إليك.",
+    price: "تبدأ القطعة من 2.50 ليرة تركية",
+    priceNote: "من 1000 قطعة، دون الضريبة",
+    ctaWa: "اطلب السعر عبر واتساب",
+    ctaPrices: "احسب سعرك",
+    cta: "اطلب عرضاً",
+    tryLogo: "جرّب شعارك",
+    editLogo: "اختر الشكل واللون",
+    stats: [["12 سنة", "إنتاج في ورشتنا"], ["3-4 ملايين", "قطعة طاقة شهرية"], ["1000 قطعة", "أقل كمية للطلب"], ["12 يوم عمل", "من الموافقة إلى الشحن"], ["العالم", "شحن من إسطنبول"]],
+    band: ["مغاسل السيارات", "معارض السيارات", "تأجير السيارات", "ورش الصيانة", "فحص السيارات", "تلميع السيارات", "الإطارات", "الشركات", "الوكالات"],
+    bandLabel: "القطاعات التي ننتج لها",
+    nav: { home: "الرئيسية", products: "المنتجات", prices: "الأسعار", production: "الإنتاج", sectors: "القطاعات", blog: "المدونة", questions: "الأسئلة", contact: "التواصل", all: "عرض الكل", menu: "القائمة", close: "إغلاق", language: "اللغة", skip: "انتقل إلى المحتوى", top: "إلى الأعلى" },
+    show: {
+      title: "كل شكل. كل شعار.",
+      text: "مربع أو سداسي أو سيارة أو حدود شعارك نفسه. كل ما هو معلّق هنا طلبات حقيقية لعملائنا.",
+      hint: "المسها لتتأرجح",
+      names: { araba: "شكل سيارة", elmas: "معيّن", altigen: "شارة سداسية", tir: "شكل شاحنة", stefano: "مربع", teknik: "مربع" },
+      packTitle: "هكذا تصل إليك",
+      pack: [
+        ["مغلفة قطعة قطعة", "تصل كل قطعة مع خيطها في كيس مستقل وجاهزة للتوزيع."],
+        ["مع بطاقة تعليق", "تبيع باسم علامتك؟ نغلّف أيضاً ببطاقة تعليق مطبوعة."],
+        ["ورشة واحدة وأشكال كثيرة", "شارة وشاحنة وسيارة ومربع: كلها من إنتاجنا."],
+      ],
+    },
+    sectorsTitle: "ما هو نشاطك؟",
+    sectorsText: "كل قطاع يستخدم المعطرات بطريقته. اختر قطاعك لترى المنتج والكمية والتصميم المناسب.",
+    reel: {
+      title: "طلبك يخرج من هذه الورشة.",
+      text: "الطباعة والقص وتركيب الخيط والتعطير والتغليف، كلها في ورشتنا في زيتين بورنو بإسطنبول.",
+      steps: [["الطباعة", "يُطبع التصميم الذي وافقت عليه."], ["القص", "تُقص كل قطعة بالشكل الذي اخترته."], ["الخيط", "يُركّب خيط التعليق آلياً."], ["التعطير", "تُضاف الرائحة التي اخترتها."], ["التغليف", "تمر القطع على الحزام وتُغلف واحدة واحدة."], ["الشحن", "الكراتين جاهزة للشحن."]],
+      days: "12 يوم عمل",
+      daysText: "بعد اعتماد التصميم، أي حوالي أسبوعين.",
+      facts: [["3-4 ملايين شهرياً", "طاقة جاهزة للطلبات الكبيرة."], ["بلا وسيط", "تتحدث مع المصنع مباشرة."], ["التصميم مجاني", "أرسل شعارك ونجهّزه للطباعة."]],
+    },
+    world: {
+      title: "من إسطنبول إلى كل مكان في العالم.",
+      text: "نشحن إلى جميع أنحاء تركيا وإلى الخارج. يُنتج طلبك ويُعبأ في ورشتنا ثم يصل إلى بابك.",
+      stats: [["81", "ولاية في تركيا"], ["العالم", "شحن دولي"], ["12 يوم عمل", "مدة الإنتاج"]],
+      drag: "اسحب لتدوير الكرة الأرضية",
+    },
+    faq: {
+      title: "أسئلة شائعة",
+      text: "أكثر ما يُسأل عنه قبل الطلب.",
+      missing: "لم تجد سؤالك؟",
+      ask: "اسأل عبر واتساب",
+      items: [
+        ["ما هو الحد الأدنى للطلب؟", "1000 قطعة. لا ننتج كميات أقل، مثل 500 قطعة."],
+        ["على ماذا يعتمد السعر؟", "على المنتج (طبقة واحدة أو سليلوز) ومجموعة الرائحة والإضافات. تبدأ 1000 قطعة طبقة واحدة من 2500 ليرة والسليلوز من 3500 ليرة، دون الضريبة. يبقى سعر القطعة ثابتاً حتى 10000 قطعة، وما فوق ذلك نقدم عرضاً خاصاً."],
+        ["ما هو المقاس؟", "المقاس القياسي 50 سم²، مثل 7x7 أو 8x6 أو 10x5 سم. في القص الخاص نحدد المقاس معك."],
+        ["كم تستغرق مدة الإنتاج؟", "12 يوم عمل بعد موافقتك على التصميم، أي حوالي أسبوعين، ثم نشحن الطلب."],
+        ["كم تدوم الرائحة؟", "طبقة واحدة 3-4 أيام، والسليلوز حتى 7 أيام. لرائحة أقوى يمكنك إضافة خيار الرائحة المركزة / النقية."],
+        ["ما الفرق بين طبقة واحدة والسليلوز؟", "طبقة واحدة اقتصادي ومناسب للتوزيع الواسع. السليلوز أسمك ورائحته تدوم أكثر وملمسه أفخم."],
+        ["هل يجب أن أجهّز التصميم بنفسي؟", "لا. أرسل شعارك أو اسم شركتك فقط ونجهّز ملف الطباعة مجاناً. لا نطبع شيئاً قبل موافقتك."],
+        ["هل يمكن أن يختلف الوجهان؟", "نعم، يُصمم كل وجه على حدة. الوجه الخلفي مناسب لرقم الهاتف أو العنوان أو رمز QR."],
+        ["هل تقصون على شكل شعاري؟", "نعم: سيارة أو شاحنة أو شارة أو حدود شعارك. القص الخاص يضيف 200 ليرة لكل 1000 قطعة."],
+        ["كيف يتم الدفع؟", "بحوالة بنكية. لأن كل طلب يُنتج خصيصاً لشركة واحدة، لا يتوفر الدفع عند الاستلام."],
+        ["هل تصدرون فاتورة؟", "نعم. الأسعار في الموقع دون الضريبة، وفي تركيا تُضاف 20%. اسألنا عن التفاصيل للتوصيل إلى الخارج."],
+        ["هل تشحنون إلى الخارج؟", "نعم، إلى أوروبا وجميع أنحاء العالم. تكلفة الشحن على المشتري، أرسل عنوانك ونخبرك بالمبلغ الدقيق."],
+        ["هل يمكنني الحصول على عينات؟", "للطلبات من 10000 قطعة فأكثر نرسل طقم عينات من 40 رائحة."],
+      ],
+    },
+    chat: {
+      title: "أرسل شعارك واعرف السعر فوراً.",
+      text: "اسأل مساعدنا وستحصل على الإجابة فوراً. للعروض والتصميم راسلنا مباشرة عبر واتساب.",
+      write: "راسلنا عبر واتساب",
+      bubble: "يمكنك أن تسألنا أي شيء عبر واتساب.",
+      fab: "راسلنا عبر واتساب",
+    },
+    about: {
+      title: "ننتج في ورشتنا منذ 12 سنة.",
+      text: "تنتج Kutluk Promosyon معطرات السيارات المطبوعة بالشعار في زيتين بورنو بإسطنبول. لسنا وسيطاً: كل خطوة من التصميم إلى التعبئة تتم في إنتاجنا، بطاقة 3-4 ملايين قطعة شهرياً. تصلنا الطلبات من جميع أنحاء تركيا ومن الخارج، من مغسلة الحي إلى الشركات الكبيرة.",
+      photo: "طلبات جاهزة للشحن في ورشتنا، زيتين بورنو",
+    },
+    contact: {
+      title: "التواصل",
+      text: "أسرع طريقة للوصول إلينا هي واتساب.",
+      phone: "الهاتف",
+      mail: "البريد الإلكتروني",
+      address: "العنوان",
+      addressText: "Maltepe, Davutpaşa Cd. Güven İş Merkezi No:83 C Blok No:251, 34010 Zeytinburnu / İstanbul",
+      shipping: "نشحن إلى جميع ولايات تركيا الـ81 وإلى الخارج.",
+      directions: "الاتجاهات",
+      map: "عرض الخريطة",
+      mapNote: "تُحمّل الخريطة من Google.",
+    },
+    footer: {
+      about: "ننتج معطرات السيارات المطبوعة بالشعار منذ 12 سنة في ورشتنا، بطاقة 3-4 ملايين قطعة شهرياً.",
+      pages: "الصفحات",
+      products: "المنتجات",
+      contact: "التواصل",
+      legal: "قانوني",
+      privacy: "الخصوصية",
+      cookies: "إعدادات ملفات الارتباط",
+      rights: "جميع الحقوق محفوظة.",
+    },
+  },
+};

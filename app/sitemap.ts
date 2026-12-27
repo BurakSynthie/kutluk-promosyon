@@ -1,36 +1,31 @@
 import type { MetadataRoute } from "next";
-import { languageAlternates, locales, siteUrl } from "@/components/site/seo";
-import { allPages, pathsFor, type Resolved } from "@/components/content";
+import { everything, pathsFor, updatedOf } from "@/components/content";
+import { alternatesOf, homePaths, homeUpdated, locales, siteUrl } from "@/components/site/seo";
 
 export const dynamic = "force-static";
 
-// Every page in every language, each listing all its translations (hreflang) for search engines.
+const HOME_PICTURES = ["img/paket-960.webp", "img/kartli-960.webp", "img/masa-1280.webp", "img/seluloz-hero-640.webp", "img/tek-kat-hero-640.webp", "img/depo-1280.webp"].map((x) => `${siteUrl}/${x}`);
+
+/** Every page in every language it exists in, with its translations (hreflang), the day it last changed and its picture. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const home = Object.fromEntries(Object.entries(languageAlternates).map(([k, v]) => [k, `${siteUrl}${v}`]));
-  const entries: MetadataRoute.Sitemap = locales.map((lang) => ({
+  const out: MetadataRoute.Sitemap = locales.map((lang) => ({
     url: `${siteUrl}/${lang}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: lang === "tr" ? 1 : 0.9,
-    alternates: { languages: home },
+    lastModified: homeUpdated,
+    alternates: { languages: alternatesOf(homePaths, siteUrl) },
+    images: HOME_PICTURES,
   }));
-  const groups: Resolved[] = [
-    { type: "index", kind: "sector" },
-    { type: "index", kind: "guide" },
-    ...allPages.map((page) => ({ type: "page", page }) as Resolved),
-  ];
-  for (const r of groups) {
+  for (const r of everything()) {
     const paths = pathsFor(r);
-    const languages = { ...Object.fromEntries(locales.map((l) => [l, `${siteUrl}${paths[l]}`])), "x-default": `${siteUrl}${paths.tr}` };
-    for (const lang of locales)
-      entries.push({
-        url: `${siteUrl}${paths[lang]}`,
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: r.type === "index" ? 0.8 : 0.7,
-        alternates: { languages },
+    for (const lang of locales) {
+      const path = paths[lang];
+      if (!path) continue;
+      out.push({
+        url: siteUrl + path,
+        lastModified: updatedOf(r, lang),
+        alternates: { languages: alternatesOf(paths, siteUrl) },
+        ...(r.type === "page" ? { images: [`${siteUrl}/img/og-${r.page.img}.jpg`] } : {}),
       });
+    }
   }
-  return entries;
+  return out;
 }

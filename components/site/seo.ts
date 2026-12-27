@@ -3,45 +3,48 @@ import type { Lang } from "@/components/i18n";
 export const locales: Lang[] = ["tr", "en", "de", "fr", "ar"];
 export const defaultLocale: Lang = "tr";
 export const siteUrl = "https://kutlukpromosyon.com";
+export const brand = "Kutluk Promosyon";
 
 export const isLocale = (v: string): v is Lang => (locales as string[]).includes(v);
 
 export const ogLocale: Record<Lang, string> = { tr: "tr_TR", en: "en_US", de: "de_DE", fr: "fr_FR", ar: "ar_AR" };
 
-export const seo: Record<Lang, { title: string; description: string; keywords: string[] }> = {
+/** day of the last real change to the home page, for the sitemap */
+export const homeUpdated = "2026-12-28";
+
+/** Home page: what people type into Google first, then what sets us apart. */
+export const seo: Record<Lang, { title: string; description: string }> = {
   tr: {
-    title: "Logo Baskılı Araç Kokusu Üreticisi | Kutluk Promosyon",
-    description:
-      "12 yıllık üretici Kutluk Promosyon: logo baskılı araç kokusu, Tek Kat ve Selüloz seçenekleri, özel kesim ve 40 esans. Türkiye geneline ve dünyaya gönderim.",
-    keywords: ["logo baskılı araç kokusu", "araç kokusu üreticisi", "promosyon araç kokusu", "selüloz araç kokusu", "tek kat araç kokusu", "özel kesim araç kokusu", "Kutluk Promosyon"],
+    title: "Promosyon Oto Kokusu | Logolu Araç Kokusu Üreticisi",
+    description: "Logonuzla basılan oto kokusu, doğrudan üreticiden. 1.000 adet 2.500 TL + KDV'den, 12 iş gününde hazır. 40 koku, özel kesim, 81 ile kargo. Logonuzu yükleyin, kokunuzu görün.",
   },
   en: {
-    title: "Custom Logo Car Air Freshener Manufacturer | Kutluk Promosyon",
-    description:
-      "Kutluk Promosyon, manufacturer for 12 years: custom logo car air fresheners in Single Layer and Cellulose, custom cutting and 40 scents. Shipping across Turkey and worldwide.",
-    keywords: ["custom car air freshener", "logo car air freshener", "promotional air freshener", "car air freshener manufacturer", "custom shape air freshener", "Kutluk Promosyon"],
+    title: "Custom Car Air Fresheners with Your Logo | Kutluk Promosyon",
+    description: "Logo-printed car air fresheners straight from the manufacturer in Istanbul. From 1,000 pieces, ready in 12 business days, 40 scents, custom shapes, shipped worldwide.",
   },
   de: {
-    title: "Auto-Lufterfrischer mit Logo – Hersteller | Kutluk Promosyon",
-    description:
-      "Kutluk Promosyon, seit 12 Jahren Hersteller: Auto-Lufterfrischer mit Ihrem Logo, einlagig oder Zellulose, Sonderzuschnitt und 40 Düfte. Versand in die Türkei und weltweit.",
-    keywords: ["Auto Lufterfrischer mit Logo", "Duftbaum mit Logo", "Werbe-Lufterfrischer", "Lufterfrischer Hersteller", "Duftanhänger bedruckt", "Kutluk Promosyon"],
+    title: "Auto-Lufterfrischer mit Logo vom Hersteller | Kutluk Promosyon",
+    description: "Lufterfrischer fürs Auto mit Ihrem Logo, direkt vom Hersteller aus Istanbul. Ab 1.000 Stück, fertig in 12 Werktagen, 40 Düfte, Sonderformen, Versand weltweit.",
   },
   fr: {
-    title: "Fabricant de désodorisants auto personnalisés | Kutluk Promosyon",
-    description:
-      "Kutluk Promosyon, fabricant depuis 12 ans : désodorisants auto avec votre logo, simple couche ou cellulose, découpe sur mesure et 40 parfums. Livraison en Turquie et dans le monde.",
-    keywords: ["désodorisant voiture personnalisé", "désodorisant avec logo", "désodorisant publicitaire", "fabricant désodorisant auto", "Kutluk Promosyon"],
+    title: "Désodorisant voiture personnalisé avec logo | Fabricant",
+    description: "Désodorisants voiture imprimés avec votre logo, directement du fabricant à Istanbul. Dès 1 000 pièces, prêts en 12 jours ouvrés, 40 parfums, découpe sur mesure.",
   },
   ar: {
-    title: "مصنع معطرات سيارات مطبوعة بالشعار | Kutluk Promosyon",
-    description:
-      "Kutluk Promosyon، مصنع منذ 12 عاماً: معطرات سيارات مطبوعة بشعارك، طبقة واحدة أو سليلوز، قص خاص و40 رائحة. شحن إلى جميع أنحاء تركيا والعالم.",
-    keywords: ["معطر سيارة بالشعار", "معطرات سيارات دعائية", "مصنع معطرات سيارات", "Kutluk Promosyon"],
+    title: "معطرات سيارات مطبوعة بشعارك من المصنع | Kutluk Promosyon",
+    description: "معطرات سيارات مطبوعة بشعارك مباشرة من المصنع في إسطنبول. من 1000 قطعة، جاهزة خلال 12 يوم عمل، 40 رائحة، قص خاص وشحن إلى جميع أنحاء العالم.",
   },
 };
 
-export const languageAlternates = Object.fromEntries([
-  ...locales.map((l) => [l, `/${l}`]),
-  ["x-default", `/${defaultLocale}`],
-]) as Record<string, string>;
+/** hreflang list of a page: every language it exists in, Turkish (or else English) for everybody else */
+export function alternatesOf(paths: Partial<Record<Lang, string>>, abs = "") {
+  const out: Record<string, string> = {};
+  for (const l of locales) if (paths[l]) out[l] = abs + paths[l];
+  const rest = paths.tr ?? paths.en;
+  if (rest) out["x-default"] = abs + rest;
+  return out;
+}
+export const homePaths = Object.fromEntries(locales.map((l) => [l, `/${l}`])) as Record<Lang, string>;
+
+/** Google shows about 60 characters: the brand is only added where there is room for it */
+export const withBrand = (title: string) => (title.length + brand.length + 3 <= 60 && !title.includes(brand) ? `${title} | ${brand}` : title);

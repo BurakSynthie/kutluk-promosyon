@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import type { Lang } from "@/components/i18n";
-import { layersFor, prepareLogo, type StudioState, type TagLayers } from "./studio-render";
+import { drawSample, layersFor, prepareLogo, type StudioState, type TagLayers } from "./studio-render";
+import { idle } from "./ticker";
 
 /* One air freshener shared by the whole page: the hero, the preview studio and the price calculator
    all show the same tag, so a logo uploaded in one place appears everywhere. */
@@ -23,7 +24,7 @@ const initial: TagState = {
   file: null,
   removed: false,
   busy: false,
-  s: { shape: "rect", color: "#ffffff", scale: 0.9, ink: "original", caption: "", thick: false },
+  s: { shape: "rect", color: "#ffffff", scale: 1, ink: "original", caption: "", thick: false, art: null },
 };
 
 let state = initial;
@@ -49,16 +50,23 @@ export function useTag() {
   );
 }
 
-/** The printed card, made once per change and shared by everything that shows it. */
+/** phones never show the card larger than this fraction of its full size */
+export const fineness = () => (window.innerWidth < 768 ? 0.6 : 1);
+
+/** The printed card, made once per change and shared by everything that shows it. Null until there is something to print. */
 let layers: TagLayers | null = null;
 let key: { logo: HTMLCanvasElement | null; s: StudioState } | null = null;
-export function tagLayers() {
-  if (!layers || !key || key.logo !== state.logo || key.s !== state.s) {
-    key = { logo: state.logo, s: state.s };
-    layers = layersFor(state.logo, state.s);
+export function tagLayers(logo = state.logo) {
+  if (!logo && !state.s.art) return null;
+  if (!layers || !key || key.logo !== logo || key.s !== state.s) {
+    key = { logo, s: state.s };
+    layers = layersFor(logo, state.s, fineness());
   }
   return layers;
 }
+
+/** the card at full size, for pictures that are saved, sent or printed */
+export const fullLayers = () => (fineness() === 1 || (!state.logo && !state.s.art) ? tagLayers() : layersFor(state.logo, state.s));
 
 export const LOGO_TYPES = "image/png,image/jpeg,image/svg+xml,image/webp";
 
@@ -68,7 +76,7 @@ export async function loadLogo(f: File, bg: boolean | "auto" = "auto") {
   setTag({ busy: true });
   try {
     const r = await prepareLogo(f, bg);
-    setTag({ logo: r.canvas, file: f, own: true, removed: r.removed, busy: false, s: { ...state.s, ink: "original" } });
+    setTag({ logo: r.canvas, file: f, own: true, removed: r.removed, busy: false, s: { ...state.s, ink: "original", art: null } });
     return true;
   } catch {
     setTag({ busy: false });
@@ -77,18 +85,22 @@ export async function loadLogo(f: File, bg: boolean | "auto" = "auto") {
 }
 
 let sampleLang: Lang | null = null;
+/** The example print that hangs there until the visitor brings a logo or picks a design. */
 export function ensureSample(lang: Lang) {
   if (state.own || sampleLang === lang) return;
   sampleLang = lang;
-  const word = { tr: "LOGONUZ", en: "YOUR LOGO", de: "IHR LOGO", fr: "VOTRE LOGO", ar: "شعارك" }[lang];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
-<path d="M400 20 556 110v180L400 380 244 290V110Z" fill="none" stroke="#3c09ff" stroke-width="26" stroke-linejoin="round"/>
-<path d="M314 112h47v68l63-68h58l-74 78 78 97h-60l-52-67-13 14v53h-47Z" fill="#0028ed"/>
-<text x="400" y="515" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="92" letter-spacing="6" fill="#14112b">${word}</text>
-</svg>`;
-  prepareLogo(new Blob([svg], { type: "image/svg+xml" }), false)
-    .then((r) => {
-      if (!state.own) setTag({ logo: r.canvas });
+  fetch(`/img/ornek-${lang}.svg`)
+    .then((r) => r.blob())
+    .then(drawSample)
+    .then(async (logo) => {
+      // in small helpings, so the page answers to touches in between: print it, then show it
+      await idle(400);
+      if (state.own) return;
+      tagLayers(logo);
+      await idle(400);
+      if (!state.own) setTag({ logo });
     })
-    .catch(() => {});
+    .catch(() => {
+      sampleLang = null;
+    });
 }

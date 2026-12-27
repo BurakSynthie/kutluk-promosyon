@@ -43,7 +43,8 @@ export const sectors: ContentPage[] = [
   {
     id: "car-wash",
     kind: "sector",
-    img: "/img/ref-elmas.webp",
+    img: "ref-elmas",
+    updated: "2026-12-28",
     pick: "tek",
     t: {
       tr: {
@@ -82,8 +83,8 @@ export const sectors: ContentPage[] = [
           },
         ],
         faq: [
-          ["Yıkamaya gelen her müşteriye vermek pahalı olmaz mı?", "Hayır. Üreticiden 1.000 adet Tek Kat, Standart esansla 2.500 TL'dir; adet başı birkaç liraya denk gelir. Fiyatlar detaylara göre değişebilir."],
-          ["Hangi kokular yıkama müşterilerinde daha çok tercih edilir?", "Okyanus, Fresh, Vanilya ve Black Ice gibi temiz ve ferah kokular genelde en çok sevilenlerdir. 3 grupta toplam 40 esans arasından seçim yapabilirsiniz."],
+          ["Yıkamaya gelen her müşteriye vermek pahalı olmaz mı?", "Hayır. Üreticiden 1.000 adet Tek Kat, Standart esansla 2.500 TL'dir; yani araç başına 2,50 TL + KDV. Bir yıkama ücretinin yanında küçük bir tutar."],
+          ["Oto yıkama için hangi kokuyu önerirsiniz?", "Okyanus, Fresh ve Limon gibi ferah kokular temizlik hissiyle iyi örtüşür. 40 esansın tamamını ürün sayfalarımızda bulabilirsiniz."],
           ["Logomuzu araç şeklinde kestirebilir miyiz?", "Evet. Özel kesim ile araç, damla veya logonuzun kendi şekli gibi formlar üretilebilir; 1.000 adet için ek ücreti 200 TL'dir."],
         ],
       },
@@ -123,7 +124,7 @@ export const sectors: ContentPage[] = [
           },
         ],
         faq: [
-          ["Isn't it expensive to give one to every customer?", "No. 1,000 Single Layer pieces with Standard scent cost 2,500 TL direct from the manufacturer, only a few lira per piece. Prices may vary with details."],
+          ["Isn't it expensive to give one to every customer?", "No. 1,000 Single Layer pieces with Standard scent cost 2,500 TL direct from the manufacturer: 2.50 TL per car, VAT excluded."],
           ["Which scents do car wash customers like most?", "Clean, fresh scents such as Ocean, Fresh, Vanilla and Black Ice are usually the favourites. You can choose from 40 scents in 3 groups."],
           ["Can we have our air freshener cut in the shape of a car?", "Yes. Custom cutting can produce a car, a drop or the shape of your own logo; it adds 200 TL per 1,000 pieces."],
         ],
@@ -139,7 +140,7 @@ export const sectors: ContentPage[] = [
           {
             h: "Warum Waschanlagen Duftanhänger mit Logo nutzen",
             p: [
-              "Ein nach der Wäsche aufgehängter Duft lässt den Service vollständig wirken, und der Fahrer sieht Ihren Namen bei jeder Fahrt. Eine Visitenkarte landet in der Schublade – der Duftbaum bleibt im Blick.",
+              "Ein nach der Wäsche aufgehängter Duft lässt den Service vollständig wirken, und der Fahrer sieht Ihren Namen bei jeder Fahrt. Eine Visitenkarte landet in der Schublade, der Duftanhänger bleibt im Blick.",
               "Direkt vom Hersteller bleibt der Stückpreis niedrig. So lässt er sich jeder Wäsche beilegen oder in Waschpakete einrechnen.",
             ],
             list: [
@@ -164,7 +165,7 @@ export const sectors: ContentPage[] = [
           },
         ],
         faq: [
-          ["Ist es nicht teuer, jedem Kunden einen zu geben?", "Nein. 1.000 einlagige Duftanhänger mit Standardduft kosten direkt beim Hersteller 2.500 TL – wenige Lira pro Stück. Preise können je nach Details variieren."],
+          ["Ist es nicht teuer, jedem Kunden einen zu geben?", "Nein. 1.000 einlagige Duftanhänger mit Standardduft kosten direkt beim Hersteller 2.500 TL, also 2,50 TL pro Auto zzgl. MwSt."],
           ["Welche Düfte mögen Waschanlagen-Kunden am liebsten?", "Frische, saubere Düfte wie Ozean, Fresh, Vanille und Black Ice sind meist die Favoriten. Zur Wahl stehen 40 Düfte in 3 Gruppen."],
           ["Können wir den Duftbaum in Autoform schneiden lassen?", "Ja. Mit Sonderzuschnitt sind Auto, Tropfen oder die Form Ihres Logos möglich; Aufpreis 200 TL pro 1.000 Stück."],
         ],
@@ -205,7 +206,7 @@ export const sectors: ContentPage[] = [
           },
         ],
         faq: [
-          ["N'est-ce pas cher d'en offrir un à chaque client ?", "Non. 1 000 désodorisants simple couche en parfum Standard coûtent 2 500 TL chez le fabricant, quelques livres turques la pièce. Les prix peuvent varier selon les détails."],
+          ["N'est-ce pas cher d'en offrir un à chaque client ?", "Non. 1 000 désodorisants simple couche en parfum Standard coûtent 2 500 TL chez le fabricant, soit 2,50 TL par voiture hors TVA."],
           ["Quels parfums plaisent le plus aux clients ?", "Les parfums frais comme Océan, Fresh, Vanille et Black Ice sont généralement les favoris. Vous choisissez parmi 40 parfums en 3 groupes."],
           ["Peut-on découper le désodorisant en forme de voiture ?", "Oui. La découpe sur mesure permet une voiture, une goutte ou la forme de votre logo ; supplément de 200 TL pour 1 000 pièces."],
         ],
@@ -241,7 +242,7 @@ export const sectors: ContentPage[] = [
           },
         ],
         faq: [
-          ["أليس مكلفاً تقديم معطر لكل عميل؟", "لا. 1000 قطعة طبقة واحدة برائحة عادية تكلف 2500 ليرة من المصنع، أي بضع ليرات للقطعة. قد تختلف الأسعار حسب التفاصيل."],
+          ["أليس مكلفاً تقديم معطر لكل عميل؟", "لا. 1000 قطعة طبقة واحدة برائحة عادية تكلف 2500 ليرة من المصنع، أي 2.50 ليرة لكل سيارة بدون الضريبة."],
           ["ما الروائح الأكثر تفضيلاً لدى عملاء المغاسل؟", "الروائح المنعشة مثل المحيط وFresh والفانيليا وBlack Ice هي الأكثر طلباً عادة. يمكنك الاختيار من 40 رائحة في 3 مجموعات."],
           ["هل يمكن قص المعطر على شكل سيارة؟", "نعم. القص الخاص يتيح شكل سيارة أو قطرة أو شكل شعارك، بتكلفة إضافية 200 ليرة لكل 1000 قطعة."],
         ],
@@ -251,7 +252,8 @@ export const sectors: ContentPage[] = [
   {
     id: "dealership",
     kind: "sector",
-    img: "/img/ref-araba.webp",
+    img: "ref-araba",
+    updated: "2026-12-28",
     pick: "sel",
     t: {
       tr: {
@@ -260,7 +262,7 @@ export const sectors: ContentPage[] = [
         title: "Oto galeriler için logolu araç kokusu",
         metaTitle: "Oto Galeri İçin Logolu Araç Kokusu",
         metaDesc: "Satılan her araçta galerinizin logosu. Oto galeri ve bayiler için logo baskılı, premium Selüloz araç kokusu. Minimum 1.000 adet, tasarım desteği ücretsiz.",
-        lead: "Araç teslimi, müşteriyle ilişkinin en heyecanlı anıdır. Teslim edilen araçta asılı duran galeri logolu bir koku, yıllarca sürecek bir hatırlatıcıya ve tavsiyeye dönüşür.",
+        lead: "Araç teslimi, müşteriyle ilişkinin en heyecanlı anıdır. Teslim edilen araçta asılı duran galeri logolu bir koku, müşterinin sizi hatırlamasını ve tavsiye etmesini kolaylaştırır.",
         blocks: [
           {
             h: "Teslimatta bırakılan iz",
@@ -285,8 +287,8 @@ export const sectors: ContentPage[] = [
           },
         ],
         faq: [
-          ["Galeri için hangi esansları önerirsiniz?", "Teslimatta premium bir his için Parfüm grubundan Little Trees New Car veya Black Ice, VIP gruptan Sauvage ve Bleu de Chanel esintileri sık tercih edilir."],
-          ["Kaç adet sipariş vermeliyiz?", "Minimum 1.000 adettir. Aylık teslimat ve showroom kullanımınıza göre birkaç aylık ihtiyacı tek seferde üretmek birim maliyeti avantajlı tutar."],
+          ["Galeri için hangi esansları önerirsiniz?", "Teslimatta premium bir his için Parfüm grubundan Little Trees New Car veya Black Ice, VIP gruptan Sauvage ya da Bleu de Chanel benzeri kokuları öneririz."],
+          ["Kaç adet sipariş vermeliyiz?", "Minimum 1.000 adettir. Aylık teslimat ve showroom kullanımınıza göre birkaç aylık ihtiyacı tek seferde üretirseniz kargoyu bir kez ödersiniz ve ürün elinizde hazır olur."],
           ["Logomuz yoksa ya da dosyamız uygun değilse?", "Sorun değil. Tasarım desteği veriyoruz; logonuzu gönderin, baskıya uygun hale getirelim."],
         ],
       },
@@ -296,7 +298,7 @@ export const sectors: ContentPage[] = [
         title: "Custom logo air fresheners for car dealerships",
         metaTitle: "Custom Logo Air Fresheners for Car Dealerships",
         metaDesc: "Your dealership's logo in every car you sell. Premium cellulose logo car air fresheners for dealers and used car lots. From 1,000 pieces, free design help.",
-        lead: "Handing over the keys is the most exciting moment with a customer. An air freshener with your dealership's logo in that car becomes a reminder, and a recommendation, for years.",
+        lead: "Handing over the keys is the most exciting moment with a customer. An air freshener with your dealership's logo in that car keeps your name in front of them long after the drive home.",
         blocks: [
           {
             h: "The mark you leave at delivery",
@@ -322,7 +324,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["Which scents do you recommend for dealerships?", "For a premium feel at delivery, Little Trees New Car or Black Ice from the Perfume group and Sauvage or Bleu de Chanel-inspired scents from the VIP group are popular."],
-          ["How many should we order?", "The minimum is 1,000 pieces. Producing several months of deliveries and showroom use at once keeps the unit cost low."],
+          ["How many should we order?", "The minimum is 1,000 pieces. If you order several months of deliveries and showroom use at once, you pay for shipping once and always have stock."],
           ["What if we don't have a print-ready logo?", "No problem. We offer design help: send your logo and we prepare it for print."],
         ],
       },
@@ -332,7 +334,7 @@ export const sectors: ContentPage[] = [
         title: "Lufterfrischer mit Logo für Autohäuser",
         metaTitle: "Lufterfrischer mit Logo für Autohäuser",
         metaDesc: "Ihr Autohaus-Logo in jedem verkauften Fahrzeug. Hochwertige Zellulose-Duftanhänger mit Logo für Händler. Ab 1.000 Stück, kostenlose Designhilfe.",
-        lead: "Die Schlüsselübergabe ist der schönste Moment mit dem Kunden. Ein Duftanhänger mit Ihrem Logo wird dort zur Erinnerung – und zur Empfehlung – für Jahre.",
+        lead: "Die Schlüsselübergabe ist der schönste Moment mit dem Kunden. Ein Duftanhänger mit Ihrem Logo hält Ihren Namen auch nach der ersten Fahrt präsent.",
         blocks: [
           {
             h: "Der Eindruck bei der Übergabe",
@@ -358,7 +360,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["Welche Düfte empfehlen Sie für Autohäuser?", "Für ein hochwertiges Gefühl bei der Übergabe sind Little Trees New Car oder Black Ice aus der Parfüm-Gruppe sowie Sauvage- oder Bleu-de-Chanel-inspirierte VIP-Düfte beliebt."],
-          ["Wie viele sollten wir bestellen?", "Mindestens 1.000 Stück. Den Bedarf mehrerer Monate auf einmal zu produzieren, hält den Stückpreis niedrig."],
+          ["Wie viele sollten wir bestellen?", "Mindestens 1.000 Stück. Wer den Bedarf mehrerer Monate auf einmal bestellt, zahlt den Versand nur einmal und hat immer Vorrat."],
           ["Und wenn wir kein druckfertiges Logo haben?", "Kein Problem. Wir helfen beim Design: Senden Sie Ihr Logo, wir bereiten es für den Druck vor."],
         ],
       },
@@ -368,7 +370,7 @@ export const sectors: ContentPage[] = [
         title: "Désodorisants personnalisés pour concessions",
         metaTitle: "Désodorisant avec logo pour concession automobile",
         metaDesc: "Le logo de votre concession dans chaque voiture vendue. Désodorisants cellulose premium personnalisés pour concessionnaires. Dès 1 000 pièces, aide au design gratuite.",
-        lead: "La remise des clés est le plus beau moment avec un client. Un désodorisant à votre logo devient un rappel, et une recommandation, pour des années.",
+        lead: "La remise des clés est le plus beau moment avec un client. Un désodorisant à votre logo rappelle votre nom bien après le premier trajet.",
         blocks: [
           {
             h: "L'empreinte laissée à la livraison",
@@ -394,7 +396,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["Quels parfums recommandez-vous pour une concession ?", "Pour une livraison haut de gamme, Little Trees New Car ou Black Ice (groupe Parfum) et les parfums inspirés de Sauvage ou Bleu de Chanel (VIP) sont très demandés."],
-          ["Combien faut-il commander ?", "Minimum 1 000 pièces. Produire plusieurs mois de besoins en une fois garde un coût unitaire avantageux."],
+          ["Combien faut-il commander ?", "Minimum 1 000 pièces. En commandant plusieurs mois de besoins en une fois, vous payez la livraison une seule fois et gardez du stock."],
           ["Et si notre logo n'est pas prêt pour l'impression ?", "Aucun problème : nous vous aidons. Envoyez votre logo, nous le préparons pour l'impression."],
         ],
       },
@@ -404,7 +406,7 @@ export const sectors: ContentPage[] = [
         title: "معطرات سيارات بشعارك لمعارض السيارات",
         metaTitle: "معطرات سيارات بالشعار لمعارض السيارات",
         metaDesc: "شعار معرضك في كل سيارة تبيعها. معطرات سليلوز فاخرة مطبوعة بالشعار للمعارض والوكلاء. بحد أدنى 1000 قطعة، مع مساعدة مجانية في التصميم.",
-        lead: "تسليم المفاتيح أجمل لحظة مع العميل. معطر يحمل شعار معرضك في تلك السيارة يصبح تذكيراً وتوصية لسنوات.",
+        lead: "تسليم المفاتيح أجمل لحظة مع العميل. معطر يحمل شعار معرضك في تلك السيارة يبقي اسمك أمامه بعد رحلته الأولى إلى المنزل.",
         blocks: [
           {
             h: "الأثر الذي تتركه عند التسليم",
@@ -428,7 +430,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["ما الروائح التي تنصحون بها للمعارض؟", "للمسة فاخرة عند التسليم، تحظى Little Trees New Car وBlack Ice من مجموعة العطور والروائح المستوحاة من Sauvage وBleu de Chanel من مجموعة VIP بإقبال كبير."],
-          ["كم قطعة نطلب؟", "الحد الأدنى 1000 قطعة. إنتاج احتياج عدة أشهر دفعة واحدة يبقي تكلفة القطعة مناسبة."],
+          ["كم قطعة نطلب؟", "الحد الأدنى 1000 قطعة. إن طلبت احتياج عدة أشهر دفعة واحدة تدفع الشحن مرة واحدة ويبقى لديك مخزون جاهز."],
           ["ماذا لو لم يكن شعارنا جاهزاً للطباعة؟", "لا مشكلة. نقدم دعماً في التصميم: أرسل شعارك ونجهزه للطباعة."],
         ],
       },
@@ -437,7 +439,8 @@ export const sectors: ContentPage[] = [
   {
     id: "rental",
     kind: "sector",
-    img: "/img/poster-tag-fahrzeug.webp",
+    img: "ref-kare",
+    updated: "2026-12-28",
     pick: "tek",
     t: {
       tr: {
@@ -460,7 +463,7 @@ export const sectors: ContentPage[] = [
             h: "Hangi ürün ve kaç adet?",
             p: [
               "Her kiralamada değiştirilen bir ürün için Tek Kat, maliyet açısından en mantıklı seçenektir. Premium ya da uzun dönem kiralama araçlarında Selüloz tercih edilebilir.",
-              "Filonuzdaki araç sayısını ve aylık kiralama adedini hesaplayın. Minimum sipariş 1.000 adettir ve yüklü siparişlerde birim maliyet daha avantajlı olur.",
+              "Filonuzdaki araç sayısını ve aylık kiralama adedini hesaplayın. Minimum sipariş 1.000 adettir. 10.000 adede kadar birim fiyat aynıdır, üzerinde size özel teklif veriyoruz.",
             ],
           },
           {
@@ -473,7 +476,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Yurt dışındaki şubelerimize de gönderebilir misiniz?", "Evet. Türkiye'nin 81 iline ve yurt dışına gönderim yapıyoruz. Kargo ücreti alıcıya aittir."],
           ["Filo için kalıcılığı uzun olan hangisi?", "Selüloz, daha kalın yapısı ve iç koku kartıyla daha uzun kalıcılık sunar. Her kiralamada değişecekse Tek Kat yeterlidir."],
-          ["Fatura kesiyor musunuz?", "Evet, isteğe bağlı olarak fatura kesiyoruz; faturalı siparişlerde fiyatlara %20 KDV eklenir."],
+          ["Fatura kesiyor musunuz?", "Evet. Faturalı siparişlerde fiyata %20 KDV eklenir."],
         ],
       },
       en: {
@@ -496,7 +499,7 @@ export const sectors: ContentPage[] = [
             h: "Which product and how many?",
             p: [
               "For an item replaced with every rental, Single Layer is the most cost-effective option. For premium or long-term rentals, Cellulose is a good upgrade.",
-              "Count your fleet size and monthly rentals. The minimum order is 1,000 pieces, and larger orders bring a better unit cost.",
+              "Count your fleet size and monthly rentals. The minimum order is 1,000 pieces. The unit price stays the same up to 10,000; above that we quote individually.",
             ],
           },
           {
@@ -509,7 +512,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Can you deliver to our branches abroad?", "Yes. We ship across Turkey and worldwide. Shipping is paid by the recipient."],
           ["Which lasts longer for a fleet?", "Cellulose lasts longer thanks to its thicker body and inner scent card. If it is replaced at every rental, Single Layer is enough."],
-          ["Do you issue invoices?", "Yes, on request. Invoiced orders include 20% VAT on top of the prices."],
+          ["Do you issue invoices?", "Yes. Prices exclude VAT; in Turkey 20% is added."],
         ],
       },
       de: {
@@ -532,7 +535,7 @@ export const sectors: ContentPage[] = [
             h: "Welches Produkt und welche Menge?",
             p: [
               "Für einen Artikel, der bei jeder Miete gewechselt wird, ist das einlagige Modell am wirtschaftlichsten. Für Premium- oder Langzeitmieten lohnt sich Zellulose.",
-              "Rechnen Sie mit Flottengröße und monatlichen Mieten. Mindestmenge 1.000 Stück; größere Aufträge senken den Stückpreis.",
+              "Rechnen Sie mit Flottengröße und monatlichen Mieten. Mindestmenge 1.000 Stück. Bis 10.000 Stück bleibt der Stückpreis gleich, darüber erstellen wir ein eigenes Angebot.",
             ],
           },
           {
@@ -543,7 +546,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Liefern Sie auch an Filialen im Ausland?", "Ja. Wir liefern in die ganze Türkei und weltweit. Die Versandkosten trägt der Empfänger."],
           ["Was hält für eine Flotte länger?", "Zellulose hält dank dickerer Struktur und innerer Duftkarte länger. Wird bei jeder Miete gewechselt, reicht einlagig."],
-          ["Stellen Sie Rechnungen aus?", "Ja, auf Wunsch. Bei Rechnungsstellung kommen 20 % MwSt. auf die Preise hinzu."],
+          ["Stellen Sie Rechnungen aus?", "Ja. Die Preise verstehen sich ohne MwSt.; in der Türkei kommen 20 % hinzu."],
         ],
       },
       fr: {
@@ -566,7 +569,7 @@ export const sectors: ContentPage[] = [
             h: "Quel produit et quelle quantité ?",
             p: [
               "Pour un article remplacé à chaque location, la simple couche est la plus rentable. Pour les locations premium ou longue durée, la cellulose est un bon choix.",
-              "Calculez selon la taille de la flotte et le nombre de locations par mois. Minimum 1 000 pièces ; les grandes commandes améliorent le prix unitaire.",
+              "Calculez selon la taille de la flotte et le nombre de locations par mois. Minimum 1 000 pièces. Le prix unitaire reste le même jusqu'à 10 000 pièces ; au-delà, nous établissons un devis.",
             ],
           },
           {
@@ -577,7 +580,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Livrez-vous nos agences à l'étranger ?", "Oui. Nous livrons dans toute la Turquie et dans le monde. Les frais d'envoi sont à la charge du destinataire."],
           ["Lequel dure le plus longtemps pour une flotte ?", "La cellulose dure plus longtemps grâce à sa structure plus épaisse et sa carte parfumée intérieure. S'il est changé à chaque location, la simple couche suffit."],
-          ["Émettez-vous des factures ?", "Oui, sur demande. Les commandes facturées incluent 20 % de TVA en plus des prix."],
+          ["Émettez-vous des factures ?", "Oui. Les prix sont hors TVA ; en Turquie, 20 % s'ajoutent."],
         ],
       },
       ar: {
@@ -600,7 +603,7 @@ export const sectors: ContentPage[] = [
             h: "أي منتج وكم قطعة؟",
             p: [
               "لمنتج يُستبدل مع كل تأجير، الطبقة الواحدة هي الأوفر. وللتأجير الفاخر أو الطويل يمكن اختيار السليلوز.",
-              "احسب حسب حجم الأسطول وعدد التأجيرات الشهرية. الحد الأدنى 1000 قطعة، والطلبات الأكبر تخفض تكلفة القطعة.",
+              "احسب حسب حجم الأسطول وعدد التأجيرات الشهرية. الحد الأدنى 1000 قطعة. يبقى سعر القطعة ثابتاً حتى 10000 قطعة، وفوق ذلك نقدم عرضاً خاصاً.",
             ],
           },
           {
@@ -611,7 +614,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["هل تشحنون إلى فروعنا في الخارج؟", "نعم. نشحن إلى جميع أنحاء تركيا وإلى العالم، وتكلفة الشحن على المستلم."],
           ["أيهما يدوم أطول للأسطول؟", "السليلوز يدوم أطول بفضل سماكته وبطاقة العطر الداخلية. وإذا كان سيُستبدل مع كل تأجير فالطبقة الواحدة كافية."],
-          ["هل تصدرون فواتير؟", "نعم عند الطلب، وتضاف ضريبة القيمة المضافة 20% إلى الأسعار في الطلبات بفاتورة."],
+          ["هل تصدرون فواتير؟", "نعم. الأسعار بدون الضريبة، وتضاف في تركيا 20%."],
         ],
       },
     },
@@ -619,7 +622,8 @@ export const sectors: ContentPage[] = [
   {
     id: "service",
     kind: "sector",
-    img: "/img/ref-altigen.webp",
+    img: "ref-kfz",
+    updated: "2026-12-28",
     pick: "tek",
     t: {
       tr: {
@@ -696,7 +700,7 @@ export const sectors: ContentPage[] = [
         title: "Lufterfrischer mit Logo für Kfz-Werkstätten",
         metaTitle: "Lufterfrischer mit Logo für Kfz-Werkstätten",
         metaDesc: "Ihr Logo in jedem Auto, das Ihre Werkstatt verlässt. Duftanhänger mit Logo für Werkstätten, Prüfstellen, Reifen- und Autoelektrik-Betriebe. Ab 1.000 Stück.",
-        lead: "Ein kleiner Duftanhänger nach Inspektion oder Prüfung zeigt dem Kunden Wertschätzung – und legt ihm Ihre Nummer für den nächsten Termin direkt vor Augen.",
+        lead: "Ein kleiner Duftanhänger nach Inspektion oder Prüfung zeigt dem Kunden Wertschätzung und legt ihm Ihre Nummer für den nächsten Termin direkt vor Augen.",
         blocks: [
           {
             h: "Schon heute an den nächsten Service erinnern",
@@ -797,7 +801,8 @@ export const sectors: ContentPage[] = [
   {
     id: "corporate",
     kind: "sector",
-    img: "/img/ref-kutular.webp",
+    img: "ref-kutular",
+    updated: "2026-12-28",
     pick: "sel",
     t: {
       tr: {
@@ -806,13 +811,13 @@ export const sectors: ContentPage[] = [
         title: "Kurumsal promosyon araç kokusu",
         metaTitle: "Kurumsal Promosyon Araç Kokusu",
         metaDesc: "Fuar, bayi toplantısı, kampanya ve müşteri hediyeleri için logo baskılı promosyon araç kokusu. Tek tek poşetli, 40 esans, minimum 1.000 adet.",
-        lead: "Promosyon ürünlerinin çoğu bir kenara konur. Araç kokusu ise her gün kullanılır, gözün önünde durur ve markanızı haftalarca aynı yerde tutar.",
+        lead: "Promosyon ürünlerinin çoğu bir kenara konur. Araç kokusu ise her gün kullanılır, gözün önünde durur ve aynada kaldığı sürece markanızı gösterir.",
         blocks: [
           {
             h: "Neden promosyon olarak araç kokusu?",
             p: [
               "Düşük birim maliyetle çok sayıda kişiye ulaşırsınız ve ürün gerçekten kullanılır. Kalem ya da ajanda gibi ürünlerin aksine araç kokusu, sahibinin her araca binişinde markanızı tekrar gösterir.",
-              "Sigorta, akaryakıt, lojistik, otomotiv yan sanayi, bankalar ve perakende markaları bayi ağı ve müşterileri için sıklıkla tercih eder.",
+              "Bayisi, sahada ekibi ya da çok müşterisi olan her firmaya uyar: sigorta, akaryakıt, lojistik, otomotiv yan sanayi, perakende.",
             ],
             list: ["Fuar ve etkinliklerde stand hediyesi", "Bayi ve saha ekibine kurumsal ürün", "Kampanya ve sadakat programlarında hediye", "Filo araçlarında kurumsal görünüm"],
           },
@@ -830,7 +835,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["Numune gönderiyor musunuz?", "Yüklü siparişlerde (ör. 10.000 adet ve üzeri) 40 kokuluk numune seti gönderiyoruz. Daha küçük siparişlerde detay için WhatsApp'tan yazabilirsiniz."],
-          ["Fatura kesiyor musunuz?", "Evet, isteğe bağlı olarak fatura kesiyoruz; faturalı siparişlerde %20 KDV eklenir."],
+          ["Fatura kesiyor musunuz?", "Evet. Faturalı siparişlerde fiyata %20 KDV eklenir."],
           ["Kurumsal renklerimiz birebir tutar mı?", "Baskı öncesi tasarımı sizinle birlikte netleştiriyoruz. Kurumsal renk kodlarınızı (Pantone, CMYK) iletirseniz en yakın sonucu hedefliyoruz."],
         ],
       },
@@ -840,13 +845,13 @@ export const sectors: ContentPage[] = [
         title: "Corporate promotional car air fresheners",
         metaTitle: "Corporate Promotional Car Air Fresheners",
         metaDesc: "Logo car air fresheners for trade fairs, dealer meetings, campaigns and client gifts. Individually bagged, 40 scents, from 1,000 pieces.",
-        lead: "Most promotional items get put aside. A car air freshener is used every day, stays in sight and keeps your brand in the same place for weeks.",
+        lead: "Most promotional items get put aside. A car air freshener is used every day, stays in sight and shows your brand for as long as it hangs there.",
         blocks: [
           {
             h: "Why a car air freshener as a giveaway?",
             p: [
               "You reach many people at a low unit cost and the product actually gets used. Unlike pens or notebooks, an air freshener shows your brand again every time its owner gets into the car.",
-              "Insurance, fuel, logistics, automotive suppliers, banks and retail brands often choose them for their dealer networks and customers.",
+              "They suit any company with dealers, a field team or many customers: insurance, fuel, logistics, automotive suppliers, retail.",
             ],
             list: ["Stand gifts at fairs and events", "Branded items for dealers and field teams", "Rewards in campaigns and loyalty programmes", "A corporate look in fleet vehicles"],
           },
@@ -864,7 +869,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["Do you send samples?", "For large orders (e.g. 10,000 pieces and above) we send a 40-scent sample set. For smaller orders, message us on WhatsApp for details."],
-          ["Do you issue invoices?", "Yes, on request. Invoiced orders include 20% VAT."],
+          ["Do you issue invoices?", "Yes. Prices exclude VAT; in Turkey 20% is added."],
           ["Will our corporate colours match exactly?", "We finalise the artwork with you before printing. Share your colour codes (Pantone, CMYK) and we aim for the closest result."],
         ],
       },
@@ -874,13 +879,13 @@ export const sectors: ContentPage[] = [
         title: "Werbe-Lufterfrischer für Unternehmen",
         metaTitle: "Werbe-Lufterfrischer mit Logo für Unternehmen",
         metaDesc: "Duftanhänger mit Logo für Messen, Händlertreffen, Kampagnen und Kundengeschenke. Einzeln verpackt, 40 Düfte, ab 1.000 Stück.",
-        lead: "Die meisten Werbeartikel landen in der Ecke. Ein Auto-Lufterfrischer wird täglich genutzt, bleibt im Blick und hält Ihre Marke wochenlang am selben Platz.",
+        lead: "Die meisten Werbeartikel landen in der Ecke. Ein Auto-Lufterfrischer wird täglich genutzt, bleibt im Blick und zeigt Ihre Marke, solange er dort hängt.",
         blocks: [
           {
             h: "Warum ein Duftbaum als Werbeartikel?",
             p: [
               "Sie erreichen viele Menschen zu geringen Stückkosten, und das Produkt wird wirklich benutzt. Anders als Kugelschreiber oder Notizbücher zeigt der Duftanhänger Ihre Marke bei jeder Fahrt erneut.",
-              "Versicherungen, Tankstellen, Logistik, Autozulieferer, Banken und Handelsmarken setzen ihn oft für Händlernetz und Kunden ein.",
+              "Er passt zu jeder Firma mit Händlern, Außendienst oder vielen Kunden: Versicherung, Tankstelle, Logistik, Zulieferer, Handel.",
             ],
             list: ["Standgeschenk auf Messen und Events", "Markenartikel für Händler und Außendienst", "Prämie in Kampagnen und Treueprogrammen", "Einheitlicher Auftritt in Flottenfahrzeugen"],
           },
@@ -898,7 +903,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["Senden Sie Muster?", "Bei großen Aufträgen (z. B. ab 10.000 Stück) senden wir ein Musterset mit 40 Düften. Für kleinere Mengen schreiben Sie uns auf WhatsApp."],
-          ["Stellen Sie Rechnungen aus?", "Ja, auf Wunsch. Bei Rechnungsstellung kommen 20 % MwSt. hinzu."],
+          ["Stellen Sie Rechnungen aus?", "Ja. Die Preise verstehen sich ohne MwSt.; in der Türkei kommen 20 % hinzu."],
           ["Werden unsere Unternehmensfarben exakt getroffen?", "Wir stimmen das Design vor dem Druck mit Ihnen ab. Mit Ihren Farbcodes (Pantone, CMYK) zielen wir auf das bestmögliche Ergebnis."],
         ],
       },
@@ -908,13 +913,13 @@ export const sectors: ContentPage[] = [
         title: "Désodorisants publicitaires pour entreprises",
         metaTitle: "Désodorisant publicitaire personnalisé pour entreprises",
         metaDesc: "Désodorisants avec logo pour salons, réunions de distributeurs, campagnes et cadeaux clients. Emballés à l'unité, 40 parfums, dès 1 000 pièces.",
-        lead: "La plupart des objets publicitaires finissent dans un coin. Un désodorisant auto sert tous les jours, reste visible et garde votre marque au même endroit pendant des semaines.",
+        lead: "La plupart des objets publicitaires finissent dans un coin. Un désodorisant auto sert tous les jours, reste visible et montre votre marque tant qu'il est accroché.",
         blocks: [
           {
             h: "Pourquoi un désodorisant comme objet publicitaire ?",
             p: [
               "Vous touchez beaucoup de monde à faible coût unitaire, et le produit est vraiment utilisé. Contrairement à un stylo ou un carnet, il montre votre marque à chaque trajet.",
-              "Assurances, carburants, logistique, équipementiers, banques et enseignes l'utilisent souvent pour leurs réseaux et leurs clients.",
+              "Il convient à toute entreprise qui a des revendeurs, une équipe de terrain ou beaucoup de clients : assurance, carburant, logistique, équipement, distribution.",
             ],
             list: ["Cadeau de stand pour salons et événements", "Objet de marque pour distributeurs et équipes terrain", "Récompense dans les campagnes et programmes de fidélité", "Image cohérente dans les véhicules de flotte"],
           },
@@ -932,7 +937,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["Envoyez-vous des échantillons ?", "Pour les grosses commandes (par ex. 10 000 pièces et plus), nous envoyons un coffret de 40 parfums. Pour les plus petites, écrivez-nous sur WhatsApp."],
-          ["Émettez-vous des factures ?", "Oui, sur demande ; les commandes facturées incluent 20 % de TVA."],
+          ["Émettez-vous des factures ?", "Oui. Les prix sont hors TVA ; en Turquie, 20 % s'ajoutent."],
           ["Nos couleurs seront-elles exactement respectées ?", "Nous validons le visuel avec vous avant impression. Avec vos références (Pantone, CMYK), nous visons le résultat le plus proche."],
         ],
       },
@@ -942,13 +947,13 @@ export const sectors: ContentPage[] = [
         title: "معطرات سيارات دعائية للشركات",
         metaTitle: "معطرات سيارات دعائية بالشعار للشركات",
         metaDesc: "معطرات بالشعار للمعارض واجتماعات الوكلاء والحملات وهدايا العملاء. مغلفة كل قطعة على حدة، 40 رائحة، بحد أدنى 1000 قطعة.",
-        lead: "معظم الهدايا الدعائية تُركن جانباً. أما معطر السيارة فيُستخدم يومياً ويبقى أمام العين ويحفظ علامتك في المكان نفسه لأسابيع.",
+        lead: "معظم الهدايا الدعائية تُركن جانباً. أما معطر السيارة فيُستخدم يومياً ويبقى أمام العين ويعرض علامتك ما دام معلقاً.",
         blocks: [
           {
             h: "لماذا معطر السيارة كهدية دعائية؟",
             p: [
               "تصل إلى عدد كبير من الناس بتكلفة منخفضة للقطعة، والمنتج يُستخدم فعلاً. وعلى عكس القلم أو الدفتر، يعرض المعطر علامتك في كل مرة يركب فيها صاحبه السيارة.",
-              "تختاره شركات التأمين والوقود والخدمات اللوجستية وقطع غيار السيارات والبنوك والتجزئة لشبكات وكلائها وعملائها.",
+              "يناسب كل شركة لديها وكلاء أو فريق ميداني أو عملاء كثيرون: التأمين والوقود والنقل وقطع الغيار والتجزئة.",
             ],
             list: ["هدية جناح في المعارض والفعاليات", "منتج مؤسسي للوكلاء وفرق المبيعات", "مكافأة في الحملات وبرامج الولاء", "مظهر مؤسسي في سيارات الأسطول"],
           },
@@ -966,7 +971,7 @@ export const sectors: ContentPage[] = [
         ],
         faq: [
           ["هل ترسلون عينات؟", "في الطلبات الكبيرة (مثل 10000 قطعة فأكثر) نرسل طقم عينات من 40 رائحة. للطلبات الأصغر راسلنا عبر واتساب."],
-          ["هل تصدرون فواتير؟", "نعم عند الطلب، وتضاف ضريبة 20%."],
+          ["هل تصدرون فواتير؟", "نعم. الأسعار بدون الضريبة، وتضاف في تركيا 20%."],
           ["هل تتطابق ألواننا المؤسسية تماماً؟", "نعتمد التصميم معك قبل الطباعة، وبإرسال رموز الألوان (Pantone وCMYK) نسعى لأقرب نتيجة."],
         ],
       },
@@ -975,7 +980,8 @@ export const sectors: ContentPage[] = [
   {
     id: "agency",
     kind: "sector",
-    img: "/img/poster-paketler.webp",
+    img: "masa",
+    updated: "2026-12-28",
     pick: "tek",
     t: {
       tr: {
@@ -998,7 +1004,7 @@ export const sectors: ContentPage[] = [
             h: "Süreç nasıl işler?",
             p: [
               "Müşterinizin logosunu ve tercihlerini (ürün, esans, şekil) iletirsiniz; biz baskıya uygun tasarımı hazırlayıp onayınıza sunarız. Onaydan sonra 12 iş günü içinde üretip istediğiniz adrese gönderiyoruz.",
-              "Minimum sipariş her tasarım için 1.000 adettir. Kargo ücreti alıcıya aittir.",
+              "Minimum sipariş her tasarım için 1.000 adettir. Kargo ücreti alıcıya aittir. Ayrıntılı fiyatlar için [toptan oto kokusu](wholesale) sayfasına bakabilirsiniz.",
             ],
           },
           {
@@ -1009,7 +1015,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Ürünlerde sizin markanız görünür mü?", "Hayır. Ürünlerde yalnızca müşterinizin tasarımı yer alır."],
           ["Birden fazla tasarımı tek siparişte birleştirebilir miyiz?", "Minimum adet tasarım başınadır. Farklı tasarımlar için ayrı ayrı 1.000 adet gerekir; detay için WhatsApp'tan yazabilirsiniz."],
-          ["Ödeme ve fatura nasıl?", "Fatura isteğe bağlıdır; faturalı siparişlerde %20 KDV eklenir. Kapıda ödeme seçeneğimiz yoktur."],
+          ["Ödeme ve fatura nasıl?", "Ödeme havale ile yapılır, kapıda ödeme yoktur. Faturalı siparişlerde fiyata %20 KDV eklenir."],
         ],
       },
       en: {
@@ -1043,7 +1049,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Is your brand visible on the products?", "No. Only your client's design appears on the products."],
           ["Can we combine several designs in one order?", "The minimum applies per design, so each design needs 1,000 pieces. Message us on WhatsApp for details."],
-          ["How do payment and invoicing work?", "Invoices are optional; invoiced orders include 20% VAT. Cash on delivery is not available."],
+          ["How do payment and invoicing work?", "Payment is by bank transfer, not on delivery. Prices exclude VAT; in Turkey 20% is added."],
         ],
       },
       de: {
@@ -1077,7 +1083,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Ist Ihre Marke auf den Produkten sichtbar?", "Nein. Auf den Produkten steht nur das Design Ihres Kunden."],
           ["Können mehrere Designs in einer Bestellung kombiniert werden?", "Die Mindestmenge gilt pro Design, also je 1.000 Stück. Details per WhatsApp."],
-          ["Wie laufen Zahlung und Rechnung?", "Rechnung optional; bei Rechnungsstellung kommen 20 % MwSt. hinzu. Keine Nachnahme."],
+          ["Wie laufen Zahlung und Rechnung?", "Bezahlt wird per Banküberweisung, nicht per Nachnahme. Die Preise verstehen sich ohne MwSt.; in der Türkei kommen 20 % hinzu."],
         ],
       },
       fr: {
@@ -1111,7 +1117,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["Votre marque apparaît-elle sur les produits ?", "Non. Seul le design de votre client figure sur les produits."],
           ["Peut-on regrouper plusieurs designs dans une commande ?", "Le minimum s'applique par design, soit 1 000 pièces chacun. Détails sur WhatsApp."],
-          ["Paiement et facturation ?", "Facture facultative ; 20 % de TVA en plus pour les commandes facturées. Pas de paiement à la livraison."],
+          ["Paiement et facturation ?", "Paiement par virement bancaire, pas à la livraison. Les prix sont hors TVA ; en Turquie, 20 % s'ajoutent."],
         ],
       },
       ar: {
@@ -1145,7 +1151,7 @@ export const sectors: ContentPage[] = [
         faq: [
           ["هل تظهر علامتكم على المنتجات؟", "لا. يظهر تصميم عميلك فقط."],
           ["هل يمكن دمج عدة تصاميم في طلب واحد؟", "الحد الأدنى لكل تصميم 1000 قطعة. راسلنا عبر واتساب للتفاصيل."],
-          ["كيف يتم الدفع والفوترة؟", "الفاتورة اختيارية وتضاف ضريبة 20% للطلبات بفاتورة. لا يتوفر الدفع عند الاستلام."],
+          ["كيف يتم الدفع والفوترة؟", "الدفع بحوالة بنكية وليس عند الاستلام. الأسعار بدون الضريبة، وتضاف في تركيا 20%."],
         ],
       },
     },

@@ -1,3 +1,5 @@
+import Words from "./Words";
+
 type Props = {
   eyebrow?: string;
   title: string;
@@ -23,14 +25,17 @@ export default function Head({ eyebrow, title, text, dark, align = "center", sta
         {text}
       </p>
     );
+  const h2 = (size: string) => (
+    <h2 data-split aria-label={title} className={`display ${size}`}>
+      <Words text={title} />
+    </h2>
+  );
   if (align === "start")
     return (
       <div className={`${stack ? "" : "grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16"} ${className}`}>
         <div>
           {label}
-          <h2 data-split className={`display ${stack ? "text-[clamp(42px,4.6vw,72px)]" : "text-[clamp(44px,6.2vw,96px)]"}`}>
-            {title}
-          </h2>
+          {h2(stack ? "text-[clamp(42px,4.6vw,72px)]" : "text-[clamp(44px,6.2vw,96px)]")}
         </div>
         {para(stack ? "mt-6 max-w-[520px]" : "max-w-[460px] lg:pb-2")}
       </div>
@@ -38,9 +43,7 @@ export default function Head({ eyebrow, title, text, dark, align = "center", sta
   return (
     <div className={`mx-auto max-w-[960px] text-center ${className}`}>
       {label}
-      <h2 data-split className="display text-[clamp(44px,6.2vw,96px)]">
-        {title}
-      </h2>
+      {h2("text-[clamp(44px,6.2vw,96px)]")}
       {para("mx-auto mt-7 max-w-[560px]")}
     </div>
   );

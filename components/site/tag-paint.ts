@@ -18,8 +18,12 @@ export type Pose = {
   spin: number;
   /** length of cord to draw above the hole, fraction of w */
   reach: number;
-  /** false: no cast shadow (dark backgrounds) */
+  /** cast shadow 0..1, none on dark backgrounds */
   shadow?: number;
+  /** how far the two strands part on the way up: 1 = tied somewhere above, 0 = laid over a thin rail */
+  open?: number;
+  /** thickness of the cord; cards drawn larger than life keep it in proportion */
+  cord?: number;
 };
 
 type P = [number, number];
@@ -102,7 +106,7 @@ export function paintTag(x: CanvasRenderingContext2D, l: TagLayers, p: Pose) {
   const lip = l.lip / 1000;
   const turn = Math.cos(p.spin);
   const side = Math.sin(p.spin);
-  const width = CORD * w;
+  const width = CORD * w * (p.cord ?? 1);
 
   // card space -> canvas space (hole is the origin, the card hangs along +y)
   const ct = Math.cos(p.tilt);
@@ -119,7 +123,7 @@ export function paintTag(x: CanvasRenderingContext2D, l: TagLayers, p: Pose) {
     const L = p.reach * w;
     const sx = Math.sin(p.swing);
     const cx = Math.cos(p.swing);
-    const open = (0.052 * (0.35 + 0.65 * Math.abs(turn)) * p.reach) / 1.2;
+    const open = ((0.052 * (0.35 + 0.65 * Math.abs(turn)) * p.reach) / 1.2) * (p.open ?? 1);
     const end: P = [p.x - s * -open * w - -sx * L, p.y - cx * L];
     const c1 = at(s * 0.017, -lip - 0.022 - p.reach * 0.26);
     const mid = 0.66;

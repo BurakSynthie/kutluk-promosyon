@@ -43,7 +43,9 @@ export const guides: ContentPage[] = [
   {
     id: "production",
     kind: "guide",
-    img: "/img/poster-print.webp",
+    img: "poster-ip-makine",
+    published: "2026-12-21",
+    updated: "2026-12-28",
     read: 4,
     t: {
       tr: {
@@ -68,7 +70,7 @@ export const guides: ContentPage[] = [
           {
             h: "3. Kesim",
             p: [
-              "Basılan tabakalar kalıpla kesilir. Standart şekillerin yanında logonuzun silüetini izleyen özel kesim ya da 3D kesim yapılabilir. Kesim, ürünün rafta ve aynada nasıl görüneceğini belirleyen en önemli detaylardan biridir.",
+              "Basılan tabakalar kalıpla kesilir. Standart şekillerin yanında logonuzun silüetini izleyen [özel kesim](printed) ya da 3D kesim yapılabilir. Kesim, ürünün rafta ve aynada nasıl görüneceğini belirleyen en önemli detaylardan biridir.",
             ],
           },
           {
@@ -78,7 +80,7 @@ export const guides: ContentPage[] = [
           {
             h: "5. Esans uygulama",
             p: [
-              "Seçtiğiniz esans karton gövdeye uygulanır. Standart, Parfüm ve VIP olmak üzere 3 grupta 40 esans vardır. Daha güçlü ve uzun etki isteyenler için yoğun (SAF) koku seçeneği bulunur.",
+              "Seçtiğiniz esans karton gövdeye uygulanır. Standart, Parfüm ve VIP olmak üzere 3 grupta [40 esans](scents) vardır. Daha güçlü ve uzun etki isteyenler için yoğun (SAF) koku seçeneği bulunur.",
             ],
           },
           {
@@ -87,7 +89,7 @@ export const guides: ContentPage[] = [
           },
           {
             h: "Kısaca",
-            p: ["Minimum sipariş 1.000 adettir. Süreç tasarım onayından sonra 12 iş günü sürer ve tamamı kendi atölyemizde yapılır; aracı yoktur."],
+            p: ["Minimum sipariş 1.000 adettir. Süreç tasarım onayından sonra 12 iş günü sürer ve tamamı [kendi atölyemizde](manufacturer) yapılır; aracı yoktur."],
             list: ["Tasarım onayı → baskı → kesim → ip → esans → poşetleme", "Ön ve arka yüz farklı olabilir", "Özel kesim ve 3D kesim seçenekleri", "Her ürün tek tek poşetli"],
           },
         ],
@@ -127,10 +129,10 @@ export const guides: ContentPage[] = [
         metaDesc: "Von der Designfreigabe über Druck, Zuschnitt und Beduftung bis zur Verpackung: so entstehen Auto-Lufterfrischer mit Logo. Lieferzeit, Mindestmenge und Qualität.",
         lead: "Ein Duftanhänger mit Logo durchläuft zwischen Designfreigabe und Versand sechs Schritte. Hier erfahren Sie, was in jedem Schritt passiert, warum es 12 Werktage dauert und was die Qualität bestimmt.",
         blocks: [
-          { h: "1. Design und Freigabe", p: ["Alles beginnt mit Ihrem Logo. Wir bereiten es druckfertig auf: Farben, Schnittlinie, Loch für die Schnur und sicherer Druckbereich. Vorder- und Rückseite können verschieden sein. Sie erhalten einen Korrekturabzug; ohne Ihre Freigabe geht nichts in Produktion.", "Die 12 Werktage beginnen nach dieser Freigabe – wer Logo und Wünsche früh festlegt, bekommt früher geliefert."] },
+          { h: "1. Design und Freigabe", p: ["Alles beginnt mit Ihrem Logo. Wir bereiten es druckfertig auf: Farben, Schnittlinie, Loch für die Schnur und sicherer Druckbereich. Vorder- und Rückseite können verschieden sein. Sie erhalten einen Korrekturabzug; ohne Ihre Freigabe geht nichts in Produktion.", "Die 12 Werktage beginnen nach dieser Freigabe. Wer Logo und Wünsche früh festlegt, bekommt früher geliefert."] },
           { h: "2. Druck", p: ["Das freigegebene Design wird auf duftaufnehmenden Karton gedruckt. Guter Druck hält Ihr Logo scharf und die Farben lebendig; Vektor- oder hochaufgelöste Dateien liefern das beste Ergebnis."] },
           { h: "3. Zuschnitt", p: ["Die Bögen werden gestanzt. Neben Standardformen sind Sonderzuschnitte entlang Ihrer Logo-Silhouette oder 3D-Schnitte möglich. Der Zuschnitt prägt stark, wie das Produkt am Spiegel wirkt."] },
-          { h: "4. Schnur", p: ["Jedes Stück erhält maschinell eine Schnur zum Aufhängen – so sind tausende Stücke einheitlich verarbeitet."] },
+          { h: "4. Schnur", p: ["Jedes Stück erhält maschinell eine Schnur zum Aufhängen. So sind auch tausende Stücke einheitlich verarbeitet."] },
           { h: "5. Beduftung", p: ["Der gewählte Duft wird auf den Karton aufgebracht. Es gibt 40 Düfte in 3 Gruppen: Standard, Parfüm und VIP. Für stärkere, längere Wirkung gibt es die Option intensiver (purer) Duft."] },
           { h: "6. Verpackung und Versand", p: ["Zum Schutz des Duftes wird jedes Stück einzeln verpackt, in Kartons gepackt und versandt. Wir liefern in die Türkei und weltweit; Versandkosten trägt der Empfänger."] },
           { h: "Kurz gesagt", p: ["Mindestmenge 1.000 Stück. Die Produktion dauert 12 Werktage nach Freigabe und erfolgt komplett in unserer eigenen Werkstatt, ohne Zwischenhändler."], list: ["Freigabe → Druck → Zuschnitt → Schnur → Duft → Verpackung", "Vorder- und Rückseite unterschiedlich möglich", "Sonder- und 3D-Zuschnitt", "Jedes Stück einzeln verpackt"] },
@@ -190,7 +192,9 @@ export const guides: ContentPage[] = [
   {
     id: "compare",
     kind: "guide",
-    img: "/img/seluloz-hero.webp",
+    img: "seluloz-hero",
+    published: "2026-12-21",
+    updated: "2026-12-28",
     read: 3,
     t: {
       tr: {
@@ -203,12 +207,12 @@ export const guides: ContentPage[] = [
         blocks: [
           {
             h: "Tek Kat: geniş dağıtım için ekonomik seçim",
-            p: ["Tek kat kartondan üretilir ve 3-4 gün kalıcılık sunar. Birim maliyeti düşük olduğu için çok sayıda kişiye ulaşmanız gereken durumlarda idealdir: oto yıkamada her araca, fuarda her ziyaretçiye, kampanyada her müşteriye."],
+            p: ["Tek kat kartondan üretilir ve 3-4 gün kalıcılık sunar. Birim maliyeti düşük olduğu için çok sayıda kişiye ulaşmanız gereken durumlarda idealdir: oto yıkamada her araca, fuarda her ziyaretçiye, kampanyada her müşteriye.", "Bütün özellikleri ve fiyatları [karton oto kokusu](single) sayfasında."],
             list: ["1.000 adet: Standart 2.500 TL · Parfüm 2.700 TL · VIP 2.900 TL", "Geniş dağıtım ve kampanyalar için", "Her yıkama/kiralama sonrası değiştirilen kullanımlar için"],
           },
           {
             h: "Selüloz: premium marka algısı",
-            p: ["Daha kalın selüloz yapıdadır, içinde koku kartı bulunur ve 7 güne kadar kalıcılık sunar. Elde daha dolgun ve kaliteli hissettirir. Galeri teslimatları, kurumsal hediyeler, VIP müşteriler ve detailing gibi 'ilk izlenimin' önemli olduğu yerlerde öne çıkar."],
+            p: ["Daha kalın selüloz yapıdadır, içinde koku kartı bulunur ve 7 güne kadar kalıcılık sunar. Elde daha dolgun ve kaliteli hissettirir. Galeri teslimatları, kurumsal hediyeler, VIP müşteriler ve detailing gibi 'ilk izlenimin' önemli olduğu yerlerde öne çıkar.", "Ayrıntılar [selüloz oto kokusu](cellulose) sayfasında."],
             list: ["1.000 adet: Standart 3.500 TL · Parfüm 3.700 TL · VIP 3.800 TL", "Daha uzun kalıcılık", "Hediye ve premium hizmetler için"],
           },
           {
@@ -220,7 +224,7 @@ export const guides: ContentPage[] = [
           },
         ],
         faq: [
-          ["Fiyatlara KDV dahil mi?", "Sitedeki fiyatlar KDV hariçtir. Fatura isteyen müşterilerimize %20 KDV eklenir."],
+          ["Fiyatlara KDV dahil mi?", "Sitedeki fiyatlar KDV hariçtir. Faturalı siparişlerde %20 KDV eklenir."],
           ["İki ürünün esansları aynı mı?", "Evet. Her iki üründe de Standart, Parfüm ve VIP gruplarındaki 40 esanstan seçim yapabilirsiniz."],
           ["Aynı siparişte iki ürünü karıştırabilir miyim?", "Minimum adet ürün ve tasarım başınadır. Karma siparişler için WhatsApp'tan bilgi alabilirsiniz."],
         ],
@@ -238,7 +242,7 @@ export const guides: ContentPage[] = [
           { h: "Which should I choose?", p: ["Ask yourself: am I handing this out as a small treat, or giving it as a gift? For treats and volume, Single Layer; for gifts and brand perception, Cellulose.", "On a tight budget, combining Single Layer with a Perfume or VIP scent lifts the experience without much extra cost. Both products can have custom cutting (+200 TL), 3D cutting (+75 TL) and intense scent (+900 TL)."] },
         ],
         faq: [
-          ["Do prices include VAT?", "Prices on the site exclude VAT. Customers who want an invoice pay 20% VAT on top."],
+          ["Do prices include VAT?", "Prices on the site exclude VAT. In Turkey 20% VAT is added."],
           ["Are the scents the same for both?", "Yes. Both products can use any of the 40 scents in the Standard, Perfume and VIP groups."],
           ["Can I mix both products in one order?", "The minimum applies per product and design. Message us on WhatsApp about mixed orders."],
         ],
@@ -256,7 +260,7 @@ export const guides: ContentPage[] = [
           { h: "Was soll ich wählen?", p: ["Fragen Sie sich: Verteile ich eine kleine Aufmerksamkeit oder ein Geschenk? Für Aufmerksamkeit und Menge einlagig, für Geschenk und Markenwirkung Zellulose.", "Bei knappem Budget hebt die Kombination einlagig plus Parfüm- oder VIP-Duft das Erlebnis ohne große Mehrkosten. Beide Produkte gibt es mit Sonderzuschnitt (+200 TL), 3D-Schnitt (+75 TL) und intensivem Duft (+900 TL)."] },
         ],
         faq: [
-          ["Sind die Preise inklusive MwSt.?", "Die Preise auf der Website verstehen sich ohne MwSt. Bei Rechnungsstellung kommen 20 % hinzu."],
+          ["Sind die Preise inklusive MwSt.?", "Die Preise auf der Website verstehen sich ohne MwSt. In der Türkei kommen 20 % hinzu."],
           ["Sind die Düfte bei beiden gleich?", "Ja. Für beide Produkte stehen alle 40 Düfte der Gruppen Standard, Parfüm und VIP zur Wahl."],
           ["Kann ich beide Produkte in einer Bestellung mischen?", "Die Mindestmenge gilt pro Produkt und Design. Zu gemischten Bestellungen beraten wir per WhatsApp."],
         ],
@@ -274,7 +278,7 @@ export const guides: ContentPage[] = [
           { h: "Lequel choisir ?", p: ["Demandez-vous : est-ce une petite attention ou un cadeau ? Pour l'attention et le volume, la simple couche ; pour le cadeau et l'image de marque, la cellulose.", "Avec un budget serré, associer simple couche et parfum Parfum ou VIP améliore l'expérience sans grand surcoût. Les deux acceptent découpe sur mesure (+200 TL), découpe 3D (+75 TL) et parfum intense (+900 TL)."] },
         ],
         faq: [
-          ["Les prix incluent-ils la TVA ?", "Les prix du site sont hors TVA. Pour une facture, 20 % de TVA s'ajoutent."],
+          ["Les prix incluent-ils la TVA ?", "Les prix du site sont hors TVA. En Turquie, 20 % de TVA s'ajoutent."],
           ["Les parfums sont-ils les mêmes pour les deux ?", "Oui, les 40 parfums des groupes Standard, Parfum et VIP sont disponibles pour les deux produits."],
           ["Peut-on mélanger les deux produits dans une commande ?", "Le minimum s'applique par produit et par design. Contactez-nous sur WhatsApp pour une commande mixte."],
         ],
@@ -292,7 +296,7 @@ export const guides: ContentPage[] = [
           { h: "أيهما أختار؟", p: ["اسأل نفسك: هل أوزعه كضيافة صغيرة أم أقدمه كهدية؟ للضيافة والكميات الطبقة الواحدة، وللهدية وصورة العلامة السليلوز.", "مع ميزانية محدودة، يرفع الجمع بين الطبقة الواحدة ورائحة من مجموعة العطور أو VIP التجربة دون تكلفة كبيرة. ويمكن إضافة القص الخاص (+200) والقص ثلاثي الأبعاد (+75) والرائحة المركزة (+900) للمنتجين."] },
         ],
         faq: [
-          ["هل الأسعار شاملة الضريبة؟", "أسعار الموقع لا تشمل الضريبة، وتضاف 20% لمن يطلب فاتورة."],
+          ["هل الأسعار شاملة الضريبة؟", "أسعار الموقع لا تشمل الضريبة، وتضاف في تركيا 20%."],
           ["هل الروائح نفسها في المنتجين؟", "نعم، جميع الروائح الأربعين في مجموعات العادي والعطر وVIP متاحة للمنتجين."],
           ["هل يمكن خلط المنتجين في طلب واحد؟", "الحد الأدنى لكل منتج وتصميم. راسلنا عبر واتساب بشأن الطلبات المختلطة."],
         ],
@@ -302,7 +306,9 @@ export const guides: ContentPage[] = [
   {
     id: "artwork",
     kind: "guide",
-    img: "/img/poster-cut.webp",
+    img: "poster-cut",
+    published: "2026-12-21",
+    updated: "2026-12-28",
     read: 4,
     t: {
       tr: {
@@ -331,7 +337,7 @@ export const guides: ContentPage[] = [
           },
           {
             h: "Şekil ve özel kesim",
-            p: ["Etiket, elmas, altıgen, daire ve araba gibi şekillerin yanında logonuzun kendi silüetinde özel kesim yapılabilir. Özel kesimde çok ince uçlar ve dar boşluklar dayanıksız olabilir; bu nedenle kesim çizgisi logonun etrafında hafif bir pay bırakılarak çizilir."],
+            p: ["Etiket, elmas, altıgen, daire ve araba gibi şekillerin yanında logonuzun kendi silüetinde [özel kesim](printed) yapılabilir. Standart ölçü 50 cm²'dir, örneğin 7x7 ya da 8x6 cm. Özel kesimde çok ince uçlar ve dar boşluklar dayanıksız olabilir; bu nedenle kesim çizgisi logonun etrafında hafif bir pay bırakılarak çizilir."],
           },
           {
             h: "Kontrol listesi",
@@ -373,9 +379,9 @@ export const guides: ContentPage[] = [
         metaDesc: "Richtiges Dateiformat, Auflösung, Farben, Schriftgröße und Tipps zum Sonderzuschnitt für Duftbäume mit Logo. Checkliste für scharfe, lebendige Drucke.",
         lead: "Ein Duftanhänger ist eine kleine Fläche, die man aus einigen Schritten Entfernung am Spiegel sieht. Gutes Design ist einfach, lesbar und kontrastreich. Keine Sorge, wenn Ihre Datei nicht perfekt ist: Wir helfen beim Design.",
         blocks: [
-          { h: "Welche Datei soll ich senden?", p: ["Vektordateien liefern das beste Ergebnis: AI, EPS, PDF oder SVG. Ohne Vektordatei geht auch ein hochaufgelöstes PNG oder JPG, idealerweise über 2.000 Pixel an der langen Seite. Über Messenger gesendete Bilder werden oft komprimiert – senden Sie die Originaldatei als Dokument."], list: ["Ideal: AI, EPS, PDF, SVG (Vektor)", "Möglich: PNG/JPG über 2.000 px", "Transparentes PNG ideal für Sonderzuschnitt"] },
+          { h: "Welche Datei soll ich senden?", p: ["Vektordateien liefern das beste Ergebnis: AI, EPS, PDF oder SVG. Ohne Vektordatei geht auch ein hochaufgelöstes PNG oder JPG, idealerweise über 2.000 Pixel an der langen Seite. Über Messenger gesendete Bilder werden oft komprimiert, senden Sie die Originaldatei deshalb als Dokument."], list: ["Ideal: AI, EPS, PDF, SVG (Vektor)", "Möglich: PNG/JPG über 2.000 px", "Transparentes PNG ideal für Sonderzuschnitt"] },
           { h: "Regeln für Lesbarkeit", p: ["Am Spiegel wird das Produkt aus 1–2 Metern gelesen. Das Logo sollte den Großteil der Fläche füllen; reduzieren Sie dünne Schrift und kleine Details. Telefonnummer oder Website zweitrangig, aber gut lesbar.", "Kontrast ist entscheidend: helles Logo auf dunklem Grund oder dunkles Logo auf hellem Grund wirkt aus der Distanz immer besser."] },
-          { h: "Vorder- und Rückseite", p: ["Beide Seiten können unterschiedlich sein. Vorne die Marke klar, hinten Kontakt, Angebot, QR-Code oder ein Service-Feld – eine gute Balance."] },
+          { h: "Vorder- und Rückseite", p: ["Beide Seiten können unterschiedlich sein. Bewährt hat sich: vorne die Marke, hinten Kontakt, Angebot, QR-Code oder ein Service-Feld."] },
           { h: "Form und Sonderzuschnitt", p: ["Neben Anhänger, Raute, Sechseck, Kreis und Auto ist ein Zuschnitt entlang der Logo-Silhouette möglich. Sehr dünne Spitzen und enge Zwischenräume sind empfindlich, daher lässt die Schnittlinie etwas Abstand zum Logo."] },
           { h: "Checkliste", p: ["Klären Sie vor der Bestellung:"], list: ["Logodatei (am besten Vektor)", "Produkt: einlagig oder Zellulose", "Form oder Sonderzuschnitt", "Inhalt Vorder- und Rückseite", "Duft (aus 40)", "Menge (mindestens 1.000)"] },
         ],
@@ -430,7 +436,9 @@ export const guides: ContentPage[] = [
   {
     id: "promo",
     kind: "guide",
-    img: "/img/poster-kartli-paket.webp",
+    img: "paket",
+    published: "2026-12-21",
+    updated: "2026-12-28",
     read: 4,
     t: {
       tr: {
@@ -450,7 +458,7 @@ export const guides: ContentPage[] = [
           },
           {
             h: "Bütçe örneği",
-            p: ["1.000 adet Tek Kat, Standart esansla 2.500 TL; aynı adet Selüloz VIP esansla 3.800 TL'dir. Fatura isteyenler için fiyatlara %20 KDV eklenir; kargo ücreti alıcıya aittir ve Türkiye içinde genelde yaklaşık 250 TL tutar. Kendi seçiminizin fiyatını sitedeki hesaplayıcıdan anında görebilirsiniz."],
+            p: ["1.000 adet Tek Kat, Standart esansla 2.500 TL; aynı adet Selüloz VIP esansla 3.800 TL'dir. Faturalı siparişlerde %20 KDV eklenir; kargo ücreti alıcıya aittir ve Türkiye içinde genelde yaklaşık 250 TL tutar. Adede göre bütün tablolar [oto kokusu fiyatları](prices) sayfasında."],
           },
           {
             h: "Dağıtım fikirleri",
@@ -465,7 +473,7 @@ export const guides: ContentPage[] = [
           },
           {
             h: "Esans seçimi",
-            p: ["Geniş kitleler için herkesin sevebileceği temiz ve ferah kokular (Okyanus, Fresh, Vanilya) güvenli seçimdir. Premium bir hedef kitleniz varsa Parfüm veya VIP gruptaki esanslar ürünü daha değerli hissettirir. Yoğun (SAF) koku seçeneği etkiyi güçlendirir."],
+            p: ["Geniş kitleler için herkesin sevebileceği temiz ve ferah kokular (Okyanus, Fresh, Vanilya) güvenli seçimdir. Premium bir hedef kitleniz varsa Parfüm veya VIP gruptaki esanslar ürünü daha değerli hissettirir. Yoğun (SAF) koku seçeneği etkiyi güçlendirir. Tam liste [oto kokusu çeşitleri](scents) sayfasında."],
           },
           {
             h: "Etkiyi artıran tasarım",
@@ -487,7 +495,7 @@ export const guides: ContentPage[] = [
         lead: "A car air freshener is one of the few promotional items used every day and kept in sight. With the right quantity, scent and distribution plan, a small budget turns into long-lasting visibility.",
         blocks: [
           { h: "How do I plan the quantity?", p: ["The minimum order is 1,000 pieces. The easiest way to estimate is to think about who gets one and how often: daily customers × number of days, or the expected visitors at an event.", "Production takes 12 business days after design approval, so we recommend ordering at least 3 weeks before your campaign or fair."] },
-          { h: "Budget example", p: ["1,000 Single Layer pieces with Standard scent cost 2,500 TL; the same quantity in Cellulose with a VIP scent costs 3,800 TL. Invoiced orders add 20% VAT; shipping is paid by the recipient (usually about 250 TL within Turkey). The calculator on our site shows the price of your exact choice instantly."] },
+          { h: "Budget example", p: ["1,000 Single Layer pieces with Standard scent cost 2,500 TL; the same quantity in Cellulose with a VIP scent costs 3,800 TL. In Turkey 20% VAT is added; shipping is paid by the recipient (usually about 250 TL within Turkey). The calculator on our site shows the price of your exact choice instantly."] },
           { h: "Distribution ideas", p: ["Presenting it as a small gift rather than a flyer increases its impact."], list: ["Hang it in the car after a service (wash, repair, delivery)", "Hand it out at your fair stand instead of a business card", "Add it to order parcels", "Send it to dealers and field teams as campaign material", "Use it as a loyalty reward"] },
           { h: "Choosing the scent", p: ["For broad audiences, clean and fresh scents everyone likes (Ocean, Fresh, Vanilla) are a safe choice. For a premium audience, Perfume or VIP scents make the product feel more valuable. The intense (pure) scent option strengthens the effect."] },
           { h: "Design that works harder", p: ["Brand on the front, a clear call to action on the back (phone, QR code, campaign code). A custom cut in your logo's silhouette makes it obviously yours, even on a crowded mirror."] },
@@ -506,8 +514,8 @@ export const guides: ContentPage[] = [
         metaDesc: "So setzen Sie Duftbäume als Werbeartikel ein: Mengenplanung, Budget, Duftwahl, Verteilideen und Design-Tipps für mehr Wirkung.",
         lead: "Der Auto-Lufterfrischer ist einer der wenigen Werbeartikel, die täglich genutzt werden und im Blick bleiben. Mit passender Menge, Duftwahl und Verteilung wird aus kleinem Budget lange Sichtbarkeit.",
         blocks: [
-          { h: "Wie plane ich die Menge?", p: ["Mindestmenge 1.000 Stück. Am einfachsten überlegen Sie, wer wie oft einen bekommt: tägliche Kunden × Anzahl Tage oder erwartete Besucher eines Events.", "Die Produktion dauert 12 Werktage nach Designfreigabe – bestellen Sie mindestens 3 Wochen vor Kampagne oder Messe."] },
-          { h: "Budgetbeispiel", p: ["1.000 einlagige Stück mit Standardduft kosten 2.500 TL; dieselbe Menge Zellulose mit VIP-Duft 3.800 TL. Bei Rechnungsstellung kommen 20 % MwSt. hinzu; Versand trägt der Empfänger (in der Türkei meist etwa 250 TL). Der Rechner auf unserer Website zeigt den Preis Ihrer Auswahl sofort."] },
+          { h: "Wie plane ich die Menge?", p: ["Mindestmenge 1.000 Stück. Am einfachsten überlegen Sie, wer wie oft einen bekommt: tägliche Kunden × Anzahl Tage oder erwartete Besucher eines Events.", "Die Produktion dauert 12 Werktage nach Designfreigabe. Bestellen Sie mindestens 3 Wochen vor Kampagne oder Messe."] },
+          { h: "Budgetbeispiel", p: ["1.000 einlagige Stück mit Standardduft kosten 2.500 TL; dieselbe Menge Zellulose mit VIP-Duft 3.800 TL. In der Türkei kommen 20 % MwSt. hinzu; Versand trägt der Empfänger (in der Türkei meist etwa 250 TL). Der Rechner auf unserer Website zeigt den Preis Ihrer Auswahl sofort."] },
           { h: "Verteilideen", p: ["Als kleines Geschenk statt als Flyer überreicht, wirkt er stärker."], list: ["Nach einem Service ins Auto hängen (Wäsche, Werkstatt, Übergabe)", "Am Messestand statt Visitenkarte", "Bestellpaketen beilegen", "An Händler und Außendienst als Kampagnenmaterial", "Als Prämie im Treueprogramm"] },
           { h: "Duftwahl", p: ["Für breite Zielgruppen sind frische Düfte, die jeder mag (Ozean, Fresh, Vanille), sicher. Für ein Premium-Publikum wirken Parfüm- oder VIP-Düfte wertiger. Die Option intensiver (purer) Duft verstärkt die Wirkung."] },
           { h: "Design mit Wirkung", p: ["Vorne die Marke, hinten eine klare Handlungsaufforderung (Telefon, QR-Code, Aktionscode). Ein Sonderzuschnitt in Logoform macht Ihren Duftbaum selbst am vollen Spiegel unverwechselbar."] },
@@ -527,7 +535,7 @@ export const guides: ContentPage[] = [
         lead: "Le désodorisant auto est l'un des rares objets publicitaires utilisés chaque jour et toujours visibles. Avec la bonne quantité, le bon parfum et un plan de distribution, un petit budget devient une visibilité durable.",
         blocks: [
           { h: "Comment planifier la quantité ?", p: ["Minimum 1 000 pièces. Le plus simple : à qui et à quelle fréquence le donner ? Clients par jour × nombre de jours, ou visiteurs attendus d'un événement.", "La fabrication prend 12 jours ouvrés après validation : commandez au moins 3 semaines avant votre campagne ou salon."] },
-          { h: "Exemple de budget", p: ["1 000 pièces simple couche en parfum Standard coûtent 2 500 TL ; la même quantité en cellulose avec parfum VIP 3 800 TL. Les commandes facturées ajoutent 20 % de TVA ; l'envoi est à la charge du destinataire (environ 250 TL en Turquie en général). Le calculateur du site affiche le prix de votre choix instantanément."] },
+          { h: "Exemple de budget", p: ["1 000 pièces simple couche en parfum Standard coûtent 2 500 TL ; la même quantité en cellulose avec parfum VIP 3 800 TL. En Turquie, 20 % de TVA s'ajoutent ; l'envoi est à la charge du destinataire (environ 250 TL en Turquie en général). Le calculateur du site affiche le prix de votre choix instantanément."] },
           { h: "Idées de distribution", p: ["Offert comme un petit cadeau plutôt que comme un prospectus, il a plus d'impact."], list: ["L'accrocher dans la voiture après un service (lavage, garage, livraison)", "Le donner sur un salon à la place d'une carte de visite", "L'ajouter aux colis de commande", "L'envoyer aux distributeurs et équipes terrain", "L'utiliser comme récompense de fidélité"] },
           { h: "Choisir le parfum", p: ["Pour un large public, les parfums frais appréciés de tous (Océan, Fresh, Vanille) sont un choix sûr. Pour une cible premium, les parfums Parfum ou VIP valorisent le produit. L'option parfum intense (pur) renforce l'effet."] },
           { h: "Un design qui travaille pour vous", p: ["Marque au recto, appel à l'action clair au verso (téléphone, QR code, code promo). Une découpe à la silhouette de votre logo le rend reconnaissable, même sur un rétroviseur chargé."] },
@@ -547,7 +555,7 @@ export const guides: ContentPage[] = [
         lead: "معطر السيارة من الهدايا الدعائية القليلة التي تُستخدم يومياً وتبقى أمام العين. بالكمية والرائحة وخطة التوزيع المناسبة تتحول ميزانية صغيرة إلى ظهور طويل الأمد.",
         blocks: [
           { h: "كيف أخطط للكمية؟", p: ["الحد الأدنى 1000 قطعة. أسهل طريقة للتقدير: لمن ستعطيه وبأي معدل؟ عدد العملاء يومياً × عدد الأيام، أو عدد زوار الفعالية المتوقع.", "يستغرق الإنتاج 12 يوم عمل بعد اعتماد التصميم، لذا ننصح بالطلب قبل الحملة أو المعرض بثلاثة أسابيع على الأقل."] },
-          { h: "مثال على الميزانية", p: ["1000 قطعة طبقة واحدة برائحة عادية بـ2500 ليرة، والكمية نفسها سليلوز برائحة VIP بـ3800 ليرة. تضاف ضريبة 20% للطلبات بفاتورة، والشحن على المستلم (نحو 250 ليرة داخل تركيا عادة). تعرض حاسبة الموقع سعر اختيارك فوراً."] },
+          { h: "مثال على الميزانية", p: ["1000 قطعة طبقة واحدة برائحة عادية بـ2500 ليرة، والكمية نفسها سليلوز برائحة VIP بـ3800 ليرة. تضاف في تركيا ضريبة 20%، والشحن على المستلم (نحو 250 ليرة داخل تركيا عادة). تعرض حاسبة الموقع سعر اختيارك فوراً."] },
           { h: "أفكار للتوزيع", p: ["تقديمه كهدية صغيرة لا كمنشور يزيد تأثيره."], list: ["تعليقه في السيارة بعد الخدمة (غسيل، صيانة، تسليم)", "تقديمه في جناح المعرض بدل بطاقة العمل", "إضافته إلى طرود الطلبات", "إرساله للوكلاء وفرق المبيعات كمواد حملة", "استخدامه كمكافأة ولاء"] },
           { h: "اختيار الرائحة", p: ["للجمهور الواسع، الروائح المنعشة التي يحبها الجميع (المحيط، Fresh، الفانيليا) خيار آمن. ولجمهور فاخر تجعل روائح مجموعة العطور أو VIP المنتج أثمن. وخيار الرائحة المركزة يقوي التأثير."] },
           { h: "تصميم يعمل لصالحك", p: ["العلامة في الأمام ودعوة واضحة لاتخاذ إجراء في الخلف (هاتف، رمز QR، كود حملة). والقص على هيئة شعارك يجعله مميزاً حتى على مرآة مزدحمة."] },
