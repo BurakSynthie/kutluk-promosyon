@@ -45,7 +45,7 @@ export const guides: ContentPage[] = [
     kind: "guide",
     img: "poster-ip-makine",
     published: "2026-12-21",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     read: 4,
     t: {
       tr: {
@@ -147,7 +147,7 @@ export const guides: ContentPage[] = [
         slug: "fabrication-desodorisant-personnalise",
         kicker: "Fabrication",
         title: "Comment fabrique-t-on un désodorisant personnalisé ?",
-        metaTitle: "Fabrication d'un désodorisant auto personnalisé, étape par étape",
+        metaTitle: "Fabrication d'un désodorisant personnalisé, pas à pas",
         metaDesc: "De la validation du design à l'impression, la découpe, le parfum et l'emballage : la fabrication des désodorisants à logo. Délai, quantité minimum et qualité.",
         lead: "Un désodorisant à votre logo passe par six étapes entre la validation et l'expédition. Ce guide explique chacune, pourquoi il faut 12 jours ouvrés et ce qui fait la qualité.",
         blocks: [
@@ -194,7 +194,7 @@ export const guides: ContentPage[] = [
     kind: "guide",
     img: "seluloz-hero",
     published: "2026-12-21",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     read: 3,
     t: {
       tr: {
@@ -308,7 +308,7 @@ export const guides: ContentPage[] = [
     kind: "guide",
     img: "poster-cut",
     published: "2026-12-21",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     read: 4,
     t: {
       tr: {
@@ -438,7 +438,7 @@ export const guides: ContentPage[] = [
     kind: "guide",
     img: "paket",
     published: "2026-12-21",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     read: 4,
     t: {
       tr: {
@@ -490,7 +490,7 @@ export const guides: ContentPage[] = [
         slug: "promotional-air-freshener-guide",
         kicker: "Promotion",
         title: "Promotional car air freshener guide: how many, how to hand them out",
-        metaTitle: "Promotional Car Air Freshener Guide: Quantity, Budget, Distribution",
+        metaTitle: "Promotional Air Freshener Guide: Quantity and Budget",
         metaDesc: "How to use car air fresheners as promotional items: quantity planning, budget, scent choice, distribution ideas and design tips that increase impact.",
         lead: "A car air freshener is one of the few promotional items used every day and kept in sight. With the right quantity, scent and distribution plan, a small budget turns into long-lasting visibility.",
         blocks: [
@@ -530,7 +530,7 @@ export const guides: ContentPage[] = [
         slug: "guide-desodorisant-publicitaire",
         kicker: "Promotion",
         title: "Guide du désodorisant publicitaire : combien, comment distribuer ?",
-        metaTitle: "Guide du désodorisant publicitaire : quantité, budget, distribution",
+        metaTitle: "Guide du désodorisant publicitaire : quantité et budget",
         metaDesc: "Utiliser le désodorisant auto comme objet publicitaire : quantité, budget, choix du parfum, idées de distribution et conseils de design pour plus d'impact.",
         lead: "Le désodorisant auto est l'un des rares objets publicitaires utilisés chaque jour et toujours visibles. Avec la bonne quantité, le bon parfum et un plan de distribution, un petit budget devient une visibilité durable.",
         blocks: [

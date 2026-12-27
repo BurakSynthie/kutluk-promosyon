@@ -15,7 +15,9 @@ export default function Scents({ lang }: { lang: Lang }) {
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h3 className="display m-0 text-[34px]">{c.groups[g]}</h3>
             <p className="m-0 text-[15px] text-mute">
-              {pagesText[lang].per}: {c.tek} <strong className="font-semibold text-ink">{money(lang, base.tek[g])}</strong>, {c.sel} <strong className="font-semibold text-ink">{money(lang, base.sel[g])}</strong>
+              {pagesText[lang].per}: {c.tek} <strong className="font-semibold text-ink">{money(lang, base.tek[g])}</strong>
+              {lang === "ar" ? "، " : ", "}
+              {c.sel} <strong className="font-semibold text-ink">{money(lang, base.sel[g])}</strong>
             </p>
           </div>
           <p className="m-0 mt-2 text-[16px] text-ink/80">{c.groupSub[g]}</p>

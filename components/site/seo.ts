@@ -10,7 +10,7 @@ export const isLocale = (v: string): v is Lang => (locales as string[]).includes
 export const ogLocale: Record<Lang, string> = { tr: "tr_TR", en: "en_US", de: "de_DE", fr: "fr_FR", ar: "ar_AR" };
 
 /** day of the last real change to the home page, for the sitemap */
-export const homeUpdated = "2026-12-28";
+export const homeUpdated = "2026-12-27";
 
 /** Home page: what people type into Google first, then what sets us apart. */
 export const seo: Record<Lang, { title: string; description: string }> = {

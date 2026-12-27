@@ -44,7 +44,7 @@ export const sectors: ContentPage[] = [
     id: "car-wash",
     kind: "sector",
     img: "ref-elmas",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     pick: "tek",
     t: {
       tr: {
@@ -253,7 +253,7 @@ export const sectors: ContentPage[] = [
     id: "dealership",
     kind: "sector",
     img: "ref-araba",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     pick: "sel",
     t: {
       tr: {
@@ -440,7 +440,7 @@ export const sectors: ContentPage[] = [
     id: "rental",
     kind: "sector",
     img: "ref-kare",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     pick: "tek",
     t: {
       tr: {
@@ -623,7 +623,7 @@ export const sectors: ContentPage[] = [
     id: "service",
     kind: "sector",
     img: "ref-kfz",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     pick: "tek",
     t: {
       tr: {
@@ -802,7 +802,7 @@ export const sectors: ContentPage[] = [
     id: "corporate",
     kind: "sector",
     img: "ref-kutular",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     pick: "sel",
     t: {
       tr: {
@@ -981,7 +981,7 @@ export const sectors: ContentPage[] = [
     id: "agency",
     kind: "sector",
     img: "masa",
-    updated: "2026-12-28",
+    updated: "2026-12-27",
     pick: "tek",
     t: {
       tr: {

@@ -119,7 +119,7 @@ export function pageGraph(lang: Lang, r: Resolved): object[] {
         description: site[lang].reel.text,
         thumbnailUrl: [`${siteUrl}/img/poster-bant-1280.webp`],
         contentUrl: `${siteUrl}/videos/bant.mp4`,
-        uploadDate: "2026-12-28T09:00:00+03:00",
+        uploadDate: "2026-12-27T20:00:00+03:00",
         publisher: { "@id": ORG },
       });
     if (t.faq.length) out.push(faq(t.faq, url));

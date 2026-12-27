@@ -145,8 +145,19 @@ export class CarScene {
     x.fillStyle = band;
     x.fillRect(0, 0, w, h * 0.24);
 
-    // pillars, wheel and dashboard: close to the lens, so soft as well
-    x.filter = `blur(${Math.max(2, w * 0.006)}px)`;
+    x.imageSmoothingQuality = "high";
+    x.drawImage(this.near(w, h), 0, 0, w, h);
+  }
+
+  private sheet: HTMLCanvasElement | null = null;
+  /** pillars, wheel and dashboard: close to the lens, so soft as well. Drawn small and enlarged, which blurs them in every browser */
+  private near(w: number, h: number) {
+    const c = (this.sheet ??= document.createElement("canvas"));
+    const k = 0.42;
+    c.width = Math.ceil(w * k);
+    c.height = Math.ceil(h * k);
+    const x = c.getContext("2d")!;
+    x.scale(c.width / w, c.height / h);
     x.fillStyle = "#040209";
     x.beginPath();
     x.moveTo(-20, -20);
@@ -194,7 +205,7 @@ export class CarScene {
     x.bezierCurveTo(w * 0.22, h * 0.802, w * 0.46, h * 0.847, w * 0.62, h * 0.852);
     x.bezierCurveTo(w * 0.8, h * 0.857, w * 0.92, h * 0.852, w + 20, h * 0.872);
     x.stroke();
-    x.filter = "none";
+    return c;
   }
 
   /** the view through the windscreen; drawn at half size and enlarged, it is out of focus anyway */

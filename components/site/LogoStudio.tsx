@@ -171,7 +171,7 @@ export default function LogoStudio({ lang, t, prices = "#fiyatlar" }: { lang: La
   return (
     <>
       {/* phones: the tag stays on top while the options scroll beneath it. wide screens: it hangs on the right */}
-      <div className="sticky top-[var(--bar)] z-20 -mx-5 bg-mist transition-[top] duration-300 ease-out-expo px-5 pb-3 pt-3 md:-mx-8 md:px-8 lg:relative lg:z-auto lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:p-0">
+      <div data-under-bar className="sticky top-[var(--bar,0px)] z-20 -mx-5 bg-mist transition-[top] duration-300 ease-out-expo px-5 pb-3 pt-3 md:-mx-8 md:px-8 lg:relative lg:z-auto lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:p-0">
         <div
           id="studio-stage"
           className={`relative flex h-[40svh] min-h-[280px] justify-center overflow-hidden rounded-[24px] border shadow-[0_40px_80px_-40px_rgba(30,10,120,.35)] transition-colors lg:sticky lg:top-[104px] lg:h-[min(76vh,680px)] lg:rounded-[32px] ${

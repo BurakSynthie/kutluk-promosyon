@@ -44,8 +44,6 @@
 }
 
 html {
-  /* height of the header while it is showing, see HeaderLogic */
-  --bar: 0px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;

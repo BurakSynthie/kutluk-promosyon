@@ -27,6 +27,10 @@ export default function HeaderLogic() {
       langBtn.setAttribute("aria-expanded", String(open));
     };
 
+    // what sticks to the top of the screen makes room for the bar (set on that element alone: a change on the
+    // root would make the browser restyle the whole page)
+    const room = (shown: boolean) => document.querySelector<HTMLElement>("[data-under-bar]")?.style.setProperty("--bar", shown ? "84px" : "0px");
+
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
@@ -34,12 +38,11 @@ export default function HeaderLogic() {
       if (Math.abs(y - last) < 6) return;
       const away = y > last && y > 400;
       bar.toggleAttribute("data-away", away);
-      // what sticks to the top of the screen makes room for the bar
-      root.style.setProperty("--bar", away ? "0px" : "84px");
+      room(!away);
       last = y;
       if (lang.hasAttribute("data-open")) setLang(false);
     };
-    root.style.setProperty("--bar", "84px");
+    room(true);
     onScroll();
 
     const onBurger = () => setMenu(root.dataset.menu !== "open");

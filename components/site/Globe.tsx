@@ -259,7 +259,11 @@ export default function Globe() {
       c.addEventListener("pointerdown", down);
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", up);
-      const ro = new ResizeObserver(resize);
+      // a new size empties the canvas: draw at once instead of flashing blank
+      const ro = new ResizeObserver(() => {
+        resize();
+        draw(performance.now());
+      });
       ro.observe(c);
       const io = new IntersectionObserver(
         ([e]) => {

@@ -107,6 +107,18 @@ export async function prepareLogo(file: Blob, removeWhite: boolean | "auto") {
   }
 }
 
+/** Draws the outline of `img` in one colour with soft edges. Safari's canvas has no filters, so the shadow of a
+    picture drawn outside the canvas does the work, in every browser alike. `r`: radius in pixels. */
+function blurred(x: CanvasRenderingContext2D, img: CanvasImageSource, w: number, h: number, r: number, color: string) {
+  const away = x.canvas.width * 2;
+  x.save();
+  x.shadowColor = color;
+  x.shadowBlur = r * 2;
+  x.shadowOffsetX = away;
+  x.drawImage(img, -away / x.getTransform().a, 0, w, h);
+  x.restore();
+}
+
 function tinted(src: HTMLCanvasElement, ink: Ink) {
   if (ink === "original") return src;
   const c = canvas(src.width, src.height);
@@ -199,9 +211,7 @@ function buildMask(logo: HTMLCanvasElement | null, s: StudioState) {
   }
   dx.drawImage(c, 0, 0, W, H);
   // smooth the outline
-  x.filter = `blur(${6 * res}px)`;
-  x.drawImage(d, 0, 0, W, H);
-  x.filter = "none";
+  blurred(x, d, W, H, 6 * res, "#fff");
   const { width: pw, height: ph } = m;
   const img = x.getImageData(0, 0, pw, ph);
   let top = ph, left = pw, right = 0, bottom = 0;
@@ -297,9 +307,7 @@ function half(c: HTMLCanvasElement) {
 /** shadow: blurred at quarter size, it is soft anyway */
 function shadowOf(mask: CanvasImageSource) {
   const shadow = canvas(W / 4, H / 4);
-  const x = shadow.getContext("2d")!;
-  x.filter = "blur(7px)";
-  x.drawImage(filled(mask, "rgb(14,6,52)"), 0, 0, W / 4, H / 4);
+  blurred(shadow.getContext("2d")!, mask, W / 4, H / 4, 7, "rgb(14,6,52)");
   return shadow;
 }
 

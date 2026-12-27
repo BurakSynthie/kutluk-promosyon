@@ -6,7 +6,7 @@ import type { Block, ContentPage } from "./types";
 /* Product pages, one per thing people search for. Prices come from the calculator's own list, so they never disagree.
    In a text, `[words](page-id)` links to another page and `[words](#section)` to a part of the home page. */
 
-const UPDATED = "2026-12-28";
+const UPDATED = "2026-12-27";
 
 /** price of 1,000 pieces: products down, scent groups across */
 const priceTable = (l: Lang, head: string[], tek: string, sel: string): Block["table"] => ({

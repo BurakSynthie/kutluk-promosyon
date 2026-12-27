@@ -56,7 +56,7 @@ export default function ReviewStage({ list, prev, next }: { list: Item[]; prev: 
       <figure className="relative m-0 flex min-h-[400px] min-w-0 flex-col justify-between overflow-hidden rounded-[24px] bg-ink p-7 text-white md:rounded-[32px] md:p-12">
         <div ref={body}>
           <Stars n={r.stars} size={20} />
-          <blockquote lang={r.lang} className="m-0 mt-7 max-w-[660px] text-[clamp(20px,2.2vw,28px)] font-medium leading-snug text-pretty">
+          <blockquote lang={r.lang} dir="auto" className="m-0 mt-7 max-w-[660px] text-[clamp(20px,2.2vw,28px)] font-medium leading-snug text-pretty">
             {r.text}
           </blockquote>
         </div>
@@ -94,7 +94,7 @@ export default function ReviewStage({ list, prev, next }: { list: Item[]; prev: 
                   <span className="truncate font-semibold">{x.name}</span>
                   <Stars n={x.stars} size={13} />
                 </span>
-                <span lang={x.lang} className="mt-0.5 block truncate text-[15px] text-mute">
+                <span lang={x.lang} dir="auto" className="mt-0.5 block truncate text-[15px] text-mute">
                   {x.text}
                 </span>
               </span>

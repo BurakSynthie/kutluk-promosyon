@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Lang } from "@/components/i18n";
 import { guidesIndex, indexPath, pageById, pagePath, pagesOf, sectorsIndex, textOf, type ContentPage, type Kind } from "@/components/content";
 import { legal } from "@/components/content/legal";
@@ -102,11 +102,11 @@ function Text({ b, i, lang }: { b: Block; i: number; lang: Lang }) {
       )}
       {b.table && (
         <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full border-collapse text-[16px]">
+          <table className="w-full border-collapse text-[15px] sm:text-[16px]">
             <thead>
               <tr className="bg-mist">
                 {b.table.head.map((h) => (
-                  <th key={h} scope="col" className="px-4 py-3.5 text-start text-[14px] font-semibold first:ps-5 last:pe-5">
+                  <th key={h} scope="col" className="px-2 py-3 text-start text-[14px] font-semibold first:ps-3.5 last:pe-3 sm:px-4 sm:py-3.5 sm:first:ps-5 sm:last:pe-5">
                     {h}
                   </th>
                 ))}
@@ -117,11 +117,11 @@ function Text({ b, i, lang }: { b: Block; i: number; lang: Lang }) {
                 <tr key={r[0]} className="border-t border-line">
                   {r.map((c, k) =>
                     k ? (
-                      <td key={k} className="px-4 py-3.5 tabular-nums text-ink/85 last:pe-5">
+                      <td key={k} className="px-2 py-3 tabular-nums text-ink/85 last:pe-3 sm:px-4 sm:py-3.5 sm:last:pe-5">
                         {c}
                       </td>
                     ) : (
-                      <th key={k} scope="row" className="py-3.5 pe-4 ps-5 text-start font-medium">
+                      <th key={k} scope="row" className="py-3 pe-2 ps-3.5 text-start font-medium sm:py-3.5 sm:pe-4 sm:ps-5">
                         {c}
                       </th>
                     )
@@ -185,9 +185,11 @@ function More({ lang, title, href, all, pages }: { lang: Lang; title: string; hr
           </a>
         )}
       </div>
-      <div data-stagger className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div data-stagger className="-mx-5 mt-8 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:overflow-visible sm:px-0 lg:grid-cols-3">
         {pages.map((p) => (
-          <Card key={p.id} lang={lang} p={p} />
+          <div key={p.id} className="w-[76vw] shrink-0 snap-start sm:w-auto">
+            <Card lang={lang} p={p} />
+          </div>
         ))}
       </div>
     </div>
@@ -231,12 +233,12 @@ export function ArticleView({ lang, page }: { lang: Lang; page: ContentPage }) {
         lead={x.lead}
         note={kind === "guide" && page.read ? fill(u.read, { n: String(page.read) }) : undefined}
         picture={
-          <div data-now className="relative hidden overflow-hidden rounded-[28px] lg:block">
-            <Pic name={page.img} alt={x.title} eager sizes="(min-width: 1024px) 460px, 1px" className={`aspect-[4/5] w-full ${free(page.img) ? "bg-white/[0.06] object-contain p-8" : "object-cover"}`} />
+          <div data-now className="relative overflow-hidden rounded-[20px] lg:rounded-[28px]">
+            <Pic name={page.img} alt={x.title} eager="auto" sizes="(min-width: 1024px) 460px, 92vw" className={`aspect-[5/4] w-full lg:aspect-[4/5] ${free(page.img) ? "bg-white/[0.06] object-contain p-8" : "object-cover"}`} />
           </div>
         }
       >
-        <div data-now className="mt-9 flex flex-wrap gap-3">
+        <div data-now className="mt-8 flex flex-col gap-3 sm:flex-row lg:mt-9">
           <a href={ask} data-ev={`whatsapp:${page.id}`} className="btn btn-white !min-h-[56px]">
             <WhatsApp />
             {u.askBtn}
@@ -304,9 +306,7 @@ export function ArticleView({ lang, page }: { lang: Lang; page: ContentPage }) {
         <section id="onizleme" data-own-buttons className="sheet bg-mist">
           <div className="wrap py-20 md:py-28 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14">
             <Head align="start" stack title={studioText[lang].title} text={studioText[lang].text} className="mb-6 lg:mb-9" />
-            <Suspense>
-              <LogoStudio lang={lang} t={studioText[lang]} prices={calcHref} />
-            </Suspense>
+            <LogoStudio lang={lang} t={studioText[lang]} prices={calcHref} />
           </div>
         </section>
       )}

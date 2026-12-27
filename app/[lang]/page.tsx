@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { pageById, pagePath } from "@/components/content";
 import About from "@/components/site/About";
@@ -35,32 +34,23 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <section id="onizleme" data-own-buttons className="sheet bg-mist">
         <div className="wrap py-20 md:py-28 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14">
           <Head align="start" stack title={st.title} text={st.text} className="mb-6 lg:mb-9" />
-          {/* each big part in a boundary of its own: the browser wakes them up one by one instead of all at once */}
-          <Suspense>
-            <LogoStudio lang={lang} t={st} />
-          </Suspense>
+          <LogoStudio lang={lang} t={st} />
         </div>
       </section>
       <section id="fiyatlar" data-own-buttons className="sheet bg-ink text-white">
         <span id="urunler" className="absolute top-0" aria-hidden="true" />
         <div className="wrap py-20 md:py-32">
           <Head align="start" dark title={c.title} text={c.text} className="mb-10 md:mb-16" />
-          <Suspense>
-            <Configurator lang={lang} t={c} workshop={lang === "tr" ? undefined : workshopScents} scentsHref={scents?.t[lang] && pagePath(lang, scents)} />
-          </Suspense>
+          <Configurator lang={lang} t={c} workshop={lang === "tr" ? undefined : workshopScents} scentsHref={scents?.t[lang] && pagePath(lang, scents)} />
         </div>
       </section>
-      <Suspense>
-        <Showcase lang={lang} />
-        <Reel lang={lang} />
-        <SectorList lang={lang} />
-      </Suspense>
-      <Suspense>
-        <Reviews lang={lang} />
-        <World lang={lang} />
-        <Faq lang={lang} />
-        <ChatCta lang={lang} />
-      </Suspense>
+      <Showcase lang={lang} />
+      <Reel lang={lang} />
+      <SectorList lang={lang} />
+      <Reviews lang={lang} />
+      <World lang={lang} />
+      <Faq lang={lang} />
+      <ChatCta lang={lang} />
       <About lang={lang} />
       <TagTraveler lang={lang} />
     </Shell>
