@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { fontVars } from "@/app/fonts";
+import { alternatesOf, brand, homePaths, isLocale, locales, ogLocale, seo, siteUrl } from "@/components/site/seo";
 import "./globals.css";
-import { isLocale, languageAlternates, locales, ogLocale, seo, siteUrl } from "@/components/site/seo";
 
 export const dynamicParams = false;
 
@@ -15,26 +16,21 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const s = seo[lang];
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: s.title, template: "%s | Kutluk Promosyon" },
+    title: s.title,
     description: s.description,
-    keywords: s.keywords,
-    applicationName: "Kutluk Promosyon",
-    authors: [{ name: "Kutluk Promosyon" }],
-    creator: "Kutluk Promosyon",
-    publisher: "Kutluk Promosyon",
-    category: "manufacturing",
-    alternates: { canonical: `/${lang}`, languages: languageAlternates },
+    applicationName: brand,
+    alternates: { canonical: `/${lang}`, languages: alternatesOf(homePaths) },
     openGraph: {
       title: s.title,
       description: s.description,
-      url: `${siteUrl}/${lang}`,
-      siteName: "Kutluk Promosyon",
+      url: `/${lang}`,
+      siteName: brand,
       locale: ogLocale[lang],
       alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
       type: "website",
-      images: [{ url: "/og-kutluk.jpg", width: 1200, height: 630, alt: s.title }],
+      images: [{ url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: s.title }],
     },
-    twitter: { card: "summary_large_image", title: s.title, description: s.description, images: ["/og-kutluk.jpg"] },
+    twitter: { card: "summary_large_image" },
     icons: {
       icon: [
         { url: "/favicon.ico" },
@@ -44,30 +40,31 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
     },
     manifest: "/site.webmanifest",
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: "#05011f",
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-};
+export const viewport: Viewport = { themeColor: "#05011f", width: "device-width", initialScale: 1 };
+
+// Runs before anything is drawn. It allows the hidden starting states of the page's motion, and takes that back
+// should the script that plays them not arrive within a few seconds, so nothing can stay invisible.
+const JS_ON = "var d=document.documentElement;d.classList.add('js');setTimeout(function(){window.__motion||d.classList.remove('js')},4000)";
+
+// Pages of this site are fetched when the pointer rests on a link, so they open at once.
+const SPECULATION = JSON.stringify({ prefetch: [{ source: "document", where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }] }, eagerness: "moderate" }] });
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={fontVars} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: JS_ON }} />
+        {lang === "ar" && [400, 600].map((w) => <link key={w} rel="preload" href={`/fonts/plex-arabic-${w}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
+      </head>
       <body>
         {children}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-158R5V3N52" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-158R5V3N52');`,
-          }}
-        />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
       </body>
     </html>
   );

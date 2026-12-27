@@ -1,69 +1,45 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import type { Lang } from "@/components/i18n";
-import { ui } from "./ui";
-import { gsap } from "./motion";
+import { site } from "@/components/text";
 import Head from "./Head";
+import Pic from "./Pic";
+import type { PicName } from "./pics";
+import ShowRail from "./ShowRail";
 
-type Item = { kind: "img" | "video"; src: string; poster?: string; alt: string; tall?: boolean };
-
-// Real customer orders, photographed and filmed in the shop.
-// Tall clips and square photos interlock into one block: 4 columns on wide screens, 2 on phones.
-const items: Item[] = [
-  { kind: "video", src: "/videos/tag-fahrzeug.mp4", poster: "/img/poster-tag-fahrzeug.webp", alt: "Siyah kare araç kokusu, gümüş baskı", tall: true },
-  { kind: "img", src: "/img/ref-altigen.webp", alt: "Altıgen özel kesim araç kokusu" },
-  { kind: "video", src: "/videos/tag-truck.mp4", poster: "/img/poster-tag-truck.webp", alt: "Tır şeklinde özel kesim araç kokusu", tall: true },
-  { kind: "img", src: "/img/ref-araba.webp", alt: "Araba silüeti özel kesim araç kokusu" },
-  { kind: "img", src: "/img/ref-elmas.webp", alt: "Baklava dilimi kesim araç kokusu" },
-  { kind: "video", src: "/videos/tag-stefano.mp4", poster: "/img/poster-tag-stefano.webp", alt: "Siyah kare araç kokusu, oto servis logosu" },
+const PACK: { pic: PicName; cls: string; sizes: string }[] = [
+  { pic: "paket", cls: "aspect-[4/5] md:aspect-auto", sizes: "(min-width: 1280px) 330px, (min-width: 768px) 26vw, 50vw" },
+  { pic: "kartli", cls: "aspect-[4/5] md:aspect-auto", sizes: "(min-width: 1280px) 330px, (min-width: 768px) 26vw, 50vw" },
+  { pic: "masa", cls: "col-span-2 aspect-[7/5] md:col-span-1 md:aspect-auto", sizes: "(min-width: 1280px) 580px, (min-width: 768px) 46vw, 100vw" },
 ];
 
-function Tile({ item }: { item: Item }) {
-  const cls = "h-full w-full object-cover";
-  return (
-    <figure data-tile className={`group relative m-0 overflow-hidden rounded-[18px] bg-ink md:rounded-[24px] ${item.tall ? "row-span-2" : ""}`}>
-      {/* the frame opens while the picture settles back; then it drifts a little with the scroll */}
-      <div data-tile-in className="absolute -inset-y-[7%] inset-x-0">
-        <div className="h-full w-full transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
-          {item.kind === "img" ? (
-            <img src={item.src} alt={item.alt} loading="lazy" className={cls} />
-          ) : (
-            <video data-autoplay src={item.src} poster={item.poster} muted loop playsInline preload="none" aria-label={item.alt} className={cls} />
-          )}
-        </div>
-      </div>
-    </figure>
-  );
-}
-
 export default function Showcase({ lang }: { lang: Lang }) {
-  const u = ui[lang];
-  const grid = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = grid.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-tile]").forEach((tile, i) => {
-        const inner = tile.querySelector("[data-tile-in]");
-        const delay = (i % 4) * 0.08;
-        const st = { trigger: tile, start: "top 88%", once: true };
-        gsap.fromTo(tile, { clipPath: "inset(22% 14% 22% 14% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 1.3, delay, ease: "expo.out", scrollTrigger: st, clearProps: "clipPath" });
-        gsap.fromTo(inner, { scale: 1.35 }, { scale: 1, duration: 1.6, delay, ease: "expo.out", scrollTrigger: st });
-        gsap.fromTo(inner, { yPercent: -5 }, { yPercent: 5, ease: "none", scrollTrigger: { trigger: tile, start: "top bottom", end: "bottom top", scrub: true } });
-      });
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
+  const s = site[lang].show;
   return (
-    <section id="isler" className="sheet bg-white">
-      <div className="wrap py-20 md:py-32">
-        <Head align="start" eyebrow={u.realWork} title={u.showTitle} text={u.showText} className="mb-10 md:mb-16" />
-        <div ref={grid} className="grid auto-rows-[44vw] grid-cols-2 gap-3 [grid-auto-flow:dense] sm:auto-rows-[34vw] md:grid-cols-4 md:gap-4 lg:auto-rows-[min(24vw,320px)]">
-          {items.map((it) => (
-            <Tile key={it.src} item={it} />
+    <section id="isler" className="sheet overflow-clip bg-[linear-gradient(#ffffff,#f4f2fd_62%,#ffffff)]">
+      <div className="wrap pt-20 md:pt-32">
+        <Head align="start" title={s.title} text={s.text} className="mb-6 md:mb-10" />
+      </div>
+      <ShowRail names={s.names} alt={site[lang].h1} />
+      <p className="m-0 mt-1 text-center text-[14px] text-mute lg:hidden" aria-hidden="true">
+        {s.hint}
+      </p>
+
+      <div className="wrap pb-20 pt-16 md:pb-32 md:pt-24">
+        <h3 data-rise className="m-0 mb-6 text-[clamp(24px,2.4vw,34px)] font-semibold tracking-tight md:mb-8">
+          {s.packTitle}
+        </h3>
+        <div data-stagger className="grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-[.8fr_.8fr_1.42fr] md:gap-6">
+          {PACK.map((p, i) => (
+            <figure key={p.pic} className={`m-0 ${p.cls.includes("col-span-2") ? "col-span-2 md:col-span-1" : ""}`}>
+              <div className={`relative overflow-hidden rounded-[20px] bg-mist md:h-[clamp(300px,33vw,430px)] md:rounded-[24px] ${p.cls.replace("col-span-2 ", "").replace("md:col-span-1 ", "")}`}>
+                <div data-drift className="absolute inset-0">
+                  <Pic name={p.pic} alt={`${s.pack[i][0]} · ${site[lang].h1}`} sizes={p.sizes} className="h-full w-full object-cover" />
+                </div>
+              </div>
+              <figcaption className="mt-3 md:mt-4">
+                <span className="block font-semibold leading-snug">{s.pack[i][0]}</span>
+                <span className="mt-1 block text-[15px] leading-relaxed text-mute">{s.pack[i][1]}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

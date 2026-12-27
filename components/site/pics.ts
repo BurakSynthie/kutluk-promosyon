@@ -1,0 +1,28 @@
+/** Pictures with their largest size and the widths they exist in (made from the originals; see Pic). */
+export const pics = {
+  paket: { w: 960, h: 1200, widths: [480, 960] },
+  kartli: { w: 960, h: 1200, widths: [480, 960] },
+  masa: { w: 1280, h: 904, widths: [640, 1280] },
+  depo: { w: 1280, h: 1600, widths: [640, 1280] },
+  kule: { w: 960, h: 1280, widths: [480, 960] },
+  "tek-kat-hero": { w: 640, h: 960, widths: [320, 640] },
+  "tek-kat-back": { w: 640, h: 1308, widths: [320, 640] },
+  "seluloz-hero": { w: 640, h: 960, widths: [320, 640] },
+  "seluloz-back": { w: 640, h: 960, widths: [320, 640] },
+  "ref-altigen": { w: 960, h: 1280, widths: [480, 960] },
+  "ref-araba": { w: 960, h: 1280, widths: [480, 960] },
+  "ref-elmas": { w: 960, h: 1280, widths: [480, 960] },
+  "ref-kutular": { w: 960, h: 1280, widths: [480, 960] },
+  "ref-kare": { w: 960, h: 1280, widths: [480, 960] },
+  "ref-kfz": { w: 960, h: 1280, widths: [480, 960] },
+  "ref-tir": { w: 960, h: 1280, widths: [480, 960] },
+  "poster-bant": { w: 1280, h: 720, widths: [640, 1280] },
+  "poster-ip-makine": { w: 1280, h: 720, widths: [640, 1280] },
+  "poster-depo": { w: 720, h: 1280, widths: [360, 720] },
+  "poster-paketleme": { w: 720, h: 1280, widths: [360, 720] },
+  "poster-paketler": { w: 720, h: 1280, widths: [360, 720] },
+  "poster-print": { w: 464, h: 832, widths: [464] },
+  "poster-cut": { w: 464, h: 832, widths: [464] },
+  "poster-perfume": { w: 464, h: 832, widths: [464] },
+} as const;
+export type PicName = keyof typeof pics;

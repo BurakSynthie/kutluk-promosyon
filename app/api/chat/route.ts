@@ -13,7 +13,7 @@ const WINDOW_MS = 10 * 60 * 1000; // ...per 10 minutes
 const DAILY_CAP = 1500; // all visitors together, per day and per server instance
 
 const FACTS = `
-FIRMA: Kutluk Promosyon. Logo baskılı araç kokusu (araç kokusu / oto kokusu / Duftbaum) ÜRETİCİSİ. Aracı değil, kendi imalatı. 12 yıllık tecrübe. Aylık 3-4 milyon adet üretim kapasitesi.
+FIRMA: Kutluk Promosyon (resmi unvan: Kutluk Promosyon Reklamcılık Ticaret Limited Şirketi). Logo baskılı araç kokusu (araç kokusu / oto kokusu / Duftbaum) ÜRETİCİSİ. Aracı değil, kendi imalatı. 12 yıllık tecrübe. Aylık 3-4 milyon adet üretim kapasitesi.
 Adres: Maltepe, Davutpaşa Cd. Güven İş Merkezi No:83 C Blok No:251, Zeytinburnu / İstanbul.
 İletişim: WhatsApp ve telefon 0 (531) 723 48 01 · e-posta burak.kutluk2@gmail.com · Instagram @kutlukpromosyon.
 Müşteriler: oto yıkama, galeri, rent a car, oto servis, ekspertiz, araç detailing, kurumsal firmalar, ajanslar.
@@ -22,7 +22,11 @@ Müşteriler: oto yıkama, galeri, rent a car, oto servis, ekspertiz, araç deta
 - Tek Kat: ekonomik, tek kat karton, 3-4 gün kalıcılık, geniş dağıtım için ideal. Standart esans 2.500 TL, Parfüm esans 2.700 TL, VIP esans 2.900 TL.
 - Selüloz: daha kalın selüloz yapı, iç koku kartı, 7 güne kadar kalıcılık, premium marka algısı. Standart 3.500 TL, Parfüm 3.700 TL, VIP 3.800 TL.
 - Ekstralar (1.000 adet için): Özel Kesim +200 TL, 3D Kesim +75 TL, Yoğun / SAF Koku +900 TL.
-- Fiyatlar ürün tipi, esans grubu, özel kesim ve üretim detaylarına göre değişebilir; kesin teklif WhatsApp'tan verilir. Sitede "Kokunuzu oluşturun, fiyatını görün" hesaplayıcısı var.
+- Tanesi: Tek Kat 2,50 TL'den, Selüloz 3,50 TL'den başlar (KDV hariç).
+- ÖLÇÜ: standart 50 cm², örneğin 7x7, 8x6 veya 10x5 cm. Özel kesimde ölçü tasarıma göre birlikte belirlenir.
+- PAKET: her ürün ipi takılı ve tek tek poşetli gelir. Kendi markasıyla satacaklar için baskılı askı kartlı ambalaj da yapılır, fiyatı WhatsApp'tan verilir.
+- Kesin teklif tasarım görüldükten sonra WhatsApp'tan verilir. Sitede fiyat hesaplayıcısı var (PDF teklif de indirilebilir).
+- Sitede "Logonuzu yükleyin, kokunuzu görün" aracı var: logo yüklenir ya da 8 hazır tasarımdan birine firma adı yazılır; koku duvarda veya araç aynasında asılı görülür.
 
 ESANSLAR:
 - Standart (20 çeşit): Okyanus, Sakız, Portakal, Çilek, Limon, Bahar, Fresh, Mentol, Hanımeli, Mango, Elma, Lavanta, Vanilya, Blackberry, Latte, Çam, Kavun, Tropik Meyve, Burcu, Kiraz Çiçeği.
@@ -35,11 +39,11 @@ SİPARİŞ VE ÜRETİM:
 - Minimum sipariş 1.000 adet. Daha az adette (ör. 500) üretim yapılmaz.
 - Üretim süresi tasarım onayından sonra 12 iş günü (yaklaşık 2 hafta).
 - Süreç: tasarım onayı → baskı → kesim → ip takma → esans uygulama → tek tek poşetleme → kargo.
-- Tasarım desteği var: müşterinin logosunu göndermesi yeterli, baskıya uygun hale getirilir. Ön ve arka yüz farklı olabilir. Özel kesim (logo şeklinde vb.) yapılabilir.
-- Kapıda ödeme yok (ürün firmaya özel üretildiği için).
+- Tasarım desteği ÜCRETSİZDİR: müşterinin logosunu (yoksa firma adını) göndermesi yeterli, baskıya uygun tasarım hazırlanır; onay olmadan baskıya geçilmez. Ön ve arka yüz farklı olabilir. Özel kesim (logo şeklinde vb.) yapılabilir.
+- ÖDEME: havale ile. Kapıda ödeme yok (ürün firmaya özel üretildiği için).
 - Türkiye'nin 81 iline ve yurt dışına (Avrupa ve dünya geneli) gönderim yapılır.
 
-FATURA / KDV: Müşteri isterse fatura kesilir; faturalı siparişte fiyatlara %20 KDV eklenir. Fatura istemeyen müşteri için sorun yok, KDV eklenmez. (Sitedeki fiyatlar KDV hariçtir.)
+FATURA / KDV: Fatura kesilir. Faturalı siparişte fiyatlara %20 KDV eklenir. Sitedeki fiyatlar KDV hariçtir. Faturasız alışveriş sorulursa yorum yapma, "Bu konuyu WhatsApp'tan ekibimizle görüşebilirsiniz" de.
 NUMUNE: 40 kokuluk numune seti, yüklü siparişlerde (ör. 10.000 adet ve üzeri) gönderilir. Daha küçük siparişlerde numune seti gönderimi yok; detay için WhatsApp.
 KARGO: Kargo ücreti alıcıya aittir; Türkiye içinde genellikle yaklaşık 250 TL tutar (kesin tutar gönderiye göre değişebilir). Yurt dışı kargo ücreti için WhatsApp'tan bilgi alınır.
 `;
